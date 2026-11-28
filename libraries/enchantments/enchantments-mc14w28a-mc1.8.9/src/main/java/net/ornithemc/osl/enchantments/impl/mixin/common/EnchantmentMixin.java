@@ -98,7 +98,7 @@ public class EnchantmentMixin implements EnchantmentExtension {
 			value = "FIELD",
 			target = "Lnet/minecraft/enchantment/Enchantment;BY_ID:[Lnet/minecraft/enchantment/Enchantment;",
 			opcode = Opcodes.GETSTATIC,
-			args = "array=set"
+			args = "array=get"
 		)
 	)
 	private void osl$enchantments$growArrays(CallbackInfo ci, @Local(ordinal = 0) int id) {
