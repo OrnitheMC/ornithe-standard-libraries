@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-enchantments",
-  "version": "0.1.0-alpha.1+mcb1.9-pre4-mc14w27b",
+  "version": "0.1.0-alpha.2+mcb1.9-pre4-mc14w27b",
   "environment": "*",
   "entrypoints": {
     "init": [
