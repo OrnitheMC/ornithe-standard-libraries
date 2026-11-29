@@ -16,6 +16,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MinecraftApplet;
+import net.minecraft.client.render.GameRenderer;
 import net.minecraft.util.crash.CrashReport;
 import net.minecraft.world.World;
 
@@ -27,6 +28,7 @@ import net.ornithemc.osl.crashreports.api.crash.CrashListener;
 import net.ornithemc.osl.crashreports.api.crash.CrashReportSection;
 import net.ornithemc.osl.crashreports.api.crash.CrashReportPopulator;
 import net.ornithemc.osl.crashreports.impl.CrashReports;
+import net.ornithemc.osl.crashreports.impl.WrappedThrowable;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin implements CrashReportPopulator {
@@ -42,6 +44,73 @@ public class MinecraftMixin implements CrashReportPopulator {
 		this.crashListeners.add(listener);
 	}
 
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/Minecraft;init()V"
+		)
+	)
+	private void osl$crashreports$wrapThrowable1(Minecraft minecraft, Operation<Void> op) throws WrappedThrowable {
+		try {
+			op.call(minecraft);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
+	// Minecraft::run has a lot of code in a try-catch block
+	// that only catches Exceptions in a1.0.3 and below
+	// while it's not feasible to catch all Throwables, we can
+	// wrap some important method calls to catch most of them
+
+	@Conditional(minecraftVersion = @Version("<a1.0.4"))
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/Minecraft;tick()V"
+		)
+	)
+	private void osl$crashreports$wrapThrowable2(Minecraft minecraft, Operation<Void> op) throws WrappedThrowable {
+		try {
+			op.call(minecraft);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
+	@Conditional(minecraftVersion = @Version("<a1.0.4"))
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/render/GameRenderer;render(F)V"
+		)
+	)
+	private void osl$crashreports$wrapThrowable3(GameRenderer gameRenderer, float tickDelta, Operation<Void> op) throws WrappedThrowable {
+		try {
+			op.call(gameRenderer, tickDelta);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
 	@Conditional(minecraftVersion = @Version("<a1.0.4"))
 	@WrapOperation(
 		method = "run",
@@ -50,7 +119,13 @@ public class MinecraftMixin implements CrashReportPopulator {
 			target = "net/minecraft/util/crash/CrashReport"
 		)
 	)
-	private CrashReport osl$crashreports$initCrashReport(String title, Exception error, Operation<CrashReport> op) {
+	private CrashReport osl$crashreports$initCrashReport(String title, Exception _error, Operation<CrashReport> op) {
+		Throwable error = _error;
+
+		if (error instanceof WrappedThrowable) {
+			error = ((WrappedThrowable) error).unwrap();
+		}
+
 		CrashReport report = this.extractCrashReport(error);
 
 		if (report == null) {
@@ -60,7 +135,7 @@ public class MinecraftMixin implements CrashReportPopulator {
 		}
 	}
 
-	@Conditional(minecraftVersion = @Version(">=a1.0.3"))
+	@Conditional(minecraftVersion = @Version(">=a1.0.4"))
 	@WrapOperation(
 		method = "run",
 		at = @At(
@@ -69,6 +144,10 @@ public class MinecraftMixin implements CrashReportPopulator {
 		)
 	)
 	private CrashReport osl$crashreports$initCrashReport(String title, Throwable error, Operation<CrashReport> op) {
+		if (error instanceof WrappedThrowable) {
+			error = ((WrappedThrowable) error).unwrap();
+		}
+
 		CrashReport report = this.extractCrashReport(error);
 
 		if (report == null) {
