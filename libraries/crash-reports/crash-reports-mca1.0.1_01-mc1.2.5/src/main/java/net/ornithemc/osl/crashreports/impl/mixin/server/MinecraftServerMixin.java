@@ -15,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.server.MinecraftServer;
@@ -30,6 +32,7 @@ import net.ornithemc.osl.crashreports.api.crash.CrashReport;
 import net.ornithemc.osl.crashreports.api.crash.CrashReportSection;
 import net.ornithemc.osl.crashreports.api.server.MinecraftServerExtension;
 import net.ornithemc.osl.crashreports.impl.CrashReports;
+import net.ornithemc.osl.crashreports.impl.WrappedThrowable;
 
 @Mixin(MinecraftServer.class)
 public class MinecraftServerMixin implements MinecraftServerExtension {
@@ -54,6 +57,70 @@ public class MinecraftServerMixin implements MinecraftServerExtension {
 	}
 
 	@Conditional(minecraftVersion = @Version("<b1.3"))
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/server/MinecraftServer;init()Z"
+		)
+	)
+	private boolean osl$crashreports$wrapThrowable1(MinecraftServer server, Operation<Boolean> op) throws WrappedThrowable {
+		try {
+			return op.call(server);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.3"))
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/server/MinecraftServer;tick()V"
+		)
+	)
+	private void osl$crashreports$wrapThrowable2(MinecraftServer server, Operation<Void> op) throws WrappedThrowable {
+		try {
+			op.call(server);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.3"))
+	@WrapOperation(
+		method = "run",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/server/MinecraftServer;runPendingCommands()V",
+			ordinal = 0
+		)
+	)
+	private void osl$crashreports$wrapThrowable3(MinecraftServer server, Operation<Void> op) throws WrappedThrowable {
+		try {
+			op.call(server);
+		} catch (Throwable error) {
+			// Exception is caught, but other Throwable impls like Error are not, so wrap those in an Exception
+			if (error instanceof Exception) {
+				throw error;
+			} else {
+				throw new WrappedThrowable(error);
+			}
+		}
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.3"))
 	@Inject(
 		method = "run",
 		at = @At(
@@ -62,7 +129,13 @@ public class MinecraftServerMixin implements MinecraftServerExtension {
 			shift = Shift.AFTER
 		)
 	)
-	private void osl$crashreports$saveCrashReport1(CallbackInfo ci, @Local Exception error) {
+	private void osl$crashreports$saveCrashReport1(CallbackInfo ci, @Local Exception _error) {
+		Throwable error = _error;
+
+		if (error instanceof WrappedThrowable) {
+			error = ((WrappedThrowable) error).unwrap();
+		}
+
 		this.saveCrashReport(error);
 	}
 
