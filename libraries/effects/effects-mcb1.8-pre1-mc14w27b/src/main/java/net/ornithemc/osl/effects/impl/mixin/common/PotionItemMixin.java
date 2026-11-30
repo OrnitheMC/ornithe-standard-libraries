@@ -1,5 +1,6 @@
 package net.ornithemc.osl.effects.impl.mixin.common;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -36,7 +37,7 @@ public class PotionItemMixin implements ItemPostInit {
 
 	@Conditional(minecraftVersion = @Version("<14w02a"))
 	@Shadow
-	private Map<Integer, List<StatusEffectInstance>> potionEffectsByMetadataCache;
+	private HashMap<Integer, List<StatusEffectInstance>> potionEffectsByMetadataCache;
 
 	@Conditional(minecraftVersion = @Version(">=14w02a"))
 	@Shadow
