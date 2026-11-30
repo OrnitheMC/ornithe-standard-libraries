@@ -58,7 +58,7 @@ public class StatusEffectMixin {
 
 	@Conditional(minecraftVersion = @Version(">=17w45a <1.13-pre5"))
 	@Inject(
-		method = "getName",
+		method = "m_32166165",
 		at = @At(
 			value = "HEAD"
 		)
