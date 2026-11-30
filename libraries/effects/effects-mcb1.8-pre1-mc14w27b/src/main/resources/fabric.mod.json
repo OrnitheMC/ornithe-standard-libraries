@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-effects",
-  "version": "0.1.0-alpha.4+mcb1.8-pre1-mc14w27b",
+  "version": "0.1.0-alpha.5+mcb1.8-pre1-mc14w27b",
   "environment": "*",
   "entrypoints": {
     "init": [
