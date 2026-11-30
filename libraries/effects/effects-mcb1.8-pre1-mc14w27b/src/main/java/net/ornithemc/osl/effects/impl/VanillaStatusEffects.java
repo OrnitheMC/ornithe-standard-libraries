@@ -46,8 +46,6 @@ public final class VanillaStatusEffects {
 		"saturation"
 	};
 
-	public static final int MAX_ID = 255;
-
 	static void init() {
 		for (Field f : StatusEffect.class.getDeclaredFields()) {
 			if (Modifier.isStatic(f.getModifiers()) && StatusEffect.class.isAssignableFrom(f.getType())) {

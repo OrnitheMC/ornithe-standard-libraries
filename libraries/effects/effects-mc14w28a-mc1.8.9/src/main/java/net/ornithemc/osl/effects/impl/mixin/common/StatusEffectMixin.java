@@ -27,7 +27,6 @@ import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
 import net.ornithemc.osl.core.impl.util.Util;
 import net.ornithemc.osl.effects.api.effect.StatusEffectExtension;
 import net.ornithemc.osl.effects.impl.StatusEffectRegistryImpl;
-import net.ornithemc.osl.effects.impl.VanillaStatusEffects;
 import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 import net.ornithemc.osl.registries.api.registry.sync.ArrayMapper;
@@ -80,11 +79,6 @@ public class StatusEffectMixin implements StatusEffectExtension {
 			// the StatusEffect[] array must contain all effects so this should
 			// give us a valid ID for the StatusEffect registry to use.
 			id = DynamicArray.length(BY_ID);
-
-			// keep 0-255 free for all Vanilla effects
-			if (id <= VanillaStatusEffects.MAX_ID) {
-				id = VanillaStatusEffects.MAX_ID + 1;
-			}
 		}
 
 		return id;
