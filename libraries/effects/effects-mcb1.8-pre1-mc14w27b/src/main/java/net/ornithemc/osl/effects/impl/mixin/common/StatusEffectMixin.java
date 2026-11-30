@@ -110,7 +110,7 @@ public class StatusEffectMixin implements StatusEffectExtension {
 		)
 	)
 	private void osl$effects$autoAssignTranslationKey1(CallbackInfoReturnable<String> cir) {
-		this.autoAssignTranslationKey();
+		this.ensureTranslationKeyExists();
 	}
 
 	@Conditional(minecraftVersion = @Version(">=1.3.1"))
@@ -121,12 +121,12 @@ public class StatusEffectMixin implements StatusEffectExtension {
 		)
 	)
 	private void osl$effects$autoAssignTranslationKey2(CallbackInfoReturnable<String> cir) {
-		this.autoAssignTranslationKey();
+		this.ensureTranslationKeyExists();
 	}
 
 	@Unique
-	private void autoAssignTranslationKey() {
-		if (this.key == null) {
+	private void ensureTranslationKeyExists() {
+		if (this.key.isEmpty()) {
 			NamespacedIdentifier identifier = StatusEffectRegistryImpl.getIdentifier((StatusEffect) (Object) this);
 
 			if (identifier == null) {

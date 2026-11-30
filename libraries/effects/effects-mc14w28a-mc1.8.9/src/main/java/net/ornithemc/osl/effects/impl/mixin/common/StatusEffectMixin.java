@@ -121,7 +121,7 @@ public class StatusEffectMixin implements StatusEffectExtension {
 		)
 	)
 	private void osl$effects$autoAssignTranslationKey(CallbackInfoReturnable<String> cir) {
-		if (this.key == null) {
+		if (this.key.isEmpty()) {
 			NamespacedIdentifier identifier = StatusEffectRegistryImpl.getIdentifier((StatusEffect) (Object) this);
 
 			if (identifier == null) {

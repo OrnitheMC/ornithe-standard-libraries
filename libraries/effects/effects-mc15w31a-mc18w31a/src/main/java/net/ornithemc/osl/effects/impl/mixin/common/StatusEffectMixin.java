@@ -69,7 +69,7 @@ public class StatusEffectMixin {
 
 	@Unique
 	private void ensureTranslationKeyExists() {
-		if (this.key == null) {
+		if (this.key.isEmpty()) {
 			NamespacedIdentifier identifier = StatusEffectRegistryImpl.getIdentifier((StatusEffect) (Object) this);
 
 			if (identifier == null) {
