@@ -30,6 +30,7 @@ import net.ornithemc.osl.core.impl.util.MinecraftVersion;
 import net.ornithemc.osl.items.api.item.ItemExtension;
 import net.ornithemc.osl.items.impl.VanillaBlockItems;
 import net.ornithemc.osl.items.impl.VanillaItems;
+import net.ornithemc.osl.items.impl.item.ItemPostInit;
 import net.ornithemc.osl.items.impl.item.LootTableMapper;
 import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
@@ -86,6 +87,12 @@ public class ItemMixin implements ItemExtension {
 		}
 		if (MinecraftVersion.resolve().compareTo("b1.8-pre1") >= 0) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/mineshaft"), LootTableMapper.of(MineshaftPieces.LOOT_ENTRIES));
+		}
+
+		for (Item item : Item.REGISTRY) {
+			if (item instanceof ItemPostInit) {
+				((ItemPostInit) item).osl$items$postInit();;
+			}
 		}
 	}
 
