@@ -5,6 +5,8 @@
 	"compatibilityLevel": "JAVA_8",
 	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
+		"common.PotionHelperMixin",
+		"common.PotionItemMixin",
 		"common.StatusEffectMixin"
 	],
 	"client": [

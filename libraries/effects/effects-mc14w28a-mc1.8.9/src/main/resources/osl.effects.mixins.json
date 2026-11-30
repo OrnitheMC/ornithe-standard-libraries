@@ -4,6 +4,8 @@
 	"package": "net.ornithemc.osl.effects.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
+		"common.PotionHelperMixin",
+		"common.PotionItemMixin",
 		"common.StatusEffectMixin"
 	],
 	"client": [

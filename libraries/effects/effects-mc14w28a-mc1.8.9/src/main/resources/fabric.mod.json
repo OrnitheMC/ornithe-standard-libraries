@@ -21,7 +21,10 @@
     "osl-executors": "\u003e\u003d0.1.0",
     "osl-text-components": "\u003e\u003d0.1.0",
     "osl-networking": "\u003e\u003d0.12.1",
-    "osl-registries": "\u003e\u003d0.5.0-"
+    "osl-registries": "\u003e\u003d0.5.0-",
+    "osl-blockstates": "\u003e\u003d0.1.0",
+    "osl-blocks": "\u003e\u003d0.3.0",
+    "osl-items": "\u003e\u003d0.3.0"
   },
   "name": "OSL Effects",
   "description": "Effects API and events.",
