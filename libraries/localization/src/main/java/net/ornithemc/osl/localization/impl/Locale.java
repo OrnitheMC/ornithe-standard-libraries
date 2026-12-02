@@ -150,7 +150,7 @@ public final class Locale implements net.ornithemc.osl.text.impl.Locale {
 			try {
 				this.loadFromResource(path, resource);
 			} catch (IOException e) {
-				Localization.LOGGER.warn("Error parsing language file {}: {}", path, e);
+				Localization.LOGGER.warn("Error parsing language file {}", path, e);
 			}
 		}
 	}
@@ -160,7 +160,7 @@ public final class Locale implements net.ornithemc.osl.text.impl.Locale {
 			try {
 				this.loadFromResource(resource.location(), resource.open());
 			} catch (IOException e) {
-				Localization.LOGGER.warn("Error parsing language file {} ({}): {}", resource.location(), resource.sourceName(), e);
+				Localization.LOGGER.warn("Error parsing language file {} ({})", resource.location(), resource.sourceName(), e);
 			}
 		}
 	}
