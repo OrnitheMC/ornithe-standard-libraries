@@ -5,7 +5,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.block.Block;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.living.effect.StatusEffect;
 import net.minecraft.item.Item;
 import net.minecraft.resource.Identifier;
 import net.minecraft.world.biome.Biome;
@@ -129,6 +131,26 @@ public abstract class ModLanguageProvider extends GsonDataProvider {
          */
         default void add(Biome biome, String value) {
             this.add(biome.getTranslationKey(), value);
+        }
+
+        /**
+         * Adds a translation for the specified enchantment and value.
+         *
+         * @param enchantment the enchantment to add a translation for
+         * @param value the translation value
+         */
+        default void add(Enchantment enchantment, String value) {
+            this.add(enchantment.getTranslationKey(), value);
+        }
+
+        /**
+         * Adds a translation for the specified effect and value.
+         *
+         * @param effect the effect to add a translation for
+         * @param value the translation value
+         */
+        default void add(StatusEffect effect, String value) {
+            this.add(effect.getTranslationKey(), value);
         }
 
         /**
