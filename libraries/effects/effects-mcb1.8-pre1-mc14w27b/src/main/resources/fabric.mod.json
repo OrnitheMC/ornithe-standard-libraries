@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-effects",
-  "version": "0.1.0-alpha.1+mcb1.8-pre1-mc14w27b",
+  "version": "0.1.0+mcb1.8-pre1-mc14w27b",
   "environment": "*",
   "entrypoints": {
     "init": [
@@ -21,10 +21,10 @@
     "osl-executors": "\u003e\u003d0.1.0",
     "osl-text-components": "\u003e\u003d0.1.0",
     "osl-networking": "\u003e\u003d0.12.1",
-    "osl-registries": "\u003e\u003d0.4.0",
+    "osl-registries": "\u003e\u003d0.5.0",
     "osl-blockstates": "\u003e\u003d0.1.0",
     "osl-blocks": "\u003e\u003d0.3.0",
-    "osl-items": "\u003e\u003d0.3.0"
+    "osl-items": "\u003e\u003d0.3.4"
   },
   "name": "OSL Effects",
   "description": "Effects API and events.",
