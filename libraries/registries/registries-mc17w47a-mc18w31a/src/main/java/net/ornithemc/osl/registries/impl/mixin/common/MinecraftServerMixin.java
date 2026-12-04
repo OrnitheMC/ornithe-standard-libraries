@@ -54,7 +54,7 @@ public class MinecraftServerMixin {
 		File dir = storage.getDirectory();
 
 		try {
-			RegistryMappingStorage.loadRegistryMappings(dir);
+			RegistryMappingStorage.saveRegistryMappings(dir);
 		} catch (IOException e) {
 			RegistriesImpl.LOGGER.error("Exception saving level", e);
 		}
