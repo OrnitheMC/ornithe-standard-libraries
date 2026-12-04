@@ -49,26 +49,26 @@ public class IdentifierMixin implements NamespacedIdentifier {
 
 	@Override
 	public Identifier namespaced(String namespace) {
-		return new Identifier(namespace, path);
+		return new Identifier(namespace + SEPARATOR + path);
 	}
 
 	@Override
 	public Identifier prefixed(String prefix) {
-		return new Identifier(namespace, prefix + path);
+		return new Identifier(namespace + SEPARATOR + prefix + path);
 	}
 
 	@Override
 	public Identifier suffixed(String suffix) {
-		return new Identifier(namespace, path + suffix);
+		return new Identifier(namespace + SEPARATOR + path + suffix);
 	}
 
 	@Override
 	public Identifier subidentifier(int beginIndex) {
-		return new Identifier(namespace, path.substring(beginIndex));
+		return new Identifier(namespace + SEPARATOR + path.substring(beginIndex));
 	}
 
 	@Override
 	public Identifier subidentifier(int beginIndex, int endIndex) {
-		return new Identifier(namespace, path.substring(beginIndex, endIndex));
+		return new Identifier(namespace + SEPARATOR + path.substring(beginIndex, endIndex));
 	}
 }

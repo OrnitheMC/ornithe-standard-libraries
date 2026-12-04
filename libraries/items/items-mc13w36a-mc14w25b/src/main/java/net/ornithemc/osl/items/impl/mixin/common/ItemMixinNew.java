@@ -13,6 +13,7 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
 import net.ornithemc.osl.items.impl.ItemRegistryImpl;
+import net.ornithemc.osl.items.impl.item.ItemPostInit;
 
 @Mixin(Item.class)
 public class ItemMixinNew {
@@ -36,6 +37,12 @@ public class ItemMixinNew {
 	)
 	private static void osl$items$registerItems(CallbackInfo ci, @Local HashSet<Block> blocksToSkip) {
 		ItemRegistryImpl.registerItems();
+
+		for (Item item : Item.REGISTRY) {
+			if (item instanceof ItemPostInit) {
+				((ItemPostInit) item).osl$items$postInit();;
+			}
+		}
 
 		// this set contains all blocks for which not to auto-generate block items
 		blocksToSkip.addAll(ItemRegistryImpl.BLOCK_ITEMS.keySet());

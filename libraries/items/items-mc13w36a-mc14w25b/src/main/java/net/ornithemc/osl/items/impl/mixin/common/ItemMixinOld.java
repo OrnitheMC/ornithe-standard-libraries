@@ -16,6 +16,7 @@ import net.minecraft.item.Item;
 import net.minecraft.util.registry.IdRegistry;
 
 import net.ornithemc.osl.items.impl.ItemRegistryImpl;
+import net.ornithemc.osl.items.impl.item.ItemPostInit;
 
 @Mixin(Item.class)
 public class ItemMixinOld {
@@ -39,6 +40,12 @@ public class ItemMixinOld {
 	)
 	private static void osl$items$registerItems(CallbackInfo ci) {
 		ItemRegistryImpl.registerItems();
+
+		for (Item item : Item.REGISTRY) {
+			if (item instanceof ItemPostInit) {
+				((ItemPostInit) item).osl$items$postInit();;
+			}
+		}
 	}
 
 	@WrapOperation(

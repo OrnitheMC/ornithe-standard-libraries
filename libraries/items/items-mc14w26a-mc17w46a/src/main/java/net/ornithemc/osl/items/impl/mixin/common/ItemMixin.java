@@ -14,6 +14,7 @@ import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.impl.util.Util;
 import net.ornithemc.osl.items.api.ItemRegistry;
 import net.ornithemc.osl.items.impl.ItemRegistryImpl;
+import net.ornithemc.osl.items.impl.item.ItemPostInit;
 
 @Mixin(Item.class)
 public class ItemMixin {
@@ -39,6 +40,12 @@ public class ItemMixin {
 	)
 	private static void osl$items$registerItems(CallbackInfo ci) {
 		ItemRegistryImpl.registerItems();
+
+		for (Object item : Item.REGISTRY) {
+			if (item instanceof ItemPostInit) {
+				((ItemPostInit) item).osl$items$postInit();;
+			}
+		}
 	}
 
 	@Inject(
