@@ -15,7 +15,7 @@ import net.minecraft.world.storage.WorldStorage;
 import net.ornithemc.osl.resource.loader.impl.mixin.common.MinecraftServerMixin;
 
 @Mixin(IntegratedServer.class)
-public class IntegratedServerMixin extends MinecraftServerMixin {
+public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 
 	@Inject(
 		method = "loadWorld",
