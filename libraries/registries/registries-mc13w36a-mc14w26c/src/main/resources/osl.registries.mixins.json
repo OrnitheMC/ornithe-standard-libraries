@@ -9,12 +9,10 @@
 		"common.CrudeIncrementalIntIdentityHashMapMixin",
 		"common.DefaultedIdRegistryAccess",
 		"common.IdRegistryMixin",
-		"common.MinecraftServerMixin",
 		"common.PlayerManagerMixin",
 		"common.StatAccess"
 	],
 	"client": [
-		"client.IntegratedServerMixin"
 	],
 	"server": [
 	],
