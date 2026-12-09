@@ -13,7 +13,7 @@ import net.minecraft.util.CrudeIncrementalIntIdentityHashMap;
 import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
 
-import net.ornithemc.osl.registries.impl.RegistriesEntrypoint;
+import net.ornithemc.osl.registries.impl.RegistriesInit;
 import net.ornithemc.osl.registries.impl.access.Clearable;
 
 @Mixin(CrudeIncrementalIntIdentityHashMap.class)
@@ -30,7 +30,7 @@ public class CrudeIncrementalIntIdentityHashMapMixin implements Clearable {
 
 	@Override
 	public void osl$registries$clear() {
-		if (RegistriesEntrypoint.OLD_CRUDE_IDENTITY_HASH_MAP) {
+		if (RegistriesInit.OLD_CRUDE_IDENTITY_HASH_MAP) {
 			this.ids.clear();
 		} else {
 			this.f_29800171.clear();

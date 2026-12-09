@@ -1,20 +1,27 @@
 package net.ornithemc.osl.registries.impl;
 
-import net.minecraft.text.LiteralText;
-
-import net.ornithemc.osl.entrypoints.api.client.ClientModInitializer;
+import net.ornithemc.osl.lifecycle.impl.client.InternalClientEvents;
+import net.ornithemc.osl.lifecycle.impl.server.InternalServerEvents;
 import net.ornithemc.osl.networking.api.client.ClientConnectionEvents;
 import net.ornithemc.osl.networking.api.client.ClientPlayNetworking;
+import net.ornithemc.osl.registries.impl.mixin.client.ClientNetworkHandlerAccess;
 import net.ornithemc.osl.registries.impl.registry.RegistriesImpl;
 import net.ornithemc.osl.registries.impl.registry.SyncedRegistriesImpl;
 import net.ornithemc.osl.registries.impl.registry.sync.RegistryMappingException;
 import net.ornithemc.osl.registries.impl.registry.sync.RegistryMappingSource;
+import net.ornithemc.osl.registries.impl.registry.sync.RegistryMappingStorage;
 import net.ornithemc.osl.registries.impl.registry.sync.SyncedRegistriesPacketSerializer;
 
-public final class RegistriesEntrypoint implements ClientModInitializer {
+public final class RegistriesInit {
 
-	@Override
-	public void initClient() {
+	public static void init() {
+	}
+
+	public static void initClient() {
+		InternalClientEvents.OPEN_WORLD.register(RegistryMappingStorage::loadRegistryMappings);
+		InternalClientEvents.STOP_WORLD.register(RegistryMappingStorage::saveRegistryMappings);
+		InternalClientEvents.CLOSE_WORLD.register(RegistryMappingStorage::undoRegistryMappings);
+
 		ClientPlayNetworking.registerListener(Constants.OSL_REGISTRY_SYNC_CHANNEL, (context, buffer) -> {
 			try {
 				SyncedRegistriesPacketSerializer.deserialize(buffer, RegistryMappingSource.REMOTE_SERVER);
@@ -28,8 +35,8 @@ public final class RegistriesEntrypoint implements ClientModInitializer {
 				context.minecraft().execute(() -> {
 					SyncedRegistriesImpl.resetMappings();
 
-					if (context.networkHandler().getConnection().isConnected()) {
-						context.networkHandler().getConnection().disconnect(new LiteralText("Failed to remap registries: " + e.getMessage()));
+					if (!((ClientNetworkHandlerAccess) context.networkHandler()).accessDisconnected()) {
+						((ClientNetworkHandlerAccess) context.networkHandler()).accessConnection().close("Failed to remap registries: " + e.getMessage());
 					}
 				});
 			}
@@ -39,5 +46,10 @@ public final class RegistriesEntrypoint implements ClientModInitializer {
 				SyncedRegistriesImpl.undoMappings();
 			}
 		});
+	}
+
+	public static void initServer() {
+		InternalServerEvents.OPEN_WORLD.register(RegistryMappingStorage::loadRegistryMappings);
+		InternalServerEvents.STOP_WORLD.register(RegistryMappingStorage::saveRegistryMappings);
 	}
 }

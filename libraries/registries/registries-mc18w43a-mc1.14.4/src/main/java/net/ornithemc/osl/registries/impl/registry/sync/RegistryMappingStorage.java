@@ -10,13 +10,32 @@ import java.io.OutputStream;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtIo;
 
+import net.ornithemc.osl.crashreports.api.CrashExceptions;
+import net.ornithemc.osl.executors.api.MainThreadExecutor;
+import net.ornithemc.osl.lifecycle.api.world.WorldSave;
 import net.ornithemc.osl.registries.impl.Constants;
 import net.ornithemc.osl.registries.impl.registry.RegistriesImpl;
 import net.ornithemc.osl.registries.impl.registry.SyncedRegistriesImpl;
 
 public final class RegistryMappingStorage {
 
-	public static void loadRegistryMappings(File dir) throws IOException {
+	public static void loadRegistryMappings(MainThreadExecutor executor, WorldSave world) {
+		try {
+			loadRegistryMappings(world.directory().toFile());
+		} catch (IOException e) {
+			throw CrashExceptions.from("Exception initializing level", e);
+		}
+	}
+
+	public static void saveRegistryMappings(MainThreadExecutor executor, WorldSave world) {
+		try {
+			saveRegistryMappings(world.directory().toFile());
+		} catch (IOException e) {
+			RegistriesImpl.LOGGER.error("Exception saving level", e);
+		}
+	}
+
+	private static void loadRegistryMappings(File dir) throws IOException {
 		File file = new File(dir, Constants.REGISTRY_MAPPINGS_FILE_NAME);
 
 		if (!readRegistryMappings(dir, file, false)) {
@@ -55,7 +74,7 @@ public final class RegistryMappingStorage {
 		return false;
 	}
 
-	public static void saveRegistryMappings(File dir) throws IOException {
+	private static void saveRegistryMappings(File dir) throws IOException {
 		File file = new File(dir, Constants.REGISTRY_MAPPINGS_FILE_NAME);
 		File tmp = new File(dir, Constants.REGISTRY_MAPPINGS_FILE_NAME + "_tmp");
 		File backup = new File(dir, Constants.REGISTRY_MAPPINGS_FILE_NAME + "_old");

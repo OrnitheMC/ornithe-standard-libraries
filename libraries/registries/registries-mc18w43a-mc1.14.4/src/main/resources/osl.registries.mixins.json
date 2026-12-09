@@ -10,14 +10,12 @@
 		"common.DefaultedIdRegistryAccess",
 		"common.Id2ObjectBiMapMixin",
 		"common.IdRegistryMixin",
-		"common.MinecraftServerMixin",
 		"common.NbtCompoundMixin",
 		"common.PlayerManagerMixin",
 		"common.RegistryMixin",
 		"common.ServerWorldAccess"
 	],
 	"client": [
-		"client.IntegratedServerMixin"
 	],
 	"server": [
 	],
