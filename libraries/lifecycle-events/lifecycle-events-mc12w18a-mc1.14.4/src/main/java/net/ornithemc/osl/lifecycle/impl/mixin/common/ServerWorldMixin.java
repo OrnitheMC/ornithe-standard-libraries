@@ -17,7 +17,7 @@ public class ServerWorldMixin {
 
 	@Conditional(minecraftVersion = @Version("<19w08a"))
 	@Inject(
-		method = "m_77531466",
+		method = "tick",
 		at = @At(
 			value = "HEAD"
 		)
@@ -28,7 +28,7 @@ public class ServerWorldMixin {
 
 	@Conditional(minecraftVersion = @Version("<19w08a"))
 	@Inject(
-		method = "m_77531466",
+		method = "tick",
 		at = @At(
 			value = "TAIL"
 		)
@@ -39,7 +39,7 @@ public class ServerWorldMixin {
 
 	@Conditional(minecraftVersion = @Version(">=19w08a"))
 	@Inject(
-		method = "tick",
+		method = "m_00749883",
 		at = @At(
 			value = "HEAD"
 		)
@@ -50,7 +50,7 @@ public class ServerWorldMixin {
 
 	@Conditional(minecraftVersion = @Version(">=19w08a"))
 	@Inject(
-		method = "tick",
+		method = "m_00749883",
 		at = @At(
 			value = "TAIL"
 		)

@@ -1,0 +1,5 @@
+classTweaker	v1	named
+
+transitive-inject-interface	net/minecraft/world/WorldData	net/ornithemc/osl/lifecycle/impl/world/WorldDataExtensionImpl
+
+accessible	method	net/minecraft/world/storage/AlphaWorldStorage	getDirectory	()Ljava/io/File;
