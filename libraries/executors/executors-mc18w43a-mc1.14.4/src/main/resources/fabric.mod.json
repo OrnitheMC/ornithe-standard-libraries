@@ -6,6 +6,7 @@
   "mixins": [
     "osl.executors.mixins.json"
   ],
+  "accessWidener": "osl.executors.classtweaker",
   "depends": {
     "fabricloader": "\u003e\u003d0.18.0",
     "minecraft": "\u003e\u003d1.14-alpha.18.43.a \u003c\u003d1.14.4",
