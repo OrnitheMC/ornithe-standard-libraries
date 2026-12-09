@@ -9,7 +9,7 @@ import net.minecraft.nbt.NbtElement;
 import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
 
-import net.ornithemc.osl.registries.impl.RegistriesEntrypoint;
+import net.ornithemc.osl.registries.impl.RegistriesInit;
 import net.ornithemc.osl.registries.impl.access.NbtCompoundAccess;
 
 @Mixin(NbtCompound.class)
@@ -25,7 +25,7 @@ public class NbtCompoundMixin implements NbtCompoundAccess {
 
 	@Override
 	public void osl$registries$put(String key, NbtElement element) {
-		if (RegistriesEntrypoint.OLD_WORLD_STORAGE) {
+		if (RegistriesInit.OLD_WORLD_STORAGE) {
 			this.put(key, element);
 		} else {
 			this.m_21770494(key, element);
