@@ -1,10 +1,12 @@
 package net.ornithemc.osl.lifecycle.api.server;
 
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import net.minecraft.server.MinecraftServer;
 
 import net.ornithemc.osl.core.api.events.Event;
+import net.ornithemc.osl.lifecycle.api.world.WorldSave;
 
 /**
  * Events to track the lifecycle of the Minecraft server.
@@ -61,6 +63,22 @@ public class MinecraftServerEvents {
 	 * </pre>
 	 */
 	public static final Event<Consumer<MinecraftServer>> STOP = Event.consumer();
+	/**
+	 * This event is invoked after server shut-down.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.CLOSE.register(server -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<Consumer<MinecraftServer>> CLOSE = Event.consumer();
 
 	/**
 	 * This event is invoked each tick, before the server ticks.
@@ -109,7 +127,10 @@ public class MinecraftServerEvents {
 	 * });
 	 * }
 	 * </pre>
+	 * 
+	 * @deprecated use {@linkplain #LOAD_WORLD_SAVE} instead.
 	 */
+	@Deprecated
 	public static final Event<Consumer<MinecraftServer>> LOAD_WORLD = Event.consumer();
 	/**
 	 * This event is invoked after the world save is loaded, but before the
@@ -126,7 +147,10 @@ public class MinecraftServerEvents {
 	 * });
 	 * }
 	 * </pre>
+	 * 
+	 * @deprecated use {@linkplain #PREPARE_SPAWN_REGION} instead.
 	 */
+	@Deprecated
 	public static final Event<Consumer<MinecraftServer>> PREPARE_WORLD = Event.consumer();
 	/**
 	 * This event is invoked after the world save is loaded, after the
@@ -143,7 +167,96 @@ public class MinecraftServerEvents {
 	 * });
 	 * }
 	 * </pre>
+	 * 
+	 * @deprecated use {@linkplain #FINALIZE_SPAWN_REGION} instead.
 	 */
+	@Deprecated
 	public static final Event<Consumer<MinecraftServer>> READY_WORLD = Event.consumer();
+
+	/**
+	 * This event is invoked on server start-up, before the worlds are created.
+	 * Conversion from old world formats and reading of world data happens
+	 * before this event.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.LOAD_WORLD_SAVE.register((server, world) -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<BiConsumer<MinecraftServer, WorldSave>> LOAD_WORLD_SAVE = Event.biConsumer();
+	/**
+	 * This event is invoked on server start-up, before the spawn region is
+	 * loaded. Worlds are created and initialized before this event, but no
+	 * chunks are loaded yet.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.PREPARE_SPAWN_REGION.register((server, world) -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<BiConsumer<MinecraftServer, WorldSave>> PREPARE_SPAWN_REGION = Event.biConsumer();
+	/**
+	 * This event is invoked on server start-up, after the spawn region is
+	 * loaded, just before any players can join the world.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.FINALIZE_SPAWN_REGION.register((minecraft, world) -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<BiConsumer<MinecraftServer, WorldSave>> FINALIZE_SPAWN_REGION = Event.biConsumer();
+	/**
+	 * This event is invoked on server shutdown, before the worlds are saved.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.STOP_WORLD_SAVE.register((server, world) -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<BiConsumer<MinecraftServer, WorldSave>> STOP_WORLD_SAVE = Event.biConsumer();
+	/**
+	 * This event is invoked after server shutdown.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftServerEvents.CLOSE_WORLD_SAVE.register((server, world) -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<BiConsumer<MinecraftServer, WorldSave>> CLOSE_WORLD_SAVE = Event.biConsumer();
 
 }
