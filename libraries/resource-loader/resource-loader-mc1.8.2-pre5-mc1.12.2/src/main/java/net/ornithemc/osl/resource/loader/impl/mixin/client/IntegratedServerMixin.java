@@ -5,14 +5,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.server.AdvancementManager;
 import net.minecraft.server.integrated.IntegratedServer;
-import net.minecraft.world.WorldData;
 import net.minecraft.world.gen.loot.LootTables;
 import net.minecraft.world.storage.WorldStorage;
 
@@ -24,26 +22,18 @@ import net.ornithemc.osl.resource.loader.impl.mixin.common.MinecraftServerMixin;
 @Mixin(IntegratedServer.class)
 public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 
+	@Conditional(minecraftVersion = @Version(">=15w31a"))
 	@Inject(
 		method = "loadWorld",
-		slice = @Slice(
-			from = @At(
-				value = "INVOKE",
-				target = "Lnet/minecraft/world/storage/WorldStorage;loadData()Lnet/minecraft/world/WorldData;"
-			)
-		),
 		at = @At(
-			// inject before the for-loop for ServerWorld instancing
-			value = "FIELD",
-			target = "Lnet/minecraft/server/integrated/IntegratedServer;worlds:[Lnet/minecraft/server/world/ServerWorld;",
-			ordinal = 0,
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/storage/WorldStorageSource;get(Ljava/lang/String;Z)Lnet/minecraft/world/storage/WorldStorage;",
 			shift = Shift.BY,
-			// it's extreme but this ensures that the injector is only invoked once
-			by = -5
+			by = 2 // after local store
 		)
 	)
-	private void osl$resource_loader$loadDataPacks(CallbackInfo ci, @Local WorldStorage storage, @Local WorldData data) {
-		this.onLoadWorldBeforeCreateServerWorlds(storage, data);
+	private void osl$resource_loader$captureWorldStorage(CallbackInfo ci, @Local WorldStorage storage) {
+		this.worldStorage = storage;
 	}
 
 	@Conditional(minecraftVersion = @Version(">=15w43a <17w18a"))
@@ -80,7 +70,7 @@ public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 		)
 	)
 	private void osl$resource_loader$reloadResourcesPreAdvancements(CallbackInfo ci) {
-		this.reloadDataPacks(this.worlds[0].getData());
+		this.resourceManager.reloadDataPacks(this.worlds[0].getData());
 	}
 
 	@Conditional(minecraftVersion = @Version(">=17w15a <17w18a"))
@@ -92,6 +82,6 @@ public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 		)
 	)
 	private void osl$resource_loader$reloadResourcesPostAdvancements(CallbackInfo ci) {
-		this.reloadDataPacks(this.worlds[0].getData());
+		this.resourceManager.reloadDataPacks(this.worlds[0].getData());
 	}
 }

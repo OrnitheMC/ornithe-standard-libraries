@@ -1,10 +1,6 @@
 package net.ornithemc.osl.resource.loader.impl.mixin.common;
 
 import java.io.File;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -13,7 +9,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -24,7 +19,6 @@ import net.minecraft.server.FunctionManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.PlayerManager;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.world.WorldData;
 import net.minecraft.world.gen.loot.LootTables;
 import net.minecraft.world.storage.WorldStorage;
 
@@ -33,20 +27,16 @@ import net.ornithemc.conditionalmixin.annotations.Version;
 
 import net.ornithemc.osl.core.impl.util.MinecraftVersion;
 import net.ornithemc.osl.executors.api.MainThreadExecutor;
+import net.ornithemc.osl.lifecycle.api.world.WorldSave;
+import net.ornithemc.osl.resource.loader.api.resource.manager.ReloadableResourceManager;
 import net.ornithemc.osl.resource.loader.api.resource.reload.ResourceReloader;
-import net.ornithemc.osl.resource.loader.api.resource.repository.PackSourcePosition;
-import net.ornithemc.osl.resource.loader.api.resource.repository.ResourcePackSummary;
 import net.ornithemc.osl.resource.loader.api.server.MinecraftServerExtension;
 import net.ornithemc.osl.resource.loader.api.server.resource.reload.DataReloaders;
-import net.ornithemc.osl.resource.loader.impl.ResourceLoader;
-import net.ornithemc.osl.resource.loader.impl.ServerResourcePacks;
-import net.ornithemc.osl.resource.loader.impl.resource.manager.SimpleReloadableResourceManager;
-import net.ornithemc.osl.resource.loader.impl.resource.repository.BundledModResourcePacks;
-import net.ornithemc.osl.resource.loader.impl.resource.repository.DirectoryPackSource;
-import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResourcePackRepository;
+import net.ornithemc.osl.resource.loader.impl.DataPackServer;
+import net.ornithemc.osl.resource.loader.impl.ServerResourceManager;
 
 @Mixin(MinecraftServer.class)
-public abstract class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
+public abstract class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension, DataPackServer {
 
 	private static final boolean LOOT_TABLE_MANAGER_EXISTS = MinecraftVersion.resolve().compareTo("15w43a") >= 0;
 	private static final boolean FUNCTION_MANAGER_EXISTS = MinecraftVersion.resolve().compareTo("1.12-pre1") >= 0;
@@ -60,9 +50,9 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 	protected ServerWorld[] worlds;
 
 	@Unique
-	private SimpleResourcePackRepository packRepository;
+	protected ServerResourceManager resourceManager;
 	@Unique
-	private SimpleReloadableResourceManager resourceManager;
+	protected WorldStorage worldStorage;
 
 	@Conditional(minecraftVersion = @Version(">=15w43a"))
 	@Unique
@@ -81,47 +71,21 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 		)
 	)
 	private void osl$resource_loader$initDataPacks(CallbackInfo ci) {
-		this.packRepository = SimpleResourcePackRepository.server();
-		this.resourceManager = SimpleReloadableResourceManager.server();
-
-		MinecraftServer server = (MinecraftServer) (Object) this;
-
-		server.addCrashListener((report, section) -> {
-			section.addDetail("Data Packs", () -> {
-				return this.packRepository.getSelectedPacks().stream()
-					.map(summary -> {
-						String s = summary.getId();
-						if (!summary.getCompatibility().isCompatible()) {
-							s += " (incompatible)";
-						}
-
-						return s;
-					})
-					.collect(Collectors.joining(", "));
-			});
-		});
+		this.resourceManager = new ServerResourceManager(this);
 	}
 
+	@Conditional(minecraftVersion = @Version(">=15w31a"))
 	@Inject(
 		method = "loadWorld",
-		slice = @Slice(
-			from = @At(
-				value = "INVOKE",
-				target = "Lnet/minecraft/world/storage/WorldStorage;loadData()Lnet/minecraft/world/WorldData;"
-			)
-		),
 		at = @At(
-			// inject before the for-loop for ServerWorld instancing
-			value = "FIELD",
-			target = "Lnet/minecraft/server/MinecraftServer;worlds:[Lnet/minecraft/server/world/ServerWorld;",
-			ordinal = 0,
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/storage/WorldStorageSource;get(Ljava/lang/String;Z)Lnet/minecraft/world/storage/WorldStorage;",
 			shift = Shift.BY,
-			// it's extreme but this ensures that the injector is only invoked once
-			by = -5
+			by = 2 // after local store
 		)
 	)
-	private void osl$resource_loader$loadDataPacks(CallbackInfo ci, @Local WorldStorage storage, @Local WorldData data) {
-		this.onLoadWorldBeforeCreateServerWorlds(storage, data);
+	private void osl$resource_loader$captureWorldStorage(CallbackInfo ci, @Local WorldStorage storage) {
+		this.worldStorage = storage;
 	}
 
 	@Conditional(minecraftVersion = @Version(">=17w18a"))
@@ -169,106 +133,7 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 		)
 	)
 	private void osl$resource_loader$reloadResources(CallbackInfo ci) {
-		this.reloadDataPacks(this.worlds[0].getData());
-	}
-
-	@Unique
-	protected void onLoadWorldBeforeCreateServerWorlds(WorldStorage storage, WorldData data) {
-		File dataDir = new File(storage.getDirectory(), "data");
-
-		if (LOOT_TABLE_MANAGER_EXISTS) {
-			this.lootTables = new LootTables(new File(dataDir, "loot_tables"));
-		}
-		if (FUNCTION_MANAGER_EXISTS) {
-			this.functions = new FunctionManager(new File(dataDir, "functions"), (MinecraftServer) (Object) this);
-		}
-		if (ADVANCEMENT_MANAGER_EXISTS) {
-			this.advancements = new AdvancementManager(new File(dataDir, "advancements"));
-		}
-
-		this.loadDataPacks(storage.getDirectory().toPath(), storage, data);
-	}
-
-	@Unique
-	private void loadDataPacks(Path dir, WorldStorage storage, WorldData data) {
-		this.packRepository.reset();
-		this.packRepository.setCallbacks(null, null);
-
-		this.packRepository.addSource(new ServerResourcePacks(), PackSourcePosition.FIRST);
-		this.packRepository.addSource(BundledModResourcePacks.server());
-		this.packRepository.addSource(new DirectoryPackSource(dir.resolve("datapacks")));
-
-		this.packRepository.init();
-		this.packRepository.reload();
-
-		List<String> packsToSelect = new ArrayList<>();
-
-		for (String id : data.getEnabledDataPacks()) {
-			ResourcePackSummary pack = this.packRepository.getPack(id);
-
-			if (pack == null) {
-				ResourceLoader.LOGGER.warn("Missing data pack {}", id);
-			} else {
-				packsToSelect.add(id);
-			}
-		}
-
-		this.packRepository.setSelectedPacks(packsToSelect);
-
-		this.resourceManager.reset();
-		this.resourceManager.addAll(this.packRepository.openSelectedPacks());
-
-		// Vanilla's data reloaders all trigger a reload in <init>
-		// we cancel those since we do a full reload here anyway
-//		this.resourceManager.registerReloader(DataReloaders.CRAFTING_MANAGER, new RecipesManager()); // TODO
-		if (LOOT_TABLE_MANAGER_EXISTS) {
-			this.resourceManager.registerReloader(DataReloaders.LOOT_TABLE_MANAGER, (ResourceReloader) this.lootTables);
-		}
-		if (FUNCTION_MANAGER_EXISTS) {
-			this.resourceManager.registerReloader(DataReloaders.FUNCTION_MANAGER, (ResourceReloader) this.functions);
-		}
-		if (ADVANCEMENT_MANAGER_EXISTS) {
-			this.resourceManager.registerReloader(DataReloaders.ADVANCEMENT_MANAGER, (ResourceReloader) this.advancements);
-		}
-		if (STRUCTURE_MANAGER_EXISTS) {
-			this.resourceManager.registerReloader(DataReloaders.STRUCTURE_MANAGER, (ResourceReloader) storage.getStructureManager());
-		}
-
-		this.resourceManager.init();
-//		this.resourceManager.partialReload(); // unnecessary since full reload follows
-
-		this.reloadDataPacks(data);
-	}
-
-	@Unique
-	protected void reloadDataPacks(WorldData data) {
-		List<ResourcePackSummary> packsToSelect = new ArrayList<>(this.packRepository.getSelectedPacks());
-
-		for (ResourcePackSummary pack : this.packRepository.getUnselectedPacks()) {
-			if (!data.getDisabledDataPacks().contains(pack.getId())) {
-				ResourceLoader.LOGGER.info("Found new data pack {}, loading it automatically", pack.getId());
-
-				pack.getDefaultPosition().insert(packsToSelect, pack, false);
-			}
-		}
-
-		this.packRepository.setSelectedPacks(packsToSelect.stream().map(ResourcePackSummary::getId).collect(Collectors.toList()));		
-
-		try {
-			this.resourceManager.reload(this.packRepository.openSelectedPacks());
-		} catch (Throwable t) {
-			ResourceLoader.LOGGER.error("Failed to reload data packs", t);
-		}
-
-		data.getEnabledDataPacks().clear();
-		data.getDisabledDataPacks().clear();
-
-		for (ResourcePackSummary pack : this.packRepository.getUnselectedPacks()) {
-			data.getDisabledDataPacks().add(pack.getId());
-		}
-		for (ResourcePackSummary pack : this.packRepository.getSelectedPacks()) {
-			data.getEnabledDataPacks().add(pack.getId());
-		}
+		this.resourceManager.reloadDataPacks(this.worlds[0].getData());
 	}
 
 	@Conditional(minecraftVersion = @Version(">=15w43a"))
@@ -293,12 +158,50 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 	@Override
 	public void reloadResources() {
 		if (this.isRunningOnSameThread()) {
-			this.reloadDataPacks(this.worlds[0].getData());
+			this.resourceManager.reloadDataPacks(this.worlds[0].getData());
 			if (PLAYER_MANAGER_IS_RELOADER) {
 				this.playerManager.reloadResources();
 			}
 		} else {
 			this.execute(this::reloadResources);
 		}
+	}
+
+	@Override
+	public void initDataPacks(WorldSave world) {
+		File dataDir = new File(world.directory().toFile(), "data");
+
+		if (LOOT_TABLE_MANAGER_EXISTS) {
+			this.lootTables = new LootTables(new File(dataDir, "loot_tables"));
+		}
+		if (FUNCTION_MANAGER_EXISTS) {
+			this.functions = new FunctionManager(new File(dataDir, "functions"), (MinecraftServer) (Object) this);
+		}
+		if (ADVANCEMENT_MANAGER_EXISTS) {
+			this.advancements = new AdvancementManager(new File(dataDir, "advancements"));
+		}
+
+		this.resourceManager.loadDataPacks(world);
+	}
+
+	@Override
+	public void registerDataReloaders(ReloadableResourceManager resourceManager) {
+		// Vanilla's data reloaders all trigger a reload in <init>
+		// we cancel those since we do a full reload here anyway
+//		resourceManager.registerReloader(DataReloaders.CRAFTING_MANAGER, new RecipesManager()); // TODO
+		if (LOOT_TABLE_MANAGER_EXISTS) {
+			resourceManager.registerReloader(DataReloaders.LOOT_TABLE_MANAGER, (ResourceReloader) this.lootTables);
+		}
+		if (FUNCTION_MANAGER_EXISTS) {
+			resourceManager.registerReloader(DataReloaders.FUNCTION_MANAGER, (ResourceReloader) this.functions);
+		}
+		if (ADVANCEMENT_MANAGER_EXISTS) {
+			resourceManager.registerReloader(DataReloaders.ADVANCEMENT_MANAGER, (ResourceReloader) this.advancements);
+		}
+		if (STRUCTURE_MANAGER_EXISTS) {
+			resourceManager.registerReloader(DataReloaders.STRUCTURE_MANAGER, (ResourceReloader) this.worldStorage.getStructureManager());
+		}
+
+		this.worldStorage = null;
 	}
 }
