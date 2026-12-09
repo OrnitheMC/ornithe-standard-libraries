@@ -3,6 +3,17 @@
   "id": "osl-resource-loader",
   "version": "0.12.1+mc13w09a-mc1.5.2",
   "environment": "*",
+  "entrypoints": {
+    "init": [
+      "net.ornithemc.osl.resource.loader.impl.ResourceLoaderInit::init"
+    ],
+    "client-init": [
+      "net.ornithemc.osl.resource.loader.impl.ResourceLoaderInit::initClient"
+    ],
+    "server-init": [
+      "net.ornithemc.osl.resource.loader.impl.ResourceLoaderInit::initServer"
+    ]
+  },
   "mixins": [
     "osl.resource-loader.mixins.json"
   ],
