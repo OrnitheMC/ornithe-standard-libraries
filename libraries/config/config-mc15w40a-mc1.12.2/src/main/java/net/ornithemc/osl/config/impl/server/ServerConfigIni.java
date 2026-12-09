@@ -1,22 +1,15 @@
 package net.ornithemc.osl.config.impl.server;
 
-import java.io.File;
-
 import net.ornithemc.osl.config.api.ConfigScope;
 import net.ornithemc.osl.config.api.LoadingPhase;
 import net.ornithemc.osl.config.impl.ConfigManagerImpl;
-import net.ornithemc.osl.config.impl.interfaces.mixin.IMinecraftServer;
-import net.ornithemc.osl.entrypoints.api.server.ServerModInitializer;
 import net.ornithemc.osl.lifecycle.api.server.MinecraftServerEvents;
 
-public class ServerConfigInitializer implements ServerModInitializer {
+public final class ServerConfigIni {
 
-	@Override
-	public void initServer() {
+	public static void initServer() {
 		MinecraftServerEvents.START.register(server -> {
-			File runDir = ((IMinecraftServer)server).osl$config$getRunDir();
-
-			ConfigManagerImpl.setUp(ConfigScope.GLOBAL, runDir.toPath());
+			ConfigManagerImpl.setUp(ConfigScope.GLOBAL, server.getRunDir().toPath());
 			ConfigManagerImpl.load(ConfigScope.GLOBAL, LoadingPhase.START);
 		});
 		MinecraftServerEvents.READY.register(server -> {
