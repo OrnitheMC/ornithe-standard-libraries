@@ -5,13 +5,13 @@
   "environment": "*",
   "entrypoints": {
     "init": [
-      "net.ornithemc.osl.config.impl.ConfigInitializer"
+      "net.ornithemc.osl.config.impl.ConfigInit::init"
     ],
     "client-init": [
-      "net.ornithemc.osl.config.impl.client.ClientConfigInitializer"
+      "net.ornithemc.osl.config.impl.client.ClientConfigInit::initClient"
     ],
     "server-init": [
-      "net.ornithemc.osl.config.impl.server.ServerConfigInitializer"
+      "net.ornithemc.osl.config.impl.server.ServerConfigInit::initServer"
     ]
   },
   "mixins": [
