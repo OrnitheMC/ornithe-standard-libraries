@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-lifecycle-events",
-  "version": "0.7.0+mca1.0.1_01-mcb1.2_02",
+  "version": "0.8.0-alpha.1+mca1.0.1_01-mcb1.2_02",
   "environment": "*",
   "mixins": [
     "osl.lifecycle-events.mixins.json"
