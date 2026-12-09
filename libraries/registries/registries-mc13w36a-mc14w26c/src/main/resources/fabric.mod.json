@@ -4,8 +4,14 @@
   "version": "0.5.0+mc13w36a-mc14w26c",
   "environment": "*",
   "entrypoints": {
+    "init": [
+      "net.ornithemc.osl.registries.impl.RegistriesInit::init"
+    ],
     "client-init": [
-      "net.ornithemc.osl.registries.impl.RegistriesEntrypoint"
+      "net.ornithemc.osl.registries.impl.RegistriesInit::initClient"
+    ],
+    "server-init": [
+      "net.ornithemc.osl.registries.impl.RegistriesInit::initServer"
     ]
   },
   "mixins": [
@@ -19,6 +25,7 @@
     "osl-entrypoints": "\u003e\u003d0.5.0",
     "osl-lifecycle-events": "\u003e\u003d0.6.0",
     "osl-executors": "\u003e\u003d0.1.0",
+    "osl-crash-reports": "\u003e\u003d0.1.0",
     "osl-text-components": "\u003e\u003d0.1.0",
     "osl-networking": "\u003e\u003d0.12.1"
   },

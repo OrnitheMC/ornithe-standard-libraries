@@ -59,6 +59,22 @@ public class MinecraftClientEvents {
 	 * </pre>
 	 */
 	public static final Event<Consumer<Minecraft>> STOP = Event.consumer();
+	/**
+	 * This event is invoked after game shut-down.
+	 * 
+	 * <p>
+	 * Callbacks to this event should be registered in your mod's entrypoint,
+	 * and can be done as follows:
+	 * 
+	 * <pre>
+	 * {@code
+	 * MinecraftClientEvents.CLOSE.register(minecraft -> {
+	 * 	...
+	 * });
+	 * }
+	 * </pre>
+	 */
+	public static final Event<Consumer<Minecraft>> CLOSE = Event.consumer();
 
 	/**
 	 * This event is invoked each tick, before the client ticks.

@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 
 import net.minecraft.client.Minecraft;
 
@@ -64,6 +64,16 @@ public class MinecraftMixin {
 	}
 
 	@Inject(
+		method = "run",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private void osl$lifecycle$stopped(CallbackInfo ci) {
+		MinecraftAccess.INSTANCE = null;
+	}
+
+	@Inject(
 		method = "init",
 		at = @At(
 			value = "HEAD"
@@ -83,19 +93,31 @@ public class MinecraftMixin {
 		MinecraftClientEvents.READY.invoker().accept(MinecraftAccess.INSTANCE);
 	}
 
-	@WrapMethod(method = "shutdown")
-	private void osl$lifecycle$stop(Operation<Void> op) {
-		boolean triggerEvents = !this.stopped && MinecraftAccess.INSTANCE != null;
+	@Inject(
+		method = "shutdown",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$lifecycle$stop(CallbackInfo ci, @Share("osl$lifecycle$firstShutdown") LocalBooleanRef firstShutdown) {
+		firstShutdown.set(!this.stopped && MinecraftAccess.INSTANCE != null);
 
-		if (triggerEvents) {
+		if (firstShutdown.get()) {
 			this.stopped = true;
+
 			MinecraftClientEvents.STOP.invoker().accept(MinecraftAccess.INSTANCE);
 		}
+	}
 
-		op.call();
-
-		if (triggerEvents) {
-			MinecraftAccess.INSTANCE = null;
+	@Inject(
+		method = "shutdown",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private void osl$lifecycle$close(CallbackInfo ci, @Share("osl$lifecycle$firstShutdown") LocalBooleanRef firstShutdown) {
+		if (firstShutdown.get()) {
+			MinecraftClientEvents.CLOSE.invoker().accept(MinecraftAccess.INSTANCE);
 		}
 	}
 

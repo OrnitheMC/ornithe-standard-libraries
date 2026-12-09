@@ -7,15 +7,19 @@
 	"mixins": [
 		"common.BootstrapMixin",
 		"common.MinecraftServerMixin",
-		"common.ServerWorldMixin"
+		"common.ServerWorldMixin",
+		"common.WorldMixin",
+		"common.WorldStorageAccess"
 	],
 	"client": [
 		"client.ClientWorldMixin",
+		"client.IntegratedServerMixin",
 		"client.MinecraftMixin"
 	],
 	"server": [
 	],
 	"injectors": {
-		"defaultRequire": 1
+		"defaultRequire": 1,
+		"maxShiftBy": 5
 	}
 }

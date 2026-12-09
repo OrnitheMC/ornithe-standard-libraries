@@ -5,10 +5,7 @@
 	"compatibilityLevel": "JAVA_8",
 	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
-		"common.AlphaWorldStorageMixin",
-		"common.NbtCompoundAccess",
-		"common.WorldAccess",
-		"common.WorldMixin"
+		"common.NbtCompoundAccess"
 	],
 	"client": [
 		"client.ClientNetworkHandlerAccess",
