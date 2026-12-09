@@ -19,7 +19,7 @@ import net.ornithemc.conditionalmixin.annotations.Version;
 import net.ornithemc.osl.resource.loader.impl.mixin.common.MinecraftServerMixin;
 
 @Mixin(IntegratedServer.class)
-public class IntegratedServerMixin extends MinecraftServerMixin {
+public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 
 	@Conditional(minecraftVersion = @Version("<14w02a"))
 	@Inject(

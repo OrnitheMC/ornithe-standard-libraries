@@ -45,7 +45,7 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResource
 	gameSide = GameSide.CLIENT
 ))
 @Mixin(MinecraftServer.class)
-public class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
+public abstract class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
 
 	@Shadow
 	protected ServerWorld[] worlds;
