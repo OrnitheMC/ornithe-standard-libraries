@@ -2,8 +2,10 @@ package net.ornithemc.osl.commands.impl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +16,6 @@ import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -197,40 +198,31 @@ public final class BrigadierCommandsImpl {
 	}
 
 	public static List<String> convertSuggestionsToLegacyFormat(String command, Suggestions suggestions) {
-		List<String> legacySuggestions = new ArrayList<>();
-		boolean commandIsSingleWord = command.indexOf(' ') < 0;
+		Set<String> legacySuggestions = new LinkedHashSet<>();
+		int wordStart = command.lastIndexOf(' ') + 1;
+		String currentWord = command.substring(wordStart);
 
 		for (Suggestion suggestion : suggestions.getList()) {
-			if (commandIsSingleWord) {
-				legacySuggestions.add("/" + suggestion.getText());
-			} else {
-				boolean suggestionIsSingleWord = suggestion.getText().indexOf(' ') < 0;
+			String completedCommand = suggestion.apply(command);
 
-				StringRange range = suggestion.getRange();
-				int start = range.getStart();
-				int end = range.getEnd();
+			// legacy suggestions can only replace the last word
+			if (!completedCommand.regionMatches(true, 0, command, 0, wordStart)) {
+				continue;
+			}
 
-				if (suggestionIsSingleWord) {
-					int lastSpace = command.lastIndexOf(' ') + 1;
+			String completedWord = completedCommand.substring(wordStart);
+			int nextSpace = completedWord.indexOf(' ');
 
-					if (lastSpace == start) {
-						legacySuggestions.add(suggestion.getText());
-					} else {
-						// suggestion must be the completed word!
-						legacySuggestions.add(command.substring(lastSpace, start) + suggestion.getText());
-					}
-				} else {
-					int prefixLength = end - start;
+			// legacy suggestions do not complete subsequent words until you add a space!
+			if (nextSpace >= 0) {
+				completedWord = completedWord.substring(0, nextSpace);
+			}
 
-					if (suggestion.getText().charAt(prefixLength) == ' ') {
-						// legacy suggestions do not complete subsequent words until you add a space!
-					} else {
-						legacySuggestions.add(suggestion.getText().substring(prefixLength));
-					}
-				}
+			if (!completedWord.isEmpty() && !completedWord.equals(currentWord)) {
+				legacySuggestions.add(completedWord);
 			}
 		}
 
-		return legacySuggestions;
+		return new ArrayList<>(legacySuggestions);
 	}
 }
