@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
@@ -28,6 +29,8 @@ public class CommandSuggestionsMixin {
 
 	@Unique
 	private CompletableFuture<List<String>> clientCommandSuggestions;
+	@Unique
+	private int suggestionStart;
 
 	@Inject(
 		method = "requestSuggestions",
@@ -36,6 +39,8 @@ public class CommandSuggestionsMixin {
 		)
 	)
 	private void osl$commands$requestClientCommandSuggestions(String command, CallbackInfo ci) {
+		this.suggestionStart = command.lastIndexOf(' ') + 1;
+
 		if (this.clientCommandSuggestions != null) {
 			this.clientCommandSuggestions.cancel(false);
 		}
@@ -44,6 +49,21 @@ public class CommandSuggestionsMixin {
 		ClientCommandSource source = minecraft.getNetworkHandler().getSuggestionProvider();
 
 		this.clientCommandSuggestions = ClientCommandsImpl.getLegacySuggestions(source, command);
+	}
+
+	@ModifyExpressionValue(
+		method = {
+			"useSuggestion",
+			"acceptSuggestions"
+		},
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/widget/TextFieldWidget;getWordSkipPosition(IIZ)I"
+		)
+	)
+	private int osl$commands$replaceWholeSuggestion(int lastWordStart) {
+		// vanilla only replaces the last word, but suggestions can be multiple words
+		return Math.min(lastWordStart, this.suggestionStart);
 	}
 
 	@WrapMethod(
