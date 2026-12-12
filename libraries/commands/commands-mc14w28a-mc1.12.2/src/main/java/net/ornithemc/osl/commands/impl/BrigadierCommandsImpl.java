@@ -2,7 +2,9 @@ package net.ornithemc.osl.commands.impl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -232,5 +234,18 @@ public final class BrigadierCommandsImpl {
 		}
 
 		return legacySuggestions;
+	}
+
+	public static String[] mergeLegacySuggestions(List<String> brigadierSuggestions, String[] legacySuggestions) {
+		Map<String, String> suggestions = new LinkedHashMap<>();
+
+		for (String suggestion : brigadierSuggestions) {
+			suggestions.putIfAbsent(suggestion.toLowerCase(Locale.ROOT), suggestion);
+		}
+		for (String suggestion : legacySuggestions) {
+			suggestions.putIfAbsent(suggestion.toLowerCase(Locale.ROOT), suggestion);
+		}
+
+		return suggestions.values().toArray(new String[0]);
 	}
 }
