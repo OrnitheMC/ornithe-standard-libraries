@@ -38,6 +38,11 @@ public class CommandSuggestionsMixin {
 	private void osl$commands$requestClientCommandSuggestions(String command, CallbackInfo ci) {
 		if (this.clientCommandSuggestions != null) {
 			this.clientCommandSuggestions.cancel(false);
+			this.clientCommandSuggestions = null;
+		}
+
+		if (!command.startsWith("/")) {
+			return;
 		}
 
 		Minecraft minecraft = MinecraftInstance.get();
