@@ -16,6 +16,7 @@ import net.minecraft.server.network.handler.ServerPlayNetworkHandler;
 
 import net.ornithemc.osl.commands.api.server.command.CommandSourceStack;
 import net.ornithemc.osl.commands.impl.server.ServerCommandsImpl;
+import net.ornithemc.osl.core.impl.util.MinecraftVersion;
 
 @Mixin(ServerPlayNetworkHandler.class)
 public class ServerPlayNetworkHandlerMixin {
@@ -31,8 +32,17 @@ public class ServerPlayNetworkHandlerMixin {
 		)
 	)
 	private void osl$commands$insertBrigadierCommandSuggestions(ServerPlayNetworkHandler n, Packet<?> p, Operation<Void> op, @Local CommandSuggestionsC2SPacket packet) {
-		CommandSourceStack source = this.player.createCommandSourceStack();
 		String command = packet.getCommand();
+
+		// despite its name, requireLeadingSlash is true for command blocks, where the slash is optional
+		boolean isCommandBlock = MinecraftVersion.resolve().compareTo("15w34b") >= 0 && packet.requireLeadingSlash();
+
+		if (!command.startsWith("/") && !isCommandBlock) {
+			op.call(n, p);
+			return;
+		}
+
+		CommandSourceStack source = this.player.createCommandSourceStack();
 
 		ServerCommandsImpl.getLegacySuggestions(source, command).thenAccept(brigadierSuggestions -> {
 			String[] legacySuggestions = ((CommandSuggestionsS2CPacketAccess) p).accessSuggestions();
