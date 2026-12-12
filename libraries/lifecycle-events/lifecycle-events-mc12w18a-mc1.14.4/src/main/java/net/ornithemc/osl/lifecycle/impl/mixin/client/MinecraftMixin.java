@@ -63,13 +63,25 @@ public class MinecraftMixin {
 		MinecraftAccess.INSTANCE = (Minecraft)(Object)this;
 	}
 
+	@Conditional(minecraftVersion = @Version("<13w16a"))
 	@Inject(
 		method = "run",
 		at = @At(
 			value = "TAIL"
 		)
 	)
-	private void osl$lifecycle$stopped(CallbackInfo ci) {
+	private void osl$lifecycle$stopped1(CallbackInfo ci) {
+		MinecraftAccess.INSTANCE = null;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=13w16a"))
+	@Inject(
+		method = "_run",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private void osl$lifecycle$stopped2(CallbackInfo ci) {
 		MinecraftAccess.INSTANCE = null;
 	}
 
