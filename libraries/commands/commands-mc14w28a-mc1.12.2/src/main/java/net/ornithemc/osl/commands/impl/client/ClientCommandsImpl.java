@@ -1,5 +1,6 @@
 package net.ornithemc.osl.commands.impl.client;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -71,6 +72,10 @@ public final class ClientCommandsImpl {
 	}
 
 	public static CompletableFuture<List<String>> getLegacySuggestions(ClientCommandSource source, String command) {
+		if (!command.startsWith("/")) {
+			return CompletableFuture.completedFuture(Collections.emptyList());
+		}
+
 		return BrigadierCommandsImpl.getLegacySuggestions(dispatcher, source, command);
 	}
 
