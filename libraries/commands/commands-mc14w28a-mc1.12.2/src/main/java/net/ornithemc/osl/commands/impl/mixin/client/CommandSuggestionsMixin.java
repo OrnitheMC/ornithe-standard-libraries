@@ -43,6 +43,11 @@ public class CommandSuggestionsMixin {
 
 		if (this.clientCommandSuggestions != null) {
 			this.clientCommandSuggestions.cancel(false);
+			this.clientCommandSuggestions = null;
+		}
+
+		if (!command.startsWith("/")) {
+			return;
 		}
 
 		Minecraft minecraft = MinecraftInstance.get();
