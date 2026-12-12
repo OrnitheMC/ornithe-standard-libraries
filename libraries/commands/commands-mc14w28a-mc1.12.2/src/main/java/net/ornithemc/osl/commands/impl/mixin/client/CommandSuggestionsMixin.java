@@ -19,6 +19,7 @@ import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
 
 import net.ornithemc.osl.commands.api.client.command.ClientCommandSource;
+import net.ornithemc.osl.commands.impl.BrigadierCommandsImpl;
 import net.ornithemc.osl.commands.impl.client.ClientCommandsImpl;
 import net.ornithemc.osl.lifecycle.api.client.MinecraftInstance;
 
@@ -54,11 +55,7 @@ public class CommandSuggestionsMixin {
 			op.call((Object) suggestions);
 		} else {
 			this.clientCommandSuggestions.thenAccept(brigadierSuggestions -> {
-				int suggestionsTotal = brigadierSuggestions.size() + suggestions.length;
-				String[] legacySuggestions = brigadierSuggestions.toArray(new String[suggestionsTotal]);
-				System.arraycopy(suggestions, 0, legacySuggestions, brigadierSuggestions.size(), suggestions.length);
-
-				op.call((Object) legacySuggestions);
+				op.call((Object) BrigadierCommandsImpl.mergeLegacySuggestions(brigadierSuggestions, suggestions));
 
 				this.clientCommandSuggestions = null;
 			});
