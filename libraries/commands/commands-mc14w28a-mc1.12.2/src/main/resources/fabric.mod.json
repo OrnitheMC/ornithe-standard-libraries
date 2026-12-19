@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-commands",
-  "version": "0.2.1+mc14w28a-mc1.12.2",
+  "version": "0.2.2-alpha.1+mc14w28a-mc1.12.2",
   "environment": "*",
   "entrypoints": {
     "init": [
@@ -20,8 +20,9 @@
     "minecraft": "\u003e\u003d1.8-alpha.14.28.a \u003c\u003d1.12.2",
     "osl-core": "\u003e\u003d0.11.0",
     "osl-entrypoints": "\u003e\u003d0.5.0",
-    "osl-lifecycle-events": "\u003e\u003d0.6.0",
+    "osl-lifecycle-events": "\u003e\u003d0.8.0-",
     "osl-executors": "\u003e\u003d0.1.0",
+    "osl-crash-reports": "\u003e\u003d0.1.0",
     "osl-text-components": "\u003e\u003d0.2.0",
     "osl-networking": "\u003e\u003d0.12.1",
     "osl-registries": "\u003e\u003d0.5.0",
