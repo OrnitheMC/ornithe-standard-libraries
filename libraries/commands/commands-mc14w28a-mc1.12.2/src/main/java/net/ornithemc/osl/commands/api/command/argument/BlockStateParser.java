@@ -96,6 +96,7 @@ public class BlockStateParser {
 			}
 		} else {
 			this.parseBlock();
+			this.suggestions = NO_SUGGESTIONS;
 			if (!this.legacyFormat) {
 				this.suggestions = this::suggestStartPropertiesOrNbt;
 			}
