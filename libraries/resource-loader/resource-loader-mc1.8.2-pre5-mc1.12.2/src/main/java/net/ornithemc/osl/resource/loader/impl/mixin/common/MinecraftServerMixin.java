@@ -46,7 +46,7 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.DirectoryPackS
 import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResourcePackRepository;
 
 @Mixin(MinecraftServer.class)
-public class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
+public abstract class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
 
 	private static final boolean LOOT_TABLE_MANAGER_EXISTS = MinecraftVersion.resolve().compareTo("15w43a") >= 0;
 	private static final boolean FUNCTION_MANAGER_EXISTS = MinecraftVersion.resolve().compareTo("1.12-pre1") >= 0;

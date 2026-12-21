@@ -35,7 +35,7 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.DirectoryPackS
 import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResourcePackRepository;
 
 @Mixin(MinecraftServer.class)
-public class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
+public abstract class MinecraftServerMixin implements MainThreadExecutor, MinecraftServerExtension {
 
 	@Shadow
 	protected ServerWorld[] worlds;
