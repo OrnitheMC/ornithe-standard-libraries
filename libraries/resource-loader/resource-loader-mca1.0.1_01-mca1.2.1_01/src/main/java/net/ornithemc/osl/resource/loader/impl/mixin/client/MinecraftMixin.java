@@ -102,7 +102,7 @@ public class MinecraftMixin implements MinecraftExtension, DataPackServer {
 			target = "net/minecraft/client/render/texture/TextureManager"
 		)
 	)
-	private void osl$resource_loader$initPackRepository(CallbackInfo ci) {
+	private void osl$resource_loader$initPackRepositoryAndSetResourceManager(CallbackInfo ci) {
 		Path dir = this.gameDir.toPath();
 
 		this.packRepository = SimpleResourcePackRepository.client();
@@ -126,25 +126,23 @@ public class MinecraftMixin implements MinecraftExtension, DataPackServer {
 				this.packRepository.setSelectedPacks(Collections.singleton(summary.getId()));
 			}
 		}
-	}
 
-	@Inject(
-		method = "init",
-		at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/client/Minecraft;textureManager:Lnet/minecraft/client/render/texture/TextureManager;",
-			ordinal = 0,
-			shift = Shift.AFTER
-		)
-	)
-	private void osl$resource_loader$initResourceManager(CallbackInfo ci) {
 		this.resourceManager = SimpleReloadableResourceManager.client();
 
 		this.resourceManager.reset();
 		this.resourceManager.addAll(this.packRepository.openSelectedPacks());
 
 		this.reloadResources();
+	}
 
+	@Inject(
+		method = "init",
+		at = @At(
+			value = "NEW",
+			target = "net/minecraft/client/gui/GameGui" // after all Vanilla reload listeners
+		)
+	)
+	private void osl$resource_loader$initResourceManager(CallbackInfo ci) {
 		this.resourceManager.registerReloadedReloader(AssetsReloaders.TEXTURE_MANAGER, (ResourceReloader) this.textureManager);
 
 		this.resourceManager.init();
