@@ -15,15 +15,19 @@ import net.minecraft.client.render.texture.TextureManager;
 import net.minecraft.client.render.world.WorldRenderer;
 import net.minecraft.world.World;
 
+import net.ornithemc.osl.lifecycle.api.world.WorldSave;
 import net.ornithemc.osl.resource.loader.api.client.MinecraftExtension;
 import net.ornithemc.osl.resource.loader.api.client.resource.reload.AssetsReloaders;
+import net.ornithemc.osl.resource.loader.api.resource.manager.ReloadableResourceManager;
 import net.ornithemc.osl.resource.loader.api.resource.reload.ResourceReloader;
+import net.ornithemc.osl.resource.loader.impl.DataPackServer;
 import net.ornithemc.osl.resource.loader.impl.ResourceLoader;
+import net.ornithemc.osl.resource.loader.impl.ServerResourceManager;
 import net.ornithemc.osl.resource.loader.impl.resource.manager.SimpleReloadableResourceManager;
 import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResourcePackRepository;
 
 @Mixin(Minecraft.class)
-public class MinecraftMixin implements MinecraftExtension {
+public class MinecraftMixin implements MinecraftExtension, DataPackServer {
 
 	@Shadow
 	private TextureManager textureManager;
@@ -36,6 +40,8 @@ public class MinecraftMixin implements MinecraftExtension {
 	private SimpleResourcePackRepository packRepository;
 	@Unique
 	private SimpleReloadableResourceManager resourceManager;
+	@Unique
+	private ServerResourceManager serverResourceManager;
 
 	@Inject(
 		method = "<init>",
@@ -60,6 +66,16 @@ public class MinecraftMixin implements MinecraftExtension {
 					.collect(Collectors.joining(", "));
 			});
 		});
+	}
+
+	@Inject(
+		method = "<init>*",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private void osl$resource_loader$initDataPacks(CallbackInfo ci) {
+		this.serverResourceManager = new ServerResourceManager(this);
 	}
 
 	@Inject(
@@ -100,6 +116,10 @@ public class MinecraftMixin implements MinecraftExtension {
 
 	@Override
 	public void reloadResources() {
+		if (this.world != null && !this.world.isMultiplayer) {
+			this.serverResourceManager.reloadDataPacks(this.world.getData());
+		}
+
 		this.packRepository.reload();
 
 		try { 
@@ -111,5 +131,14 @@ public class MinecraftMixin implements MinecraftExtension {
 		if (this.worldRenderer != null && this.world != null) {
 			this.worldRenderer.reload();
 		}
+	}
+
+	@Override
+	public void initDataPacks(WorldSave world) {
+		this.serverResourceManager.loadDataPacks(world);
+	}
+
+	@Override
+	public void registerDataReloaders(ReloadableResourceManager resourceManager) {
 	}
 }

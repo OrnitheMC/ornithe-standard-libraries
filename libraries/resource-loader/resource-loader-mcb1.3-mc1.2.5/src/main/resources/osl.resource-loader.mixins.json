@@ -5,6 +5,7 @@
 	"compatibilityLevel": "JAVA_8",
 	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
+		"common.WorldDataMixin"
 	],
 	"client": [
 		"client.DirectoryTexturePackAccess",
@@ -17,6 +18,7 @@
 		"client.ZippedTexturePackAccess"
 	],
 	"server": [
+		"server.MinecraftServerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
