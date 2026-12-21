@@ -6,7 +6,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -95,20 +94,27 @@ public class MinecraftMixin implements MinecraftExtension {
 	@Inject(
 		method = "init",
 		at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/client/Minecraft;textureManager:Lnet/minecraft/client/render/texture/TextureManager;",
-			ordinal = 0,
-			shift = Shift.AFTER
+			value = "NEW",
+			target = "net/minecraft/client/render/texture/TextureManager"
 		)
 	)
-	private void osl$resource_loader$initResourceManager(CallbackInfo ci) {
+	private void osl$resource_loader$setResourceManager(CallbackInfo ci) {
 		this.resourceManager = SimpleReloadableResourceManager.client();
 
 		this.resourceManager.reset();
 		this.resourceManager.addAll(this.packRepository.openSelectedPacks());
 
 		this.reloadResources();
+	}
 
+	@Inject(
+		method = "init",
+		at = @At(
+			value = "NEW",
+			target = "net/minecraft/client/gui/GameGui" // after all Vanilla reload listeners
+		)
+	)
+	private void osl$resource_loader$initResourceManager(CallbackInfo ci) {
 		this.resourceManager.registerReloadedReloader(AssetsReloaders.TEXTURE_MANAGER, (ResourceReloader) this.textureManager);
 
 		this.resourceManager.init();
