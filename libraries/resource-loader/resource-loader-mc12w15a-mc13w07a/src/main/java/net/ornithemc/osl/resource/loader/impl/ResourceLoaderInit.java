@@ -8,7 +8,7 @@ public class ResourceLoaderInit {
 	private static final boolean WORLDS_RUN_LOCALLY = MinecraftVersion.resolve().compareTo("12w18a") < 0;
 
 	public static void init() {
-		if (WORLDS_RUN_LOCALLY) {
+		if (!WORLDS_RUN_LOCALLY) {
 			MinecraftServerEvents.LOAD_WORLD_SAVE.register(DataPackServer::initDataPacks);
 		}
 	}
@@ -17,7 +17,7 @@ public class ResourceLoaderInit {
 	}
 
 	public static void initServer() {
-		if (!WORLDS_RUN_LOCALLY) {
+		if (WORLDS_RUN_LOCALLY) {
 			MinecraftServerEvents.LOAD_WORLD_SAVE.register(DataPackServer::initDataPacks);
 		}
 	}
