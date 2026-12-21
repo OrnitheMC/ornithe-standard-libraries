@@ -10,7 +10,6 @@
 	"client": [
 		"client.AbstractTexturePackAccess",
 		"client.AbstractTexturePackMixin",
-		"client.IntegratedServerMixin",
 		"client.MinecraftMixin",
 		"client.TextureManagerMixin",
 		"client.TexturePackListMixin",

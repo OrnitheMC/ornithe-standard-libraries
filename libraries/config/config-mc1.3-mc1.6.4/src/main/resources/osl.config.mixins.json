@@ -4,9 +4,8 @@
 	"package": "net.ornithemc.osl.config.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
-		"common.AlphaWorldStorageMixin",
 		"common.MinecraftServerMixin",
-		"common.WorldStorageMixin"
+		"common.NbtListMixin"
 	],
 	"client": [
 	],

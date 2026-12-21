@@ -4,15 +4,12 @@
 	"package": "net.ornithemc.osl.resource.loader.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
-		"common.AlphaWorldStorageMixin",
 		"common.MinecraftServerMixin",
-		"common.WorldDataMixin",
-		"common.WorldStorageMixin"
+		"common.WorldDataMixin"
 	],
 	"client": [
 		"client.AbstractTexturePackAccess",
 		"client.AbstractTexturePackMixin",
-		"client.IntegratedServerMixin",
 		"client.MinecraftMixin",
 		"client.TextureManagerMixin",
 		"client.TexturePackListMixin",
