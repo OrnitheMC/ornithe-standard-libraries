@@ -3,11 +3,18 @@
 	"minVersion": "0.8",
 	"package": "net.ornithemc.osl.executors.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
+	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
-		"common.MinecraftServerMixin"
+		"common.MinecraftServerMixin",
+		"common.MinecraftServerMixin$Early",
+		"common.MinecraftServerMixin$Middle",
+		"common.MinecraftServerMixin$Late"
 	],
 	"client": [
-		"client.MinecraftMixin"
+		"client.MinecraftMixin",
+		"client.MinecraftMixin$Early",
+		"client.MinecraftMixin$Middle",
+		"client.MinecraftMixin$Late"
 	],
 	"server": [
 		"server.MinecraftServerMixin"
