@@ -26,7 +26,7 @@ public abstract class PathResourcePack extends AbstractResourcePack {
 	private static final FileSystem DEFAULT_FS = FileSystems.getDefault();
 
 	public static boolean fileExists(Path path) {
-		return path.getFileSystem() == DEFAULT_FS ? path.toFile().exists() : Files.exists(path);
+		return path.getFileSystem() == DEFAULT_FS ? path.toFile().isFile() : Files.isRegularFile(path);
 	}
 
 	private List<Path> rootPaths;

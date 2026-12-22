@@ -1,6 +1,7 @@
 package net.ornithemc.osl.resource.loader.api.resource;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
+import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
 import net.ornithemc.osl.core.impl.util.NamespacedIdentifierException;
 import net.ornithemc.osl.core.impl.util.NamespacedIdentifierImpl;
 import net.ornithemc.osl.resource.loader.impl.resource.pack.ResourcePacks;
@@ -12,6 +13,17 @@ public final class ResourceLocation {
 
 	private static final boolean NO_UPPER_CASE = ResourcePacks.getSupportedFormat() > 2;
 	private static final boolean STRICT_VALIDATION = ResourcePacks.getSupportedFormat() > 3;
+
+	/**
+	 * Construct a resource location from the default namespace and the given path.
+	 * 
+	 * @return a resource location with the default namespace and the given path.
+	 * @throws NamespacedIdentifierException
+	 * 	 if the resource location contains illegal characters.
+	 */
+	public static NamespacedIdentifier of(String path) {
+		return of(NamespacedIdentifiers.DEFAULT_NAMESPACE, path);
+	}
 
 	/**
 	 * Construct a resource location from the given namespace and path.
