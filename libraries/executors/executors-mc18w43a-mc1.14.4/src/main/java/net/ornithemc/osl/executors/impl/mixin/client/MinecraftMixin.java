@@ -70,7 +70,7 @@ public abstract class MinecraftMixin implements MainThreadExecutor {
 
 		@Override
 		public void schedule(Runnable task) {
-			((BlockableEventLoop) (Object) this).tell(task);
+			((BlockableEventLoop) (Object) this).tell(((BlockableEventLoop) (Object) this).wrapTask(task));
 		}
 	}
 }

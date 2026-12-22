@@ -4,3 +4,4 @@ transitive-inject-interface	net/minecraft/client/Minecraft	net/ornithemc/osl/exe
 transitive-inject-interface	net/minecraft/server/MinecraftServer	net/ornithemc/osl/executors/api/MainThreadExecutor
 
 accessible	field	net/minecraft/util/BlockableEventLoop	tasks	Ljava/util/Queue;
+accessible	method	net/minecraft/util/BlockableEventLoop	wrapTask	(Ljava/lang/Runnable;)Ljava/lang/Runnable;
