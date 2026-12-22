@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.ornithemc.osl.resource.loader.impl.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
+	"mixins": [
+		"common.WorldDataMixin"
+	],
+	"client": [
+		"client.MinecraftMixin",
+		"client.TextureManagerMixin",
+		"client.TexturePackMixin",
+		"client.TexturePacksMixin",
+		"client.TexturePacksScreenMixin",
+		"client.ZippedTexturePackAccess"
+	],
+	"server": [
+		"server.MinecraftServerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
