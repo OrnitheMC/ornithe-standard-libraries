@@ -38,6 +38,11 @@ public class ChatScreenMixin extends Screen {
 	private void osl$commands$requestClientCommandSuggestions(String command, String remainder, CallbackInfo ci) {
 		if (this.clientCommandSuggestions != null) {
 			this.clientCommandSuggestions.cancel(false);
+			this.clientCommandSuggestions = null;
+		}
+
+		if (!command.startsWith("/")) {
+			return;
 		}
 
 		ClientPlayNetworkHandler networkHandler = this.minecraft.getNetworkHandler();
