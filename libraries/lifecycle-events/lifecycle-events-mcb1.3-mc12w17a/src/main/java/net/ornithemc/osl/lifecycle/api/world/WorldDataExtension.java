@@ -4,4 +4,8 @@ public interface WorldDataExtension {
 
 	String getName();
 
+	boolean isInitialized();
+
+	void setInitialized(boolean initialized);
+
 }
