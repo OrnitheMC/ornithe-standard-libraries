@@ -25,6 +25,10 @@ public class TextConverters {
 	}
 
 	public static <T> T convert(TextComponent text, Class<T> type) {
+		if (type.isAssignableFrom(text.getClass())) {
+			return type.cast(text);
+		}
+
 		TextConverter<?> converter = converters.get(type);
 
 		if (converter == null) {

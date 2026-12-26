@@ -26,6 +26,11 @@ public class TextResolvers {
 
 	public static TextComponent resolve(Object o) {
 		Class<?> type = o.getClass();
+
+		if (TextComponent.class.isAssignableFrom(type)) {
+			return TextComponent.class.cast(o);
+		}
+
 		TextResolver<?> resolver = resolvers.get(type);
 
 		if (resolver == null) {
