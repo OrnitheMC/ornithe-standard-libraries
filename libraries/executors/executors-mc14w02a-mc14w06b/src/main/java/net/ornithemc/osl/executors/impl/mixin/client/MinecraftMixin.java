@@ -41,13 +41,18 @@ public class MinecraftMixin implements MainThreadExecutor {
 	}
 
 	@Override
-	public void execute(Runnable command) {
+	public void execute(Runnable task) {
 		if (this.isRunningOnSameThread()) {
-			command.run();
+			task.run();
 		} else {
-			synchronized (this.pendingTasks) {
-				this.pendingTasks.add(command);
-			}
+			this.schedule(task);
+		}
+	}
+
+	@Override
+	public void schedule(Runnable task) {
+		synchronized (this.pendingTasks) {
+			this.pendingTasks.add(task);
 		}
 	}
 
