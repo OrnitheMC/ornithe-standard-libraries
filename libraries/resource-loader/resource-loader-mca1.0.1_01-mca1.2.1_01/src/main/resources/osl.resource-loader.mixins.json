@@ -4,6 +4,7 @@
 	"package": "net.ornithemc.osl.resource.loader.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
+		"common.WorldDataMixin"
 	],
 	"client": [
 		"client.GameOptionsMixin",
