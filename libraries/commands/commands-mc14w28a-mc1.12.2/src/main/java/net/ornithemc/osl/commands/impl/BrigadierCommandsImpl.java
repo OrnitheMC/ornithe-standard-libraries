@@ -14,7 +14,6 @@ import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -198,36 +197,21 @@ public final class BrigadierCommandsImpl {
 
 	public static List<String> convertSuggestionsToLegacyFormat(String command, Suggestions suggestions) {
 		List<String> legacySuggestions = new ArrayList<>();
-		boolean commandIsSingleWord = command.indexOf(' ') < 0;
+		int wordStart = command.lastIndexOf(' ') + 1;
+		String currentWord = command.substring(wordStart);
 
 		for (Suggestion suggestion : suggestions.getList()) {
-			if (commandIsSingleWord) {
-				legacySuggestions.add("/" + suggestion.getText());
-			} else {
-				boolean suggestionIsSingleWord = suggestion.getText().indexOf(' ') < 0;
+			String completedCommand = suggestion.apply(command);
 
-				StringRange range = suggestion.getRange();
-				int start = range.getStart();
-				int end = range.getEnd();
+			// legacy suggestions can only replace the last word
+			if (!completedCommand.regionMatches(true, 0, command, 0, wordStart)) {
+				continue;
+			}
 
-				if (suggestionIsSingleWord) {
-					int lastSpace = command.lastIndexOf(' ') + 1;
+			String legacySuggestion = completedCommand.substring(wordStart);
 
-					if (lastSpace == start) {
-						legacySuggestions.add(suggestion.getText());
-					} else {
-						// suggestion must be the completed word!
-						legacySuggestions.add(command.substring(lastSpace, start) + suggestion.getText());
-					}
-				} else {
-					int prefixLength = end - start;
-
-					if (suggestion.getText().charAt(prefixLength) == ' ') {
-						// legacy suggestions do not complete subsequent words until you add a space!
-					} else {
-						legacySuggestions.add(suggestion.getText().substring(prefixLength));
-					}
-				}
+			if (!legacySuggestion.isEmpty() && !legacySuggestion.equals(currentWord)) {
+				legacySuggestions.add(legacySuggestion);
 			}
 		}
 
