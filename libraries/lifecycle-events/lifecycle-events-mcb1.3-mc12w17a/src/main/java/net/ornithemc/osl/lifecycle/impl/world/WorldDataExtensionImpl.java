@@ -8,4 +8,14 @@ public interface WorldDataExtensionImpl extends WorldDataExtension {
 	default String getName() {
 		throw new AbstractMethodError();
 	}
+
+	@Override
+	default boolean isInitialized() {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	default void setInitialized(boolean initialized) {
+		throw new AbstractMethodError();
+	}
 }
