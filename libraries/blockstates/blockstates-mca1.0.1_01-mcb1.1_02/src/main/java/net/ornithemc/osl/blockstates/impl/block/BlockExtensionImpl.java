@@ -71,7 +71,7 @@ public interface BlockExtensionImpl extends BlockExtension {
 
 	@Override
 	@Environment(EnvType.CLIENT)
-	default int getSprite(BlockState state, Direction face) {
+	default int getSpriteIndex(BlockState state, Direction face) {
 		throw new AbstractMethodError();
 	}
 

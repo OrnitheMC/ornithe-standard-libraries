@@ -50,7 +50,7 @@ public interface BlockExtension {
 	@Environment(EnvType.CLIENT)
 	int getColorTint(WorldView world, BlockPos pos);
 
-	int getSprite(BlockState state, Direction face);
+	int getSpriteIndex(BlockState state, Direction face);
 
 	@Environment(EnvType.CLIENT)
 	int getLightColor(WorldView world, BlockPos pos);

@@ -143,7 +143,7 @@ public class BlockMixin implements BlockExtension {
 	public int getSpriteIndex(int face, int metadata) { return 0; }
 
 	@Override
-	public int getSprite(BlockState state, Direction face) {
+	public int getSpriteIndex(BlockState state, Direction face) {
 		return this.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 

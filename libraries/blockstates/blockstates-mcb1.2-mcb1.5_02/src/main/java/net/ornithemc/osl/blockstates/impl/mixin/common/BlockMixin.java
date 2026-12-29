@@ -135,7 +135,7 @@ public class BlockMixin implements BlockExtension {
 
 	@Override
 	@Environment(EnvType.CLIENT)
-	public int getSprite(BlockState state, Direction face) {
+	public int getSpriteIndex(BlockState state, Direction face) {
 		return this.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 
