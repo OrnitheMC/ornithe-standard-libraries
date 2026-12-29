@@ -19,7 +19,7 @@ import net.minecraft.server.FunctionManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.PlayerManager;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 import net.minecraft.world.storage.WorldStorage;
 
 import net.ornithemc.conditionalmixin.annotations.Conditional;
@@ -56,7 +56,7 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 
 	@Conditional(minecraftVersion = @Version(">=15w43a"))
 	@Unique
-	private LootTables lootTables;
+	private LootTableManager lootTables;
 	@Conditional(minecraftVersion = @Version(">=1.12-pre1"))
 	@Unique
 	private FunctionManager functions;
@@ -93,10 +93,10 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 		method = "reloadResources",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/loot/LootTables;reload()V"
+			target = "Lnet/minecraft/world/gen/loot/LootTableManager;reload()V"
 		)
 	)
-	private void osl$resource_loader$cancelLootTablesReload(LootTables lootTables) {
+	private void osl$resource_loader$cancelLootTablesReload(LootTableManager lootTables) {
 		// the loot table manager is added as a resource reload listener
 	}
 
@@ -138,7 +138,7 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 
 	@Conditional(minecraftVersion = @Version(">=15w43a"))
 	@Override
-	public LootTables getLootTables() {
+	public LootTableManager getLootTables() {
 		return this.lootTables;
 	}
 
@@ -172,7 +172,7 @@ public abstract class MinecraftServerMixin implements MainThreadExecutor, Minecr
 		File dataDir = new File(world.directory().toFile(), "data");
 
 		if (LOOT_TABLE_MANAGER_EXISTS) {
-			this.lootTables = new LootTables(new File(dataDir, "loot_tables"));
+			this.lootTables = new LootTableManager(new File(dataDir, "loot_tables"));
 		}
 		if (FUNCTION_MANAGER_EXISTS) {
 			this.functions = new FunctionManager(new File(dataDir, "functions"), (MinecraftServer) (Object) this);

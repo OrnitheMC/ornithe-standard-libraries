@@ -2,12 +2,11 @@ package net.ornithemc.osl.resource.loader.impl.adapter;
 
 import java.util.concurrent.CompletableFuture;
 
-import net.minecraft.unmapped.C_17695012;
-import net.minecraft.unmapped.C_75765617;
+import net.minecraft.util.Unit;
 
 import net.ornithemc.osl.resource.loader.api.resource.reload.ResourceReload;
 
-class ResourceReloadAdapter implements C_17695012 {
+class ResourceReloadAdapter implements net.minecraft.resource.manager.ResourceReload {
 
 	private final ResourceReload resourceReload;
 
@@ -16,27 +15,27 @@ class ResourceReloadAdapter implements C_17695012 {
 	}
 
 	@Override
-	public boolean m_16882347() {
+	public boolean isApplying() {
 		return this.resourceReload.isApplying();
 	}
 
 	@Override
-	public void m_29451477() {
+	public void checkExceptions() {
 		this.resourceReload.checkExceptions();
 	}
 
 	@Override
-	public CompletableFuture<C_75765617> m_58614058() {
-		return this.resourceReload.result().thenApply(u -> C_75765617.INSTANCE);
+	public CompletableFuture<Unit> getResult() {
+		return this.resourceReload.result().thenApply(u -> Unit.INSTANCE);
 	}
 
 	@Override
-	public boolean m_77649850() {
+	public boolean isDone() {
 		return this.resourceReload.isDone();
 	}
 
 	@Override
-	public float m_98266169() {
+	public float getProgress() {
 		return this.resourceReload.getProgress();
 	}
 }

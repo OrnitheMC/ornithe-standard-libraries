@@ -101,7 +101,7 @@ public interface BlockStateMixin extends BlockStateExtension {
 	@Override
 	@Environment(EnvType.CLIENT)
 	default int getColorTint(WorldView world, BlockPos pos) {
-		return this.getBlock().getColor(world, pos);
+		return this.getBlock().getColorTint(world, pos);
 	}
 
 	@Override
@@ -174,7 +174,7 @@ public interface BlockStateMixin extends BlockStateExtension {
 	@Override
 	@Environment(EnvType.CLIENT)
 	default BlockState getStateForItemModel() {
-		return this.getBlock().getStateForRendering((BlockState) this);
+		return this.getBlock().getStateForItemModel((BlockState) this);
 	}
 
 	@Override

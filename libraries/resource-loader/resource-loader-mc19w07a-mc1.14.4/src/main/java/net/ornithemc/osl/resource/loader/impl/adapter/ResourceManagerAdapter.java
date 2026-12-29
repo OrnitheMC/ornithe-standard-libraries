@@ -14,10 +14,10 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import net.minecraft.resource.Identifier;
+import net.minecraft.resource.manager.ResourceReload;
 import net.minecraft.resource.pack.Pack;
-import net.minecraft.unmapped.C_17695012;
-import net.minecraft.unmapped.C_45729948;
-import net.minecraft.unmapped.C_75765617;
+import net.minecraft.util.Unit;
+import net.minecraft.util.profiler.DummyProfiler;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.resource.loader.api.resource.Resource;
@@ -62,7 +62,7 @@ public class ResourceManagerAdapter implements net.minecraft.resource.manager.Re
 	}
 
 	@Override
-	public boolean m_12351820(Identifier location) {
+	public boolean hasResource(Identifier location) {
 		return this.resourceManager.hasResource(location);
 	}
 
@@ -79,18 +79,18 @@ public class ResourceManagerAdapter implements net.minecraft.resource.manager.Re
 	}
 
 	@Override
-	public C_17695012 m_24284863(Executor backgroundExecutor, Executor mainThreadExecutor, CompletableFuture<C_75765617> initialTask) {
+	public ResourceReload createQueuedReload(Executor backgroundExecutor, Executor mainThreadExecutor, CompletableFuture<Unit> initialTask) {
 		return new ResourceReloadAdapter(this.resourceManager.startPartialReload(backgroundExecutor, mainThreadExecutor, initialTask));
 	}
 
 	@Override
-	public C_17695012 m_73356589(Executor backgroundExecutor, Executor mainThreadExecutor, CompletableFuture<C_75765617> initialTask, List<Pack> selectedPacks) {
+	public ResourceReload createFullReload(Executor backgroundExecutor, Executor mainThreadExecutor, CompletableFuture<Unit> initialTask, List<Pack> selectedPacks) {
 		return new ResourceReloadAdapter(this.resourceManager.startReload(this.wrapPacks(selectedPacks), backgroundExecutor, mainThreadExecutor, initialTask));
 	}
 
 	@Override
-	public CompletableFuture<C_75765617> reload(Executor backgroundExecutor, Executor mainThreadExecutor, List<Pack> selectedPacks, CompletableFuture<C_75765617> initialTask) {
-		return this.resourceManager.startReload(this.wrapPacks(selectedPacks), backgroundExecutor, mainThreadExecutor, initialTask).result().thenApply(u -> C_75765617.INSTANCE);
+	public CompletableFuture<Unit> reload(Executor backgroundExecutor, Executor mainThreadExecutor, List<Pack> selectedPacks, CompletableFuture<Unit> initialTask) {
+		return this.resourceManager.startReload(this.wrapPacks(selectedPacks), backgroundExecutor, mainThreadExecutor, initialTask).result().thenApply(u -> Unit.INSTANCE);
 	}
 
 	private net.minecraft.resource.Resource wrapResource(NamespacedIdentifier location, Optional<Resource> resource) throws IOException {
@@ -143,7 +143,7 @@ public class ResourceManagerAdapter implements net.minecraft.resource.manager.Re
 		@Override
 		public CompletableFuture<Void> reloadResources(SharedState state, ReloadStep previousStep, Executor reloadExecutor, Executor applyExecutor) {
 			if (state.resourceManager() == ResourceManagerAdapter.this.resourceManager) {
-				return this.listener.m_24588393(previousStep::await, ResourceManagerAdapter.this, C_45729948.f_29046737, C_45729948.f_29046737, reloadExecutor, applyExecutor);
+				return this.listener.reload(previousStep::await, ResourceManagerAdapter.this, DummyProfiler.INSTANCE, DummyProfiler.INSTANCE, reloadExecutor, applyExecutor);
 			} else {
 				throw new IllegalStateException("Woah there, who hijacked the resource manager?");
 			}

@@ -130,20 +130,20 @@ public class BlockMixin implements BlockExtension {
 
 	@Shadow
 	@Environment(EnvType.CLIENT)
-	public int getColor(WorldView world, int x, int y, int z) { return 0; }
+	public int getColorTint(WorldView world, int x, int y, int z) { return 0; }
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public int getColorTint(WorldView world, BlockPos pos) {
-		return this.getColor(world, pos.x(), pos.y(), pos.z());
+		return this.getColorTint(world, pos.x(), pos.y(), pos.z());
 	}
 
 	@Shadow
-	public int getSprite(int face, int metadata) { return 0; }
+	public int getSpriteIndex(int face, int metadata) { return 0; }
 
 	@Override
 	public int getSprite(BlockState state, Direction face) {
-		return this.getSprite(face.data3d(), this.getMetadataFromState(state));
+		return this.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 
 	@Shadow

@@ -9,7 +9,7 @@ import net.minecraft.util.registry.DefaultedIdRegistry;
 @Mixin(DefaultedIdRegistry.class)
 public interface DefaultedIdRegistryAccess {
 
-	@Accessor("defaultId")
+	@Accessor("defaultKey")
 	Identifier accessDefaultId();
 
 }

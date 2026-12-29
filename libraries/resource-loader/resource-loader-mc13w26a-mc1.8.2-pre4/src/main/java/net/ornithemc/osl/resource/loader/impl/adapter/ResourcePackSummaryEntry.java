@@ -6,8 +6,8 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
-import net.minecraft.client.gui.screen.ResourcePacksScreen;
-import net.minecraft.client.gui.screen.resourcepack.ResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePacksScreen;
 import net.minecraft.client.render.texture.DynamicTexture;
 import net.minecraft.client.render.texture.TextureUtil;
 import net.minecraft.resource.Identifier;

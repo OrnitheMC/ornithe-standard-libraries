@@ -7,7 +7,7 @@ import java.util.Set;
 
 import net.minecraft.client.render.texture.TextureUtil;
 import net.minecraft.client.resource.metadata.ResourceMetadataSection;
-import net.minecraft.client.resource.metadata.ResourceMetadataSerializerRegistry;
+import net.minecraft.client.resource.metadata.ResourceMetadataSerializers;
 import net.minecraft.resource.Identifier;
 
 import net.ornithemc.osl.core.api.util.function.IOSupplier;
@@ -47,7 +47,7 @@ class ResourcePackAdapter implements net.minecraft.client.resource.pack.Resource
 	}
 
 	@Override
-	public <T extends ResourceMetadataSection> T getMetadataSection(ResourceMetadataSerializerRegistry metadataSerializers, String name) throws IOException {
+	public <T extends ResourceMetadataSection> T getMetadataSection(ResourceMetadataSerializers metadataSerializers, String name) throws IOException {
 		return CustomResourcePackAccess.invokeGetMetadataSection(metadataSerializers, this.pack.getResource(ResourcePack.METADATA_FILE), name);
 	}
 

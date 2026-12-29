@@ -238,7 +238,7 @@ public abstract class BlockMixin implements BlockExtension {
 	@Inject(
 		method = {
 			"m_38282266",
-			"registerSprites"
+			"loadSprites"
 		},
 		at = @At(
 			value = "HEAD"

@@ -12,7 +12,7 @@ public final class EntityTypes {
 	/**
 	 * @return a new entity type builder with the given entity factory and mob category.
 	 */
-	public static <T extends Entity> EntityType.Builder<T> builder(EntityType.C_34376702<T> factory, MobCategory category) {
+	public static <T extends Entity> EntityType.Builder<T> builder(EntityType.Factory<T> factory, MobCategory category) {
 		return EntityType.Builder.of(factory, category);
 	}
 }

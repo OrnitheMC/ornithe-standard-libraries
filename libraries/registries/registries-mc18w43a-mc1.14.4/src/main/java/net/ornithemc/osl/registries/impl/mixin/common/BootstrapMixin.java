@@ -20,7 +20,7 @@ public class BootstrapMixin {
 		method = "init",
 		at = @At(
 			value = "FIELD",
-			target = "Lnet/minecraft/util/registry/Registry;REGISTRY:Lnet/minecraft/unmapped/C_06803903;",
+			target = "Lnet/minecraft/util/registry/Registry;REGISTRY:Lnet/minecraft/util/registry/MutableRegistry;",
 			opcode = Opcodes.GETSTATIC
 		)
 	)

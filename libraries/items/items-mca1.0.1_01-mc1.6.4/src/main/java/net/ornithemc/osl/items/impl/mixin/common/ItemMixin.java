@@ -216,7 +216,7 @@ public class ItemMixin implements ItemExtension {
 
 	@Conditional(minecraftVersion = @Version(">=13w02 <13w24a"), gameSide = GameSide.CLIENT)
 	@Inject(
-		method = "registerSprites",
+		method = "loadSprites",
 		at = @At(
 			value = "HEAD"
 		)

@@ -58,7 +58,7 @@ public class WrappedIdRegistry<T> implements ClearableRegistry<T> {
 
 	@Override
 	public <V extends T> V register(int id, ResourceKey<T> key, V value) {
-		this.registry.m_26252208(id, this.deserializeKey(key.identifier()), value);
+		this.registry.register(id, this.deserializeKey(key.identifier()), value);
 		return value;
 	}
 

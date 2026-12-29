@@ -33,7 +33,7 @@ public class FunctionManagerMixin implements ResourceReloadListener {
 	private static final String EXTENSION = MinecraftVersion.resolve().compareTo("1.12-pre3") < 0 ? ".txt" : ".mcfunction";
 
 	@Shadow
-	private Map<Identifier, CommandFunction> customFunctions;
+	private Map<Identifier, CommandFunction> functions;
 
 	@Unique
 	private ResourceManager resourceManager;
@@ -60,7 +60,7 @@ public class FunctionManagerMixin implements ResourceReloadListener {
 	)
 	private void osl$resource_loader$loadFromResources(CallbackInfo ci) {
 		if (this.resourceManager != null) {
-			this.loadFromResources(this.customFunctions);
+			this.loadFromResources(this.functions);
 		}
 	}
 

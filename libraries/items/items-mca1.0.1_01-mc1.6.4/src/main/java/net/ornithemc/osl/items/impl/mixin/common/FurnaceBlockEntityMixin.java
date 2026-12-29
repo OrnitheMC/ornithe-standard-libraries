@@ -35,7 +35,7 @@ public class FurnaceBlockEntityMixin {
 		return item.getItem() instanceof BlockItem ? item.id + 1 : 0;
 	}
 
-	@Conditional(minecraftVersion = @Version(">b1.2"))
+	@Conditional(minecraftVersion = @Version(">=b1.5"))
 	@WrapOperation(
 		method = "getFuelTime",
 		at = @At(

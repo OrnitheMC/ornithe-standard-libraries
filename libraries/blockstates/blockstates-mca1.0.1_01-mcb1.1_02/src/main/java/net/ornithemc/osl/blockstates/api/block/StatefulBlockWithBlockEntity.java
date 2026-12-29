@@ -56,27 +56,27 @@ public abstract class StatefulBlockWithBlockEntity extends BlockWithBlockEntity 
 	@Override
 	@Deprecated
 	@Environment(EnvType.CLIENT)
-	public int getColor(WorldView world, int x, int y, int z) {
+	public int getColorTint(WorldView world, int x, int y, int z) {
 		return this.getColorTint(world, BlockPos.pooled(x, y, z));
 	}
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public int getColorTint(WorldView world, BlockPos pos) {
-		return super.getColor(world, pos.x(), pos.y(), pos.z());
+		return super.getColorTint(world, pos.x(), pos.y(), pos.z());
 	}
 
 	@Override
 	@Deprecated
 	@Environment(EnvType.CLIENT)
-	public int getSprite(int face, int metadata) {
+	public int getSpriteIndex(int face, int metadata) {
 		return this.getSprite(this.getStateFromMetadata(metadata), Direction.byData3d(face));
 	}
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public int getSprite(BlockState state, Direction face) {
-		return super.getSprite(face.data3d(), this.getMetadataFromState(state));
+		return super.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 
 	@Override

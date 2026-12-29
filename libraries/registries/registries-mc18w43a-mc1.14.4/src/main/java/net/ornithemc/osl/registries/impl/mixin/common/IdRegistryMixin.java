@@ -29,7 +29,7 @@ public class IdRegistryMixin<T> implements IdRegistryAccess, Clearable {
 	private RegisterCallback callback;
 
 	@Inject(
-		method = "m_26252208",
+		method = "register(ILnet/minecraft/resource/Identifier;Ljava/lang/Object;)Ljava/lang/Object;",
 		at = @At(
 			value = "RETURN"
 		)

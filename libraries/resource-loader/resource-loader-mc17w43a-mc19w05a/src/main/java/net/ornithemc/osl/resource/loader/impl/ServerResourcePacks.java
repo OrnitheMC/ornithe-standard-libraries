@@ -1,5 +1,7 @@
 package net.ornithemc.osl.resource.loader.impl;
 
+import net.minecraft.server.resource.pack.repository.ServerPackSource;
+
 import net.ornithemc.osl.resource.loader.api.resource.pack.ResourcePack;
 import net.ornithemc.osl.resource.loader.impl.access.DataPacksAccess;
 import net.ornithemc.osl.resource.loader.impl.adapter.WrappedPack;
@@ -7,9 +9,9 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.AbstractServer
 
 public class ServerResourcePacks extends AbstractServerPackSource {
 
-	private final net.minecraft.server.resource.pack.DataPacks dataPacks;
+	private final ServerPackSource dataPacks;
 
-	public ServerResourcePacks(net.minecraft.server.resource.pack.DataPacks dataPacks) {
+	public ServerResourcePacks(ServerPackSource dataPacks) {
 		this.dataPacks = dataPacks;
 	}
 

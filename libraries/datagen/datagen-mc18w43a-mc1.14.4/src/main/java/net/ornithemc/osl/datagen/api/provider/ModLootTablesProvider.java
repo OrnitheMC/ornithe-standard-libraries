@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.resource.Identifier;
 import net.minecraft.world.gen.loot.LootTable;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.datagen.api.PackGenerator;
 import net.ornithemc.osl.datagen.api.provider.loot.LootTablesSubProvider;
@@ -34,9 +34,9 @@ public abstract class ModLootTablesProvider extends GsonDataProvider {
 
         subProviders.forEach(subProvider -> {
             if (subProvider instanceof Consumer) {
-                ((Consumer<BiConsumer<Identifier, LootTable.C_96647086>>) subProvider).accept((id, lootTable) -> consumer.accept(id, LootTables.m_19064268(lootTable.m_74891066()).getAsJsonObject()));
+                ((Consumer<BiConsumer<Identifier, LootTable.C_96647086>>) subProvider).accept((id, lootTable) -> consumer.accept(id, LootTableManager.serialize(lootTable.m_74891066()).getAsJsonObject()));
             } else if (subProvider instanceof LootTablesSubProvider) {
-                ((LootTablesSubProvider) subProvider).accept((id, lootTable) -> consumer.accept(id, LootTables.m_19064268(lootTable.m_74891066()).getAsJsonObject()));
+                ((LootTablesSubProvider) subProvider).accept((id, lootTable) -> consumer.accept(id, LootTableManager.serialize(lootTable.m_74891066()).getAsJsonObject()));
             }
         });
     }

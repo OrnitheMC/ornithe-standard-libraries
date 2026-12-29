@@ -77,14 +77,14 @@ public class StatefulBlock extends Block {
 	@Override
 	@Deprecated
 	@Environment(EnvType.CLIENT)
-	public int getColor(WorldView world, int x, int y, int z) {
+	public int getColorTint(WorldView world, int x, int y, int z) {
 		return this.getColorTint(world, BlockPos.pooled(x, y, z));
 	}
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public int getColorTint(WorldView world, BlockPos pos) {
-		return super.getColor(world, pos.x(), pos.y(), pos.z());
+		return super.getColorTint(world, pos.x(), pos.y(), pos.z());
 	}
 
 	@Override

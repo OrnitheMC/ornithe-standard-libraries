@@ -34,19 +34,19 @@ public class StructureManagerMixin implements ResourceReloadListener {
 	private static final String EXTENSION = ".nbt";
 
 	@Shadow
-	private Map<String, StructureTemplate> templates;
+	private Map<String, StructureTemplate> structures;
 
 	@Unique
 	private ResourceManager resourceManager;
 
 	@Shadow
-	private void loadStructure(String path, InputStream is) throws IOException { }
+	private void readStructure(String path, InputStream is) throws IOException { }
 
 	@WrapOperation(
 		method = "getStructure",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/structure/template/StructureManager;loadGeneratedStructure(Lnet/minecraft/resource/Identifier;)Z"
+			target = "Lnet/minecraft/world/gen/structure/template/StructureManager;loadFromAssets(Lnet/minecraft/resource/Identifier;)Z"
 		)
 	)
 	private boolean osl$resource_loader$loadFromResources1(StructureManager structureManager, Identifier identifier, Operation<Boolean> op) {
@@ -58,10 +58,10 @@ public class StructureManagerMixin implements ResourceReloadListener {
 	}
 
 	@WrapOperation(
-		method = "loadFromNbt",
+		method = "loadStructure",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/structure/template/StructureManager;loadGeneratedStructure(Lnet/minecraft/resource/Identifier;)Z"
+			target = "Lnet/minecraft/world/gen/structure/template/StructureManager;loadFromAssets(Lnet/minecraft/resource/Identifier;)Z"
 		)
 	)
 	private boolean osl$resource_loader$loadFromResources2(StructureManager structureManager, Identifier identifier, Operation<Boolean> op) {
@@ -74,7 +74,7 @@ public class StructureManagerMixin implements ResourceReloadListener {
 
 	@Override
 	public void resourcesReloaded(ResourceManager resourceManager) {
-		this.templates.clear();
+		this.structures.clear();
 		this.resourceManager = resourceManager;
 	}
 
@@ -90,7 +90,7 @@ public class StructureManagerMixin implements ResourceReloadListener {
 		}
 
 		try (InputStream is = resource.get().open()) {
-			this.loadStructure(identifier.getPath(), is);
+			this.readStructure(identifier.getPath(), is);
 			return true;
 		} catch (Throwable t) {
 			ResourceLoader.LOGGER.error("Couldn't load custom structure template {} from {}", identifier, location, t);
