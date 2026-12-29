@@ -8,8 +8,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.block.QuartzBlock;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.ItemUtil;
 
+@Conditional(minecraftVersion = @Version(">=13w02a"))
 @Mixin(QuartzBlock.class)
 public class QuartzBlockMixin {
 

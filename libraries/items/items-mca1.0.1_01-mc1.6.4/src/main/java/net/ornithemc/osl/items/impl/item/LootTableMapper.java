@@ -9,7 +9,7 @@ import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.gen.structure.LootEntry;
 
-import net.ornithemc.osl.items.impl.ItemsMixinPlugin;
+import net.ornithemc.osl.items.impl.ItemsInit;
 import net.ornithemc.osl.items.impl.LootEntryAccess;
 import net.ornithemc.osl.registries.api.registry.sync.IdMapper;
 import net.ornithemc.osl.registries.api.registry.sync.RegistryMappings;
@@ -56,7 +56,7 @@ public class LootTableMapper implements IdMapper {
 
 			LootEntryAccess lootAccess = (LootEntryAccess) loot;
 
-			if (ItemsMixinPlugin.LOOT_ENTRY_USES_ITEM_STACK) {
+			if (ItemsInit.LOOT_ENTRY_USES_ITEM_STACK) {
 				ItemStack item = lootAccess.osl$items$getItemStack();
 
 				int oldId = item.id;

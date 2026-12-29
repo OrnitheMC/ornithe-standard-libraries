@@ -9,8 +9,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.item.Item;
 import net.minecraft.world.gen.chunk.FlatWorldLayer;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.ItemUtil;
 
+@Conditional(minecraftVersion = @Version(">=12w37a"))
 @Mixin(targets = "net/minecraft/client/gui/screen/CustomizeFlatWorldScreen$LayerListWidget")
 public class CustomizeFlatWorldScreen_LayerListWidgetMixin {
 

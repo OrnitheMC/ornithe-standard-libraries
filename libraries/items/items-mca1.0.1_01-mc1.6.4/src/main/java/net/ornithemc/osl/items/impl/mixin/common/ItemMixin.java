@@ -6,11 +6,13 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.entity.living.mob.passive.VillagerEntity;
 import net.minecraft.item.Item;
@@ -25,9 +27,18 @@ import net.minecraft.world.gen.structure.TemplePieces.DesertPyramid;
 import net.minecraft.world.gen.structure.TemplePieces.JungleTemple;
 import net.minecraft.world.gen.structure.VillagePieces.BlacksmithHouse;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.GameSide;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+import net.ornithemc.osl.blocks.impl.BlocksInit;
+import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
-import net.ornithemc.osl.core.impl.util.MinecraftVersion;
+import net.ornithemc.osl.core.impl.util.Util;
+import net.ornithemc.osl.items.api.ItemRegistry;
 import net.ornithemc.osl.items.api.item.ItemExtension;
+import net.ornithemc.osl.items.impl.ItemRegistryImpl;
+import net.ornithemc.osl.items.impl.ItemsInit;
 import net.ornithemc.osl.items.impl.VanillaBlockItems;
 import net.ornithemc.osl.items.impl.VanillaItems;
 import net.ornithemc.osl.items.impl.item.ItemPostInit;
@@ -44,6 +55,45 @@ public class ItemMixin implements ItemExtension {
 	@Shadow @Final @Mutable
 	private static Item[] BY_ID;
 
+	@Conditional(minecraftVersion = @Version(">=b1.0"))
+	@Shadow
+	private String key;
+
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private static void osl$items$unlockItemRegistry(CallbackInfo ci) {
+		ItemRegistryImpl.unlock();
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.4"))
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private static void osl$items$registerItems1(CallbackInfo ci) {
+		ItemRegistryImpl.registerItems();
+		ItemRegistryImpl.registerUnknownItems();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.4"))
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/stat/Stats;initItemStats()V"
+		)
+	)
+	private static void osl$items$registerItems2(CallbackInfo ci) {
+		ItemRegistryImpl.registerItems();
+		ItemRegistryImpl.registerUnknownItems();
+	}
+
 	@Inject(
 		method = "<clinit>",
 		at = @At(
@@ -53,39 +103,41 @@ public class ItemMixin implements ItemExtension {
 	private static void osl$items$registerArrayMappers(CallbackInfo ci) {
 		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("item/by_id"), ArrayMapper.of(() -> BY_ID, a -> BY_ID = a));
 
-		if (MinecraftVersion.resolve().compareTo("12w21a") >= 0) {
+		if (ItemsInit.VILLAGER_TRADE_OFFER_ARRAYS) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("trade/buy_offer"), IntegerMapMapper.of(VillagerEntity.BUY_OFFERS));
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("trade/sell_offer"), IntegerMapMapper.of(VillagerEntity.SELL_OFFERS));
 		}
-		if (MinecraftVersion.resolve().compareTo("12w18a") >= 0) {
-			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/bonus_chest"), LootTableMapper.of(ServerWorld.BONUS_CHEST_LOOT_ENTRIES));
-		} else if (MinecraftVersion.resolve().compareTo("12w16a") >= 0) {
+		if (ItemsInit.BONUS_CHEST_IN_WORLD) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/bonus_chest"), LootTableMapper.of(WorldAccess.osl$items$getBonusChestLootEntries()));
+		} else if (ItemsInit.BONUS_CHEST_IN_SERVER_WORLD) {
+			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/bonus_chest"), LootTableMapper.of(ServerWorld.BONUS_CHEST_LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("13w18a") >= 0) {
+		if (ItemsInit.DUNGEON_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/dungeon"), LootTableMapper.of(DungeonFeature.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("12w01a") >= 0) {
+		if (ItemsInit.VILLAGE_BLACKSMITH_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/village_blacksmith"), LootTableMapper.of(BlacksmithHouse.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("b1.9-pre4") >= 0) {
+		if (ItemsInit.STRONGHOLD_ALTAR_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/stronghold_corridor_altar"), LootTableMapper.of(ChestCorridor.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("b1.8-pre1") >= 0) {
+		if (ItemsInit.STRONGHOLD_LIBRARY_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/stronghold_library"), LootTableMapper.of(Library.LOOT_ENTRIES));
+		}
+		if (ItemsInit.STRONGHOLD_STORE_ROOM_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/stronghold_store_room"), LootTableMapper.of(RoomCrossing.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("12w21a") >= 0) {
+		if (ItemsInit.DESERT_TEMPLE_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/desert_pyramid"), LootTableMapper.of(DesertPyramid.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("12w22a") >= 0) {
+		if (ItemsInit.JUNGLE_TEMPLE_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/jungle_temple_treasure"), LootTableMapper.of(JungleTemple.TREASURE_LOOT_ENTRIES));
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/jungle_temple_trap"), LootTableMapper.of(JungleTemple.TRAP_LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("13w18a") >= 0) {
+		if (ItemsInit.FORTRESS_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/fortress"), LootTableMapper.of(FortressPieces.FortressPiece.LOOT_ENTRIES));
 		}
-		if (MinecraftVersion.resolve().compareTo("b1.8-pre1") >= 0) {
+		if (ItemsInit.MINESHAFT_LOOT_ENTRIES) {
 			SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("loot/mineshaft"), LootTableMapper.of(MineshaftPieces.LOOT_ENTRIES));
 		}
 
@@ -138,5 +190,55 @@ public class ItemMixin implements ItemExtension {
 		int capacity = (id + VanillaItems.ITEM_ID_OFFSET) + 1;
 
 		BY_ID = DynamicArray.grow(BY_ID, capacity);
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.0 <1.3.1"))
+	@Inject(
+		method = "m_27822537",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey1(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=1.3.1"))
+	@Inject(
+		method = "getTranslationKey()Ljava/lang/String;",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey2(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=13w02 <13w24a"), gameSide = GameSide.CLIENT)
+	@Inject(
+		method = "registerSprites",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey3(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Unique
+	private void ensureTranslationKeyExists() {
+		if (this.key == null) {
+			NamespacedIdentifier identifier = ItemRegistry.getIdentifier((Item) (Object) this);
+
+			if (identifier == null) {
+				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+					? "item.unknown"
+					: "unknown";
+			} else {
+				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+					? Util.makeTranslationKey("tile", identifier)
+					: Util.makeTranslationKey(identifier);
+			}
+		}
 	}
 }

@@ -8,8 +8,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.block.SlabBlock;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.ItemUtil;
 
+@Conditional(minecraftVersion = @Version(">=12w50a"))
 @Mixin(SlabBlock.class)
 public class SlabBlockMixin {
 
