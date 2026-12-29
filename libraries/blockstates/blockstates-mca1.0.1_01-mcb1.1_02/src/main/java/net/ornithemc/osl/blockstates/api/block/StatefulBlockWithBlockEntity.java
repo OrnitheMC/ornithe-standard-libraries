@@ -70,12 +70,12 @@ public abstract class StatefulBlockWithBlockEntity extends BlockWithBlockEntity 
 	@Deprecated
 	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(int face, int metadata) {
-		return this.getSprite(this.getStateFromMetadata(metadata), Direction.byData3d(face));
+		return this.getSpriteIndex(this.getStateFromMetadata(metadata), Direction.byData3d(face));
 	}
 
 	@Override
 	@Environment(EnvType.CLIENT)
-	public int getSprite(BlockState state, Direction face) {
+	public int getSpriteIndex(BlockState state, Direction face) {
 		return super.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 

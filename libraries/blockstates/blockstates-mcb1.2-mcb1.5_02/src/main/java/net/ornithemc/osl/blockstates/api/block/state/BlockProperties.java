@@ -38,7 +38,7 @@ public interface BlockProperties {
 	int getColorTint(WorldView world, BlockPos pos);
 
 	@Environment(EnvType.CLIENT)
-	int getSprite(Direction face);
+	int getSpriteIndex(Direction face);
 
 	boolean isSolid();
 
