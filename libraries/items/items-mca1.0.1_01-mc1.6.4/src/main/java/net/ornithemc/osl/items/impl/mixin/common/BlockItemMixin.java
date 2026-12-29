@@ -13,15 +13,20 @@ import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+import net.ornithemc.osl.items.impl.ItemsInit;
 import net.ornithemc.osl.items.impl.VanillaItems;
 import net.ornithemc.osl.items.impl.access.BlockItemAccess;
 
 @Mixin(BlockItem.class)
-public class BlockItemMixinOld implements BlockItemAccess {
+public class BlockItemMixin implements BlockItemAccess {
 
 	@Shadow
 	private int block;
 
+	@Conditional(minecraftVersion = @Version("<13w02a"))
 	@Definition(
 		id = "BY_ID",
 		field = "Lnet/minecraft/block/Block;BY_ID:[Lnet/minecraft/block/Block;"
@@ -49,6 +54,9 @@ public class BlockItemMixinOld implements BlockItemAccess {
 	@Override
 	public void osl$items$setBlock(Block block) {
 		this.block = block.id;
-		((ItemAccess) this).osl$items$setSprite(((BlockAccess) block).osl$items$getSprite(2));
+
+		if (!ItemsInit.TEXTURE_ATLAS_OVERHAULED) {
+			((ItemAccess) this).osl$items$setSprite(((BlockAccess) block).osl$items$getSprite(2));
+		}
 	}
 }

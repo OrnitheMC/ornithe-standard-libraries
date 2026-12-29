@@ -7,8 +7,12 @@ import org.spongepowered.asm.mixin.Shadow;
 import net.minecraft.crafting.recipe.ShapedRecipe;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.FixableRecipe;
 
+@Conditional(minecraftVersion = @Version("<b1.2"))
 @Mixin(ShapedRecipe.class)
 public class ShapedRecipeMixinOld implements FixableRecipe {
 

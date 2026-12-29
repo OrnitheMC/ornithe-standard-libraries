@@ -3,11 +3,10 @@
 	"minVersion": "0.8",
 	"package": "net.ornithemc.osl.items.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
-	"plugin": "net.ornithemc.osl.items.impl.ItemsMixinPlugin",
+	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
 		"common.ItemMixin",
-		"common.StatsMixin",
-		"common.StatsMixinNew"
+		"common.StatsMixin"
 	],
 	"client": [
 		"client.ItemColorsMixin",

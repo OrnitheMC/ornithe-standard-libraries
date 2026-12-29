@@ -17,9 +17,14 @@ import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.GameSide;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.blocks.impl.VanillaBlocks;
 import net.ornithemc.osl.items.impl.ItemRegistryImpl;
 import net.ornithemc.osl.items.impl.VanillaItems;
+import net.ornithemc.osl.items.impl.item.ItemUtil;
 
 @Mixin(
 	value = Block.class,
@@ -77,6 +82,29 @@ public class BlockMixin {
 		ItemRegistryImpl.registerBlockItems();
 	}
 
+	@Conditional(minecraftVersion = @Version("<b1.4"))
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private static void osl$items$registerVanillaBlockItems1(CallbackInfo ci) {
+		ItemRegistryImpl.registerVanillaBlockItems();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.4"))
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/stat/Stats;initBlockStats()V"
+		)
+	)
+	private static void osl$items$registerVanillaBlockItems2(CallbackInfo ci) {
+		ItemRegistryImpl.registerVanillaBlockItems();
+	}
+
 	@WrapOperation(
 		method = "<clinit>",
 		at = @At(
@@ -112,5 +140,40 @@ public class BlockMixin {
 		)
 	)
 	private static void osl$items$cancelPutBlockItemInArray(Item[] BY_ID, int id, Item item, Operation<Item> op) {
+	}
+
+	@Conditional(minecraftVersion = @Version(">=12w15a"), gameSide = GameSide.CLIENT)
+	@WrapOperation(
+		method = "getPickItem",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/block/Block;id:I"
+		)
+	)
+	private int osl$items$fixBlockItem1(Block block, Operation<Integer> op) {
+		return ItemUtil.itemId(block);
+	}
+
+	@WrapOperation(
+		method = "getDropItem",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/block/Block;id:I"
+		)
+	)
+	private int osl$items$fixBlockItem2(Block block, Operation<Integer> op) {
+		return ItemUtil.itemId(block);
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.9-pre6"))
+	@WrapOperation(
+		method = "getSilkTouchDrop",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/block/Block;id:I"
+		)
+	)
+	private int osl$items$fixBlockItem3(Block block, Operation<Integer> op) {
+		return ItemUtil.itemId(block);
 	}
 }

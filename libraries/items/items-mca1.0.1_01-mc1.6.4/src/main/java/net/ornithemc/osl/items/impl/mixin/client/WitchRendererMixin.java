@@ -15,8 +15,12 @@ import net.minecraft.client.render.entity.WitchRenderer;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.access.BlockItemAccess;
 
+@Conditional(minecraftVersion = @Version(">=12w38a"))
 @Mixin(WitchRenderer.class)
 public class WitchRendererMixin {
 

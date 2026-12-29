@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -13,6 +14,9 @@ import net.minecraft.block.Block;
 import net.minecraft.client.render.ItemInHandRenderer;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
+
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
 
 import net.ornithemc.osl.items.impl.access.BlockItemAccess;
 
@@ -32,5 +36,17 @@ public class ItemInHandRendererMixin {
 	)
 	private Block osl$items$fixBlockCheck(Block[] BY_ID, int id, Operation<Block> op, @Local ItemStack item) {
 		return item.getItem() instanceof BlockItem ? op.call(BY_ID, ((BlockItemAccess) item.getItem()).osl$items$getBlock()) : null;
+	}
+
+	@Conditional(minecraftVersion = @Version("<=12w30b"))
+	@ModifyExpressionValue(
+		method = "render",
+		at = @At(
+			value = "CONSTANT",
+			args = "intValue=256"
+		)
+	)
+	private int osl$items$fixBlockIdCheck(int maxBlockId, @Local ItemStack item) {
+		return item.getItem() instanceof BlockItem ? item.id + 1 : 0;
 	}
 }
