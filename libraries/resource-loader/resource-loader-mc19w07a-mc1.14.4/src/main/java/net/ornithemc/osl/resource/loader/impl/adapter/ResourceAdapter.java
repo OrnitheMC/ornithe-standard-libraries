@@ -39,7 +39,7 @@ class ResourceAdapter extends SimpleResource {
 	}
 
 	@Override
-	public boolean m_71215293() {
+	public boolean hasMetadata() {
 		return this.metadata != ResourceMetadata.EMPTY;
 	}
 

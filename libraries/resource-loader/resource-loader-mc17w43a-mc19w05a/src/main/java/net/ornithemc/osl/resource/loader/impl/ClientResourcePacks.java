@@ -1,5 +1,7 @@
 package net.ornithemc.osl.resource.loader.impl;
 
+import net.minecraft.client.resource.pack.repository.ClientPackSource;
+
 import net.ornithemc.osl.resource.loader.api.resource.pack.ResourcePack;
 import net.ornithemc.osl.resource.loader.impl.access.ResourcePacksAccess;
 import net.ornithemc.osl.resource.loader.impl.adapter.WrappedPack;
@@ -7,9 +9,9 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.AbstractClient
 
 public class ClientResourcePacks extends AbstractClientPackSource {
 
-	private final net.minecraft.client.resource.pack.ResourcePacks resourcePacks;
+	private final ClientPackSource resourcePacks;
 
-	public ClientResourcePacks(net.minecraft.client.resource.pack.ResourcePacks resourcePacks) {
+	public ClientResourcePacks(ClientPackSource resourcePacks) {
 		this.resourcePacks = resourcePacks;
 	}
 

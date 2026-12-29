@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
-import net.minecraft.client.gui.screen.world.CustomizeWorldScreen;
+import net.minecraft.client.gui.screen.menu.world.CustomizeWorldScreen;
 import net.minecraft.world.biome.Biome;
 
 @Mixin(CustomizeWorldScreen.class)

@@ -22,7 +22,7 @@ import net.ornithemc.osl.blockentities.impl.access.BlockEntityTypeAccess;
 public class BlockEntityTypeMixin implements BlockEntityTypeAccess {
 
 	@Shadow @Final
-	private Set<Block> f_11977594;
+	private Set<Block> blocks;
 
 	@Inject(
 		method = "<clinit>",
@@ -61,7 +61,7 @@ public class BlockEntityTypeMixin implements BlockEntityTypeAccess {
 	@Override
 	public void osl$blockentities$addBlocks(Block... blocks) {
 		for (Block block : blocks) {
-			this.f_11977594.add(block);
+			this.blocks.add(block);
 		}
 	}
 }

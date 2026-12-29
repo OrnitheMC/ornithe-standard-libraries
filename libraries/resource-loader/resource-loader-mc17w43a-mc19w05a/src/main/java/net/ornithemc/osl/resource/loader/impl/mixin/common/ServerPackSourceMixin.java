@@ -5,12 +5,12 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import net.minecraft.resource.pack.BuiltInPack;
 import net.minecraft.resource.pack.Pack;
-import net.minecraft.server.resource.pack.DataPacks;
+import net.minecraft.server.resource.pack.repository.ServerPackSource;
 
 import net.ornithemc.osl.resource.loader.impl.access.DataPacksAccess;
 
-@Mixin(DataPacks.class)
-public class DataPacksMixin implements DataPacksAccess {
+@Mixin(ServerPackSource.class)
+public class ServerPackSourceMixin implements DataPacksAccess {
 
 	@Shadow
 	private BuiltInPack defaultPack;

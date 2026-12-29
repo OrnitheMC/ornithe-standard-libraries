@@ -12,7 +12,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.command.ClientSuggestionProvider;
 import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
-import net.minecraft.command.SuggestionProvider;
+import net.minecraft.command.SharedSuggestionProvider;
 
 import net.ornithemc.osl.commands.api.client.ClientCommands;
 import net.ornithemc.osl.commands.api.client.command.ClientCommandSource;
@@ -24,7 +24,7 @@ public class ClientPlayNetworkHandlerMixin {
 	@Shadow @Final
 	private Minecraft minecraft;
 	@Shadow
-	private CommandDispatcher<SuggestionProvider> commands;
+	private CommandDispatcher<SharedSuggestionProvider> commands;
 	@Shadow
 	private ClientSuggestionProvider suggestionProvider;
 
@@ -47,7 +47,7 @@ public class ClientPlayNetworkHandlerMixin {
 		)
 	)
 	@SuppressWarnings({ "rawtypes", "unchecked" })
-	private void osl$(CallbackInfo info) {
+	private void osl$commands$handleCommands(CallbackInfo info) {
 		// put client and server commands in one dispatcher for suggestions to work
 		ClientCommandsImpl.fillCommands((CommandDispatcher) this.commands, (ClientCommandSource) this.suggestionProvider);
 	}

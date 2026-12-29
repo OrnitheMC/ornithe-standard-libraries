@@ -18,7 +18,7 @@ public class RegistryMixin {
 		method = "<clinit>",
 		at = @At(
 			value = "FIELD",
-			target = "Lnet/minecraft/util/registry/Registry;f_81997657:Ljava/util/Map;",
+			target = "Lnet/minecraft/util/registry/Registry;BOOTSTRAPS:Ljava/util/Map;",
 			opcode = Opcodes.GETSTATIC
 		)
 	)

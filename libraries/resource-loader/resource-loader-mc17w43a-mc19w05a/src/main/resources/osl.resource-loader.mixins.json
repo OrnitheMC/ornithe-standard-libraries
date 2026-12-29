@@ -4,12 +4,12 @@
 	"package": "net.ornithemc.osl.resource.loader.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
-		"common.DataPacksMixin",
-		"common.MinecraftServerMixin"
+		"common.MinecraftServerMixin",
+		"common.ServerPackSourceMixin"
 	],
 	"client": [
-		"client.MinecraftMixin",
-		"client.ResourcePacksMixin"
+		"client.ClientPackSourceMixin",
+		"client.MinecraftMixin"
 	],
 	"server": [
 	],

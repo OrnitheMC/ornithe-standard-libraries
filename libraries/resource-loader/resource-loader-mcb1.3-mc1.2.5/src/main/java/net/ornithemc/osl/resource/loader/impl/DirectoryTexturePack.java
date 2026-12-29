@@ -56,7 +56,7 @@ public class DirectoryTexturePack extends TexturePack {
 	@Override
 	public void unload(Minecraft minecraft) {
 		if (this.icon != null) {
-			minecraft.textureManager.release(this.iconId);
+			minecraft.textureManager.delete(this.iconId);
 		}
 
 		this.close();

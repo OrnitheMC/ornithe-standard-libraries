@@ -13,9 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.FontManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleManager;
+import net.minecraft.client.SplashManager;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.render.block.BlockRenderDispatcher;
 import net.minecraft.client.render.entity.ItemRenderer;
+import net.minecraft.client.render.entity.layer.VillagerProfessionLayer;
+import net.minecraft.client.render.texture.PaintingAtlasManager;
+import net.minecraft.client.render.texture.StatusEffectAtlasManager;
 import net.minecraft.client.render.texture.TextureManager;
 import net.minecraft.client.render.world.WorldRenderer;
 import net.minecraft.client.resource.language.LanguageManager;
@@ -28,9 +32,6 @@ import net.minecraft.client.world.color.GrassColorReloader;
 import net.minecraft.resource.manager.ReloadableResourceManager;
 import net.minecraft.resource.manager.ResourceReloadListener;
 import net.minecraft.resource.pack.repository.PackRepository;
-import net.minecraft.unmapped.C_09408996;
-import net.minecraft.unmapped.C_52526630;
-import net.minecraft.unmapped.C_55117267;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.resource.loader.api.client.resource.reload.AssetsReloaders;
@@ -56,7 +57,7 @@ public class MinecraftMixin {
 	@Shadow
 	private SoundManager soundManager;
 	@Shadow
-	private C_55117267 f_77560420;
+	private SplashManager splashManager;
 	@Shadow
 	private FontManager fontManager;
 	@Shadow
@@ -74,9 +75,9 @@ public class MinecraftMixin {
 	@Shadow
 	private ParticleManager particleManager;
 	@Shadow
-	private C_52526630 f_86430456;
+	private PaintingAtlasManager paintingAtlasManager;
 	@Shadow
-	private C_09408996 f_03548195;
+	private StatusEffectAtlasManager statusEffectAtlasManager;
 
 	@Unique
 	private SimpleResourcePackRepository actualPackRepository;
@@ -163,9 +164,9 @@ public class MinecraftMixin {
 			return AssetsReloaders.TEXTURE_MANAGER;
 		} else if (listener == this.soundManager) {
 			return AssetsReloaders.SOUND_MANAGER;
-		} else if (listener == this.f_77560420) {
+		} else if (listener == this.splashManager) {
 			return AssetsReloaders.SPLASH_MANAGER;
-		} else if (listener == this.fontManager.m_81272309()) {
+		} else if (listener == this.fontManager.getReloadListener()) {
 			return AssetsReloaders.FONT_MANAGER;
 		} else if (listener instanceof GrassColorReloader) {
 			return AssetsReloaders.GRASS_COLORS;
@@ -173,9 +174,9 @@ public class MinecraftMixin {
 			return AssetsReloaders.FOLIAGE_COLORS;
 		} else if (listener == this.modelManager) {
 			return AssetsReloaders.MODEL_MANAGER;
-		} else if (listener instanceof VillagerProfessionLayerAccess && ((VillagerProfessionLayerAccess) listener).osl$resource_loader$getIdentifier().equals("villager")) {
+		} else if (listener instanceof VillagerProfessionLayer && ((VillagerProfessionLayerAccess) listener).osl$resource_loader$getIdentifier().equals("villager")) {
 			return AssetsReloaders.VILLAGER_HATS;
-		} else if (listener instanceof VillagerProfessionLayerAccess && ((VillagerProfessionLayerAccess) listener).osl$resource_loader$getIdentifier().equals("zombie_villager")) {
+		} else if (listener instanceof VillagerProfessionLayer && ((VillagerProfessionLayerAccess) listener).osl$resource_loader$getIdentifier().equals("zombie_villager")) {
 			return AssetsReloaders.ZOMBIE_VILLAGER_HATS;
 		} else if (listener == this.itemRenderer) {
 			return AssetsReloaders.ITEM_RENDERER;
@@ -189,9 +190,9 @@ public class MinecraftMixin {
 			return AssetsReloaders.SEARCH_REGISTRY;
 		} else if (listener == this.particleManager) {
 			return AssetsReloaders.PARTICLE_MANAGER;
-		} else if (listener == this.f_86430456) {
+		} else if (listener == this.paintingAtlasManager) {
 			return AssetsReloaders.PAINTING_MOTIVE_TEXTURES;
-		} else if (listener == this.f_03548195) {
+		} else if (listener == this.statusEffectAtlasManager) {
 			return AssetsReloaders.STATUS_EFFECT_TEXTURES;
 		} else {
 			ResourceLoader.LOGGER.debug("Unknown resource reload listener {}/{}", listener.getClass().getSimpleName(), listener);

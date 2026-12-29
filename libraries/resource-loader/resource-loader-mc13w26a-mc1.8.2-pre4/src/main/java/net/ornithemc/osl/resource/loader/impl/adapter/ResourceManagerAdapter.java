@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import net.minecraft.client.resource.metadata.ResourceMetadataSerializerRegistry;
+import net.minecraft.client.resource.metadata.ResourceMetadataSerializers;
 import net.minecraft.resource.Identifier;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
@@ -22,11 +22,11 @@ import net.ornithemc.osl.resource.loader.impl.resource.manager.SimpleReloadableR
 
 public class ResourceManagerAdapter implements net.minecraft.client.resource.manager.ReloadableResourceManager {
 
-	private final ResourceMetadataSerializerRegistry metadataSerializers;
+	private final ResourceMetadataSerializers metadataSerializers;
 	private final SimpleReloadableResourceManager resourceManager;
 	private final ResourceReloaderIdentifier reloaderIdentifier;
 
-	public ResourceManagerAdapter(ResourceMetadataSerializerRegistry metadataSerializers, SimpleReloadableResourceManager resourceManager, ResourceReloaderIdentifier reloaderIdentifier) {
+	public ResourceManagerAdapter(ResourceMetadataSerializers metadataSerializers, SimpleReloadableResourceManager resourceManager, ResourceReloaderIdentifier reloaderIdentifier) {
 		this.metadataSerializers = metadataSerializers;
 		this.resourceManager = resourceManager;
 		this.reloaderIdentifier = reloaderIdentifier;

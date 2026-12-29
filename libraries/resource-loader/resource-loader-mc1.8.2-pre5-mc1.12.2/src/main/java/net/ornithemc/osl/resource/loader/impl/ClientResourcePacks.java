@@ -21,8 +21,8 @@ public class ClientResourcePacks extends AbstractClientPackSource {
 
 	@Override
 	protected ResourcePack getOrWrapServerPack() {
-		if (this.resourcePacks.getServerPack() != null) {
-			return new WrappedResourcePack(this.resourcePacks.getServerPack());
+		if (this.resourcePacks.getServerResourcePack() != null) {
+			return new WrappedResourcePack(this.resourcePacks.getServerResourcePack());
 		} else {
 			return null;
 		}

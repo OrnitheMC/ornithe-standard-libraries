@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 import net.minecraft.client.resource.metadata.ResourceMetadataSection;
-import net.minecraft.client.resource.metadata.ResourceMetadataSerializerRegistry;
+import net.minecraft.client.resource.metadata.ResourceMetadataSerializers;
 import net.minecraft.client.resource.pack.CustomResourcePack;
 
 @Mixin(CustomResourcePack.class)
@@ -25,7 +25,7 @@ public interface CustomResourcePackAccess {
 	boolean invokeHasResource(String path);
 
 	@Invoker("getMetadataSection")
-	public static <T extends ResourceMetadataSection> T invokeGetMetadataSection(ResourceMetadataSerializerRegistry metadataSerializers, InputStream is, String name) {
+	public static <T extends ResourceMetadataSection> T invokeGetMetadataSection(ResourceMetadataSerializers metadataSerializers, InputStream is, String name) {
 		throw new UnsupportedOperationException();
 	}
 }

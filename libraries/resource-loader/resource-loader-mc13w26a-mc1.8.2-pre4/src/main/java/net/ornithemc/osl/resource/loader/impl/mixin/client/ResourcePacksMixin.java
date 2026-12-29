@@ -33,16 +33,16 @@ import net.ornithemc.osl.resource.loader.impl.resource.repository.SimpleResource
 public class ResourcePacksMixin implements ResourcePackRepository.Source {
 
 	@Shadow @Final
-	private List<ResourcePacks.Entry> availablePacks;
+	private List<ResourcePacks.UnopenedPack> availablePacks;
 	@Shadow @Final
-	private List<ResourcePacks.Entry> appliedPacks;
+	private List<ResourcePacks.UnopenedPack> selectedPacks;
 	@Shadow @Final
 	private net.minecraft.client.resource.pack.ResourcePack defaultPack;
 
 	@Unique
 	private SimpleResourcePackRepository packRepository;
 	@Unique
-	private Map<String, ResourcePacks.Entry> availablePacksById;
+	private Map<String, ResourcePacks.UnopenedPack> availablePacksById;
 
 	@Unique
 	private boolean vanillaReloading;
@@ -50,13 +50,13 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 	private boolean reloading;
 
 	@Shadow
-	private void load() { }
+	private void reload() { }
 
 	@Inject(
 		method = "<init>",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/resource/pack/ResourcePacks;load()V"
+			target = "Lnet/minecraft/client/resource/pack/ResourcePacks;reload()V"
 		)
 	)
 	private void osl$resource_loader$initAvailable(CallbackInfo ci) {
@@ -85,7 +85,7 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 	}
 
 	@Inject(
-		method = "load",
+		method = "reload",
 		cancellable = true,
 		at = @At(
 			value = "HEAD"
@@ -106,7 +106,7 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 	}
 
 	@Inject(
-		method = "load",
+		method = "reload",
 		at = @At(
 			value = "TAIL"
 		)
@@ -116,7 +116,7 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 	}
 
 	@Inject(
-		method = "apply",
+		method = "setSelectedPacks",
 		at = @At(
 			value = "TAIL"
 		)
@@ -128,13 +128,13 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 	@Override
 	public void loadResourcePacks(Consumer<ResourcePackSummary> consumer) {
 		this.reloading = true;
-		this.load();
+		this.reload();
 		this.reloading = false;
 
 		this.availablePacksById.clear();
 
-		for (ResourcePacks.Entry pack : this.availablePacks) {
-			ResourcePack resourcePack = new WrappedResourcePack(pack.get());
+		for (ResourcePacks.UnopenedPack pack : this.availablePacks) {
+			ResourcePack resourcePack = new WrappedResourcePack(pack.open());
 			ResourcePackSummary summary = ResourcePackSummary.create(
 				resourcePack,
 				this.packId(pack),
@@ -152,30 +152,30 @@ public class ResourcePacksMixin implements ResourcePackRepository.Source {
 
 	@Unique
 	private void updateSelection() {
-		this.packRepository.setSelectedPacks(this.appliedPacks.stream().map(this::packId).collect(Collectors.toList()));
+		this.packRepository.setSelectedPacks(this.selectedPacks.stream().map(this::packId).collect(Collectors.toList()));
 	}
 
 	@Unique
 	private void selectionChanged() {
-		this.appliedPacks.clear();
+		this.selectedPacks.clear();
 
 		for (ResourcePackSummary summary : this.packRepository.getSelectedPacks()) {
-			ResourcePacks.Entry pack = this.availablePacksById.get(summary.getId());
+			ResourcePacks.UnopenedPack pack = this.availablePacksById.get(summary.getId());
 
 			// vanilla and server packs are handled separately
 			if (pack != null) {
-				this.appliedPacks.add(pack);
+				this.selectedPacks.add(pack);
 			}
 		}
 	}
 
 	@Unique
-	private String packId(ResourcePacks.Entry unopenedPack) {
-		net.minecraft.client.resource.pack.ResourcePack pack = unopenedPack.get();
+	private String packId(ResourcePacks.UnopenedPack unopenedPack) {
+		net.minecraft.client.resource.pack.ResourcePack pack = unopenedPack.open();
 
 		if (pack == this.defaultPack) {
 			return ClientPackSource.DEFAULT_PACK_ID;
-		} else if (ClientResourcePacks.NEW_RESOURCE_PACKS_GUI && pack == ((ResourcePacks)(Object)this).getServerPack() /* @Shadow field/method would fail in 1.6! */) {
+		} else if (ClientResourcePacks.NEW_RESOURCE_PACKS_GUI && pack == ((ResourcePacks)(Object)this).getServerResourcePack() /* @Shadow field/method would fail in 1.6! */) {
 			return ClientPackSource.SERVER_PACK_ID;
 		} else if (pack instanceof CustomResourcePack) {
 			return DirectoryPackSource.packId(((CustomResourcePackAccess) pack).accessFile().toPath());

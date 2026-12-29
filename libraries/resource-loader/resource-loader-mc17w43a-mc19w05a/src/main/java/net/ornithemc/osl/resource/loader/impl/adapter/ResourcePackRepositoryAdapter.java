@@ -49,7 +49,7 @@ public class ResourcePackRepositoryAdapter<T extends UnopenedPack> extends PackR
 	}
 
 	@Override
-	public Collection<T> getAvailable() {
+	public Collection<T> getAvailablePacks() {
 		return this.packRepository.getAvailablePacks().stream().map(ResourcePackSummary::getId).map(this.unopenedPacks::get).collect(Collectors.toList());
 	}
 
@@ -59,7 +59,7 @@ public class ResourcePackRepositoryAdapter<T extends UnopenedPack> extends PackR
 	}
 
 	@Override
-	public Collection<T> getSelected() {
+	public Collection<T> getSelectedPacks() {
 		return this.packRepository.getSelectedPacks().stream().map(ResourcePackSummary::getId).map(this.unopenedPacks::get).collect(Collectors.toList());
 	}
 

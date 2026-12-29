@@ -16,7 +16,7 @@ public abstract class ModEntityTypeLootTablesSubProvider extends C_89378069 {
     public void accept(BiConsumer<Identifier, LootTable.C_96647086> biConsumer) {
         add();
 
-        f_30315066.values().forEach(table -> table.m_88411316(C_70034155.f_42410675));
+        f_30315066.values().forEach(table -> table.m_88411316(C_70034155.ENTITY));
         f_30315066.forEach(biConsumer);
     }
 

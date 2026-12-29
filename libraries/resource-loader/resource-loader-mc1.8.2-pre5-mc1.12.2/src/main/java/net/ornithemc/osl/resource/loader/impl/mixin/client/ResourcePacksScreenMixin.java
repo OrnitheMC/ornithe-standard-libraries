@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.client.gui.screen.ResourcePacksScreen;
-import net.minecraft.client.gui.screen.resourcepack.ResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePacksScreen;
 
 import net.ornithemc.osl.resource.loader.impl.adapter.ResourcePackLists;
 
@@ -19,14 +19,14 @@ import net.ornithemc.osl.resource.loader.impl.adapter.ResourcePackLists;
 public class ResourcePacksScreenMixin {
 
 	@Shadow
-	private List<ResourcePackEntry> appliedPacks;
+	private List<ResourcePackEntry> selectedPacks;
 
 	@Inject(
 		method = "init",
 		slice = @Slice(
 			from = @At(
 				value = "NEW",
-				target = "net/minecraft/client/gui/screen/resourcepack/DefaultResourcePackEntry"
+				target = "net/minecraft/client/gui/screen/menu/resourcepacks/DefaultResourcePackEntry"
 			)
 		),
 		at = @At(
@@ -43,7 +43,7 @@ public class ResourcePacksScreenMixin {
 
 		ResourcePackLists.fixSelection(
 			(ResourcePacksScreen) (Object) this,
-			this.appliedPacks,
+			this.selectedPacks,
 			true
 		);
 	}

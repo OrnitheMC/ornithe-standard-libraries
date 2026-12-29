@@ -6,7 +6,7 @@ import java.io.InputStream;
 import com.google.gson.JsonObject;
 
 import net.minecraft.client.resource.metadata.ResourceMetadataSection;
-import net.minecraft.client.resource.metadata.ResourceMetadataSerializerRegistry;
+import net.minecraft.client.resource.metadata.ResourceMetadataSerializers;
 import net.minecraft.resource.Identifier;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
@@ -17,13 +17,13 @@ import net.ornithemc.osl.resource.loader.impl.resource.ResourceLocationAccess;
 
 class ResourceAdapter implements net.minecraft.client.resource.Resource, ResourceLocationAccess {
 
-	private final ResourceMetadataSerializerRegistry metadataSerializers;
+	private final ResourceMetadataSerializers metadataSerializers;
 	private final Identifier location;
 	private final InputStream resource;
 	private final ResourceMetadata metadata;
 	private String sourceName;
 
-	ResourceAdapter(ResourceMetadataSerializerRegistry metadataSerializers, Resource resource) throws IOException {
+	ResourceAdapter(ResourceMetadataSerializers metadataSerializers, Resource resource) throws IOException {
 		ResourceMetadata metadata;
 
 		try {

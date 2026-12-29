@@ -36,7 +36,7 @@ public final class RegistriesInit {
 					SyncedRegistriesImpl.resetMappings();
 
 					if (!((ClientNetworkHandlerAccess) context.networkHandler()).accessDisconnected()) {
-						((ClientNetworkHandlerAccess) context.networkHandler()).accessConnection().close("Failed to remap registries: " + e.getMessage());
+						((ClientNetworkHandlerAccess) context.networkHandler()).accessConnection().disconnect("Failed to remap registries: " + e.getMessage());
 					}
 				});
 			}

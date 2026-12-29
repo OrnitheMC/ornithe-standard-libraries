@@ -57,9 +57,9 @@ public class TexturePacksMixin implements TexturePacksAccess, ResourcePackReposi
 	@Shadow
 	private TexturePack defaultPack;
 	@Shadow
-	private TexturePack selected;
+	private TexturePack selectedPack;
 	@Shadow
-	private String selectedName;
+	private String selectedPackName;
 
 	@Unique
 	private SimpleResourcePackRepository packRepository;
@@ -143,7 +143,7 @@ public class TexturePacksMixin implements TexturePacksAccess, ResourcePackReposi
 		)
 	)
 	private void osl$resource_loader$selected(TexturePack pack, CallbackInfoReturnable<Boolean> cir) {
-		this.selectPack(this.selected);
+		this.selectPack(this.selectedPack);
 	}
 
 	@Inject(
@@ -188,8 +188,8 @@ public class TexturePacksMixin implements TexturePacksAccess, ResourcePackReposi
 				}
 
 				TexturePack pack = this.availablePacksByKey.get(key);
-				if (pack.name.equals(this.selectedName)) {
-					this.selected = pack;
+				if (pack.name.equals(this.selectedPackName)) {
+					this.selectedPack = pack;
 				}
 
 				packs.add(pack);
@@ -214,8 +214,8 @@ public class TexturePacksMixin implements TexturePacksAccess, ResourcePackReposi
 		this.vanillaReloading = false;
 
 		if (this.actuallySelected != this.resourceManager) {
-			this.actuallySelected = this.selected;
-			this.selected = this.resourceManager;
+			this.actuallySelected = this.selectedPack;
+			this.selectedPack = this.resourceManager;
 		}
 	}
 
@@ -261,7 +261,7 @@ public class TexturePacksMixin implements TexturePacksAccess, ResourcePackReposi
 	@Unique
 	private void selectPack(TexturePack pack) {
 		this.actuallySelected = pack;
-		this.selected = this.resourceManager;
+		this.selectedPack = this.resourceManager;
 
 		if (pack == null || pack == this.defaultPack) {
 			this.packRepository.setSelectedPacks(Collections.emptyList());
