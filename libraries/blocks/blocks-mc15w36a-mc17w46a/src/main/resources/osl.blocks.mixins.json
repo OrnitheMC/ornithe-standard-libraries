@@ -3,7 +3,7 @@
 	"minVersion": "0.8",
 	"package": "net.ornithemc.osl.blocks.impl.mixin",
 	"compatibilityLevel": "JAVA_8",
-	"plugin": "net.ornithemc.osl.blocks.impl.BlocksMixinPlugin",
+	"plugin": "net.ornithemc.conditionalmixin.mixin.ConditionalMixinPlugin",
 	"mixins": [
 		"common.BlockMixin",
 		"common.StatsMixin"
