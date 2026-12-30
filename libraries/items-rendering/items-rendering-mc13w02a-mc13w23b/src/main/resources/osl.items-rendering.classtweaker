@@ -1,0 +1,3 @@
+classTweaker	v1	named
+
+transitive-inject-interface	net/minecraft/item/Item	net/ornithemc/osl/items/rendering/impl/item/ItemExtensionImpl
