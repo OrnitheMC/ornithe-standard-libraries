@@ -20,6 +20,7 @@ import net.ornithemc.osl.blockstates.api.block.state.BlockState;
 import net.ornithemc.osl.blockstates.api.state.StateDefinition;
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public interface BlockExtensionImpl extends BlockExtension {
 
@@ -71,7 +72,37 @@ public interface BlockExtensionImpl extends BlockExtension {
 
 	@Override
 	@Environment(EnvType.CLIENT)
+	default int getSpriteIndex(Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
 	default int getSpriteIndex(BlockState state, Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	default int getSpriteIndex(WorldView world, BlockPos pos, Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	default Sprite getSprite(Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	default Sprite getSprite(BlockState state, Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	default Sprite getSprite(WorldView world, BlockPos pos, Direction face) {
 		throw new AbstractMethodError();
 	}
 

@@ -7,6 +7,7 @@ import net.fabricmc.api.Environment;
 
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.player.PlayerEntity;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -16,6 +17,7 @@ import net.minecraft.world.WorldView;
 
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public interface BlockProperties {
 
@@ -47,7 +49,11 @@ public interface BlockProperties {
 	@Environment(EnvType.CLIENT)
 	int getColorTint(WorldView world, BlockPos pos);
 
+	@Environment(EnvType.CLIENT)
 	int getSpriteIndex(Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(Direction face);
 
 	@Environment(EnvType.CLIENT)
 	int getLightColor(WorldView world, BlockPos pos);

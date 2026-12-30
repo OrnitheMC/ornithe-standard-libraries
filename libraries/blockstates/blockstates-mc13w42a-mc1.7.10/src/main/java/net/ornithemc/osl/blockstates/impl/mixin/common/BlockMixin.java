@@ -141,12 +141,32 @@ public class BlockMixin implements BlockExtension {
 
 	@Shadow
 	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(int face) { return null; }
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(Direction face) {
+		return this.getSprite(face.data3d());
+	}
+
+	@Shadow
+	@Environment(EnvType.CLIENT)
 	public Sprite getSprite(int face, int metadata) { return null; }
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public Sprite getSprite(BlockState state, Direction face) {
 		return this.getSprite(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Shadow
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, int x, int y, int z, int face) { return null; }
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, BlockPos pos, Direction face) {
+		return this.getSprite(world, pos.x(), pos.y(), pos.z(), face.data3d());
 	}
 
 	@Shadow
