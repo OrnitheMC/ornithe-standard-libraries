@@ -1,0 +1,10 @@
+classTweaker	v1	named
+
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	northFaceRotation	I
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	southFaceRotation	I
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	westFaceRotation	I
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	eastFaceRotation	I
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	topFaceRotation	I
+transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	bottomFaceRotation	I
+
+transitive-inject-interface	net/minecraft/block/Block	net/ornithemc/osl/blocks/rendering/impl/block/BlockExtensionImpl
