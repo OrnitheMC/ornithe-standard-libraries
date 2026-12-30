@@ -147,6 +147,13 @@ include ':libraries:items:items-mc17w47a-mc18w31a'
 include ':libraries:items:items-mc18w32a-mc1.13.2'
 include ':libraries:items:items-mc18w43a-mc1.14.4'
 
+include ':libraries:items'
+include ':libraries:items-rendering:items-rendering-mca1.0.1_01-mc1.4.7'
+include ':libraries:items-rendering:items-rendering-mc13w02a-mc13w23b'
+include ':libraries:items-rendering:items-rendering-mc13w24a-mc1.7.10'
+include ':libraries:items-rendering:items-rendering-mc14w28a-mc17w46a'
+include ':libraries:items-rendering:items-rendering-mc17w47a-mc1.14.4'
+
 include ':libraries:keybinds'
 include ':libraries:keybinds:keybinds-mcc0.0.23a_01-mcb1.7.3'
 include ':libraries:keybinds:keybinds-mcb1.8-pre1-mc1.6.4'
