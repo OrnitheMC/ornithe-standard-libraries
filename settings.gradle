@@ -39,6 +39,12 @@ include ':libraries:blocks:blocks-mc17w47a-mc18w31a'
 include ':libraries:blocks:blocks-mc18w32a-mc1.13.2'
 include ':libraries:blocks:blocks-mc18w43a-mc1.14.4'
 
+include ':libraries:blocks'
+include ':libraries:blocks-rendering:blocks-rendering-mca1.0.1_01-mc1.4.7'
+include ':libraries:blocks-rendering:blocks-rendering-mc13w02a-mc13w23b'
+include ':libraries:blocks-rendering:blocks-rendering-mc13w24a-mc1.7.10'
+include ':libraries:blocks-rendering:blocks-rendering-mc14w28a-mc1.14.4'
+
 include ':libraries:blockstates'
 include ':libraries:blockstates:blockstates-mca1.0.1_01-mcb1.1_02'
 include ':libraries:blockstates:blockstates-mcb1.2-mcb1.5_02'
