@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-blockstates",
-  "version": "0.4.0+mc13w06a-mc1.6.4",
+  "version": "0.5.0-alpha.1+mc13w06a-mc1.6.4",
   "environment": "*",
   "mixins": [
     "osl.blockstates.mixins.json"
@@ -12,11 +12,15 @@
     "minecraft": "\u003e\u003d1.5-alpha.13.6.a \u003c\u003d1.6.4",
     "osl-core": "\u003e\u003d0.11.0",
     "osl-entrypoints": "\u003e\u003d0.5.0",
-    "osl-lifecycle-events": "\u003e\u003d0.6.0",
-    "osl-executors": "\u003e\u003d0.1.0",
+    "osl-lifecycle-events": "\u003e\u003d0.8.0",
+    "osl-executors": "\u003e\u003d0.2.0",
+    "osl-crash-reports": "\u003e\u003d0.1.0",
     "osl-text-components": "\u003e\u003d0.1.0",
     "osl-networking": "\u003e\u003d0.12.1",
-    "osl-registries": "\u003e\u003d0.2.0"
+    "osl-registries": "\u003e\u003d0.2.0",
+    "osl-resource-loader": "\u003e\u003d0.8.0",
+    "osl-textures": "\u003e\u003d0.1.0-",
+    "osl-blocks-rendering": "\u003e\u003d0.1.0-"
   },
   "name": "OSL Block States",
   "description": "Block States API.",
