@@ -23,6 +23,7 @@ import net.ornithemc.osl.blockstates.api.state.property.Property;
 import net.ornithemc.osl.blockstates.impl.state.AbstractState;
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public class BlockStateImpl extends AbstractState<Block, BlockState> implements BlockState {
 
@@ -108,8 +109,15 @@ public class BlockStateImpl extends AbstractState<Block, BlockState> implements 
 	}
 
 	@Override
+	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(Direction face) {
 		return this.owner.getSpriteIndex(this, face);
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(Direction face) {
+		return this.owner.getSprite(this, face);
 	}
 
 	@Override

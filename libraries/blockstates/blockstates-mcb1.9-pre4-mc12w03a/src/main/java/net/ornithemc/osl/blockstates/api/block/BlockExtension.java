@@ -21,6 +21,7 @@ import net.ornithemc.osl.blockstates.api.state.property.IntegerProperty;
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
 import net.ornithemc.osl.registries.api.registry.IdMap;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public interface BlockExtension {
 
@@ -50,7 +51,23 @@ public interface BlockExtension {
 	@Environment(EnvType.CLIENT)
 	int getColorTint(WorldView world, BlockPos pos);
 
+	@Environment(EnvType.CLIENT)
+	int getSpriteIndex(Direction face);
+
+	@Environment(EnvType.CLIENT)
 	int getSpriteIndex(BlockState state, Direction face);
+
+	@Environment(EnvType.CLIENT)
+	int getSpriteIndex(WorldView world, BlockPos pos, Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(BlockState state, Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(WorldView world, BlockPos pos, Direction face);
 
 	@Environment(EnvType.CLIENT)
 	int getLightColor(WorldView world, BlockPos pos);

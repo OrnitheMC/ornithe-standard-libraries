@@ -78,6 +78,12 @@ public interface BlockExtensionImpl extends BlockExtension {
 
 	@Override
 	@Environment(EnvType.CLIENT)
+	default Sprite getSprite(Direction face) {
+		throw new AbstractMethodError();
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
 	default Sprite getSprite(BlockState state, Direction face) {
 		throw new AbstractMethodError();
 	}

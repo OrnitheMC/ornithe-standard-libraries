@@ -30,9 +30,10 @@ import net.ornithemc.osl.blockstates.impl.block.state.BlockStateImpl;
 import net.ornithemc.osl.blockstates.impl.state.StateDefinitionImpl;
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 @Mixin(Block.class)
-public class BlockMixin implements BlockExtension {
+public abstract class BlockMixin implements BlockExtension, net.ornithemc.osl.blocks.rendering.api.block.BlockExtension {
 
 	@Unique
 	private StateDefinition<Block, BlockState> stateDefinition;
@@ -140,11 +141,51 @@ public class BlockMixin implements BlockExtension {
 	}
 
 	@Shadow
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(int face) { return 0; }
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(Direction face) {
+		return this.getSpriteIndex(face.data3d());
+	}
+
+	@Shadow
+	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(int face, int metadata) { return 0; }
 
 	@Override
+	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(BlockState state, Direction face) {
 		return this.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Shadow
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(WorldView world, int x, int y, int z, int face) { return 0; }
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(WorldView world, BlockPos pos, Direction face) {
+		return this.getSpriteIndex(world, pos.x(), pos.y(), pos.z(), face.data3d());
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(Direction face) {
+		return this.getSprite(face.data3d());
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(BlockState state, Direction face) {
+		return this.getSprite(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, BlockPos pos, Direction face) {
+		return this.getSprite(world, pos.x(), pos.y(), pos.z(), face.data3d());
 	}
 
 	@Shadow
