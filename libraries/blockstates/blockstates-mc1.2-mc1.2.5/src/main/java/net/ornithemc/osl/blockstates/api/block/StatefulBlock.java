@@ -21,6 +21,7 @@ import net.ornithemc.osl.blockstates.api.block.state.BlockState;
 import net.ornithemc.osl.blockstates.api.state.StateDefinition;
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 /**
  * A base implementation of {@linkplain Block} that is designed to be used with {@linkplain BlockState}s.
@@ -82,13 +83,80 @@ public class StatefulBlock extends Block {
 
 	@Override
 	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(int face) {
+		return this.getSpriteIndex(Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(Direction face) {
+		return super.getSpriteIndex(face.data3d());
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(int face, int metadata) {
 		return this.getSpriteIndex(this.getStateFromMetadata(metadata), Direction.byData3d(face));
 	}
 
 	@Override
+	@Environment(EnvType.CLIENT)
 	public int getSpriteIndex(BlockState state, Direction face) {
 		return super.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(WorldView world, int x, int y, int z, int face) {
+		return this.getSpriteIndex(world, BlockPos.pooled(x, y, z), Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public int getSpriteIndex(WorldView world, BlockPos pos, Direction face) {
+		return super.getSpriteIndex(world, pos.x(), pos.y(), pos.z(), face.data3d());
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(int face) {
+		return this.getSprite(Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(Direction face) {
+		return super.getSprite(face.data3d());
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(int face, int metadata) {
+		return this.getSprite(this.getStateFromMetadata(metadata), Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(BlockState state, Direction face) {
+		return super.getSprite(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, int x, int y, int z, int face) {
+		return this.getSprite(world, BlockPos.pooled(x, y, z), Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, BlockPos pos, Direction face) {
+		return super.getSprite(world, pos.x(), pos.y(), pos.z(), face.data3d());
 	}
 
 	@Override

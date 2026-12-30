@@ -52,7 +52,13 @@ public interface BlockExtension {
 	int getColorTint(WorldView world, BlockPos pos);
 
 	@Environment(EnvType.CLIENT)
+	Sprite getSprite(Direction face);
+
+	@Environment(EnvType.CLIENT)
 	Sprite getSprite(BlockState state, Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(WorldView world, BlockPos pos, Direction face);
 
 	@Environment(EnvType.CLIENT)
 	int getLightColor(WorldView world, BlockPos pos);

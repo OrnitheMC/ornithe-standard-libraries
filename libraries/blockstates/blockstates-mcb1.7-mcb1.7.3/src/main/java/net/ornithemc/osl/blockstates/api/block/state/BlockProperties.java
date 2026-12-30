@@ -16,6 +16,7 @@ import net.minecraft.world.WorldView;
 
 import net.ornithemc.osl.core.api.util.math.BlockPos;
 import net.ornithemc.osl.core.api.util.math.Direction;
+import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public interface BlockProperties {
 
@@ -45,7 +46,11 @@ public interface BlockProperties {
 	@Environment(EnvType.CLIENT)
 	int getColorTint(WorldView world, BlockPos pos);
 
+	@Environment(EnvType.CLIENT)
 	int getSpriteIndex(Direction face);
+
+	@Environment(EnvType.CLIENT)
+	Sprite getSprite(Direction face);
 
 	boolean isSignalSource();
 

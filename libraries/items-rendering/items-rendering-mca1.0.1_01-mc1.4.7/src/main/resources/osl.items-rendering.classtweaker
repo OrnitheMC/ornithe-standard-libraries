@@ -1,0 +1,8 @@
+classTweaker	v1	named
+
+transitive-inject-interface	net/minecraft/block/Block	net/ornithemc/osl/items/rendering/impl/block/BlockExtensionImpl
+transitive-inject-interface	net/minecraft/item/Item	net/ornithemc/osl/items/rendering/impl/item/ItemExtensionImpl
+transitive-inject-interface	net/minecraft/item/ItemStack	net/ornithemc/osl/items/rendering/impl/item/ItemStackExtensionImpl
+transitive-inject-interface	net/minecraft/entity/mob/MobEntity	net/ornithemc/osl/items/rendering/impl/entity/mob/MobEntityExtensionImpl
+
+inject-interface	net/minecraft/entity/ItemEntity	net/ornithemc/osl/items/rendering/impl/entity/ItemEntityExtension

@@ -9,6 +9,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
+import net.ornithemc.osl.core.api.json.Json;
 import net.ornithemc.osl.localization.api.language.Language;
 import net.ornithemc.osl.localization.api.language.LanguageMetadata;
 import net.ornithemc.osl.resource.loader.api.resource.ResourceMetadata;
@@ -57,22 +58,12 @@ public class SimpleLanguageMetadata implements LanguageMetadata {
 				if (code.length() > LANGUAGE_CODE_MAX_LENGTH) {
 					throw new JsonParseException("Invalid language code '" + code + "': cannot be more than " + LANGUAGE_CODE_MAX_LENGTH + " characters long");
 				}
-				if (!element.isJsonObject()) {
-					throw new JsonParseException("Invalid language '" + code + "': expected object");
-				}
 
-				JsonObject languageJson = element.getAsJsonObject();
+				JsonObject languageJson = Json.asJsonObject(element, code);
 
-				if (!languageJson.has(REGION)) {
-					throw new JsonParseException("Invalid language '" + code + "': no region!");
-				}
-				if (!languageJson.has(NAME)) {
-					throw new JsonParseException("Invalid language '" + code + "': no name!");
-				}
-				
-				String region = languageJson.getAsJsonPrimitive(REGION).getAsString();
-				String name = languageJson.getAsJsonPrimitive(NAME).getAsString();
-				boolean bidirectional = languageJson.has(BIDIRECTIONAL) && languageJson.getAsJsonPrimitive(BIDIRECTIONAL).getAsBoolean();
+				String region = Json.getString(languageJson, REGION);
+				String name = Json.getString(languageJson, NAME);
+				boolean bidirectional = Json.getBooleanOrDefault(languageJson, BIDIRECTIONAL, false);
 
 				if (region.isEmpty()) {
 					throw new JsonParseException("Invalid language '" + code + "': region cannot be empty");

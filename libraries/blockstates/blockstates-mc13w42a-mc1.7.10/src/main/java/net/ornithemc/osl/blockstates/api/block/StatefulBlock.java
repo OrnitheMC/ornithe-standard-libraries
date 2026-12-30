@@ -88,6 +88,19 @@ public class StatefulBlock extends Block {
 		return super.getColorTint(world, pos.x(), pos.y(), pos.z());
 	}
 
+//	@Override
+//	@Deprecated
+//	@Environment(EnvType.CLIENT)
+//	public Sprite getSprite(int face) {
+//		return this.getSprite(Direction.byData3d(face));
+//	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(Direction face) {
+		return super.getSprite(face.data3d());
+	}
+
 	@Override
 	@Deprecated
 	@Environment(EnvType.CLIENT)
@@ -99,6 +112,19 @@ public class StatefulBlock extends Block {
 	@Environment(EnvType.CLIENT)
 	public Sprite getSprite(BlockState state, Direction face) {
 		return super.getSprite(face.data3d(), this.getMetadataFromState(state));
+	}
+
+	@Override
+	@Deprecated
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, int x, int y, int z, int face) {
+		return this.getSprite(world, BlockPos.pooled(x, y, z), Direction.byData3d(face));
+	}
+
+	@Override
+	@Environment(EnvType.CLIENT)
+	public Sprite getSprite(WorldView world, BlockPos pos, Direction face) {
+		return super.getSprite(world, pos.x(), pos.y(), pos.z(), face.data3d());
 	}
 
 	@Override
