@@ -192,6 +192,12 @@ include ':libraries:text-components:text-components-mca1.0.1_01-mc13w19a'
 include ':libraries:text-components:text-components-mc13w21a-mc1.6.4'
 include ':libraries:text-components:text-components-mc13w36a-mc1.14.4'
 
+include ':libraries:textures'
+include ':libraries:textures:textures-mca1.0.1_01-mc1.4.7'
+include ':libraries:textures:textures-mc13w02a-mc1.5.2'
+include ':libraries:textures:textures-mc13w26a-mc14w21b'
+include ':libraries:textures:textures-mc14w25a-mc1.14.4'
+
 include ':libraries:datagen'
 include ':libraries:datagen:datagen-mc18w43a-mc1.14.4'
 include ':libraries:datagen:datagen-mc18w32a-mc1.13.2'
