@@ -108,8 +108,8 @@ public class BlockStateImpl extends AbstractState<Block, BlockState> implements 
 	}
 
 	@Override
-	public int getSprite(Direction face) {
-		return this.owner.getSprite(this, face);
+	public int getSpriteIndex(Direction face) {
+		return this.owner.getSpriteIndex(this, face);
 	}
 
 	@Override

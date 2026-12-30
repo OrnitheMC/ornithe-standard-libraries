@@ -15,8 +15,12 @@ import net.minecraft.client.render.entity.PlayerRenderer;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.access.BlockItemAccess;
 
+@Conditional(minecraftVersion = @Version(">=a1.0.6"))
 @Mixin(PlayerRenderer.class)
 public class PlayerRendererMixin {
 
@@ -27,7 +31,20 @@ public class PlayerRendererMixin {
 			args = "intValue=256"
 		)
 	)
-	private int osl$items$fixBlockIdCheck(int maxBlockId, @Local ItemStack item) {
+	private int osl$items$fixBlockIdCheck1(int maxBlockId, @Local ItemStack item) {
+		return item.getItem() instanceof BlockItem ? item.id + 1 : 0;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=a1.2.0"))
+	@ModifyExpressionValue(
+		method = "renderMore",
+		at = @At(
+			value = "CONSTANT",
+			args = "intValue=256",
+			ordinal = 1
+		)
+	)
+	private int osl$items$fixBlockIdCheck2(int maxBlockId, @Local(ordinal = 1) ItemStack item) {
 		return item.getItem() instanceof BlockItem ? item.id + 1 : 0;
 	}
 
@@ -42,7 +59,24 @@ public class PlayerRendererMixin {
 			value = "MIXINEXTRAS:EXPRESSION"
 		)
 	)
-	private Block osl$items$fixBlockCheck(Block[] BY_ID, int id, Operation<Block> op, @Local ItemStack item) {
+	private Block osl$items$fixBlockCheck1(Block[] BY_ID, int id, Operation<Block> op, @Local ItemStack item) {
+		return item.getItem() instanceof BlockItem ? op.call(BY_ID, ((BlockItemAccess) item.getItem()).osl$items$getBlock()) : null;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=a1.2.0"))
+	@Definition(
+		id = "BY_ID",
+		field = "Lnet/minecraft/block/Block;BY_ID:[Lnet/minecraft/block/Block;"
+	)
+	@Expression("BY_ID[?]")
+	@WrapOperation(
+		method = "renderMore",
+		at = @At(
+			value = "MIXINEXTRAS:EXPRESSION",
+			ordinal = 1
+		)
+	)
+	private Block osl$items$fixBlockCheck2(Block[] BY_ID, int id, Operation<Block> op, @Local(ordinal = 1) ItemStack item) {
 		return item.getItem() instanceof BlockItem ? op.call(BY_ID, ((BlockItemAccess) item.getItem()).osl$items$getBlock()) : null;
 	}
 }

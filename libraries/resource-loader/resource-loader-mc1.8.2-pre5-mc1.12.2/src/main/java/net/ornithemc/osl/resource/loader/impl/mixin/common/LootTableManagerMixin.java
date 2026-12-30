@@ -21,7 +21,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.resource.Identifier;
 import net.minecraft.world.gen.loot.LootTable;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 
 import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
@@ -33,8 +33,8 @@ import net.ornithemc.osl.resource.loader.impl.ResourceLoader;
 import net.ornithemc.osl.resource.loader.impl.access.LootTablesAccess;
 
 @Conditional(minecraftVersion = @Version(">=15w43a"))
-@Mixin(LootTables.class)
-public class LootTablesMixin implements LootTablesAccess, ResourceReloadListener {
+@Mixin(LootTableManager.class)
+public class LootTableManagerMixin implements LootTablesAccess, ResourceReloadListener {
 
 	private static final String DIRECTORY = "loot_tables";
 	private static final String EXTENSION = ".json";
@@ -55,10 +55,10 @@ public class LootTablesMixin implements LootTablesAccess, ResourceReloadListener
 		method = "<init>",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/loot/LootTables;reload()V"
+			target = "Lnet/minecraft/world/gen/loot/LootTableManager;reload()V"
 		)
 	)
-	private void osl$resource_loader$cancelReloadOnInit(LootTables lootTables) {
+	private void osl$resource_loader$cancelReloadOnInit(LootTableManager lootTables) {
 		// we trigger this reload through the resource manager so it can be profiled
 	}
 
@@ -79,17 +79,17 @@ public class LootTablesMixin implements LootTablesAccess, ResourceReloadListener
 	}
 
 	@Conditional(minecraftVersion = @Version(">=15w43a"))
-	@Mixin(targets = "net/minecraft/world/gen/loot/LootTables$CacheLoader")
+	@Mixin(targets = "net/minecraft/world/gen/loot/LootTableManager$CacheLoader")
 	private static class CacheLoaderMixin {
 
 		@Shadow
-		private LootTables f_13326223; // enclosing class instance
+		private LootTableManager f_13326223; // enclosing class instance
 
 		@WrapOperation(
 			method = "load",
 			at = @At(
 				value = "INVOKE",
-				target = "Lnet/minecraft/world/gen/loot/LootTables$CacheLoader;loadFromAssets(Lnet/minecraft/resource/Identifier;)Lnet/minecraft/world/gen/loot/LootTable;"
+				target = "Lnet/minecraft/world/gen/loot/LootTableManager$CacheLoader;loadFromAssets(Lnet/minecraft/resource/Identifier;)Lnet/minecraft/world/gen/loot/LootTable;"
 			)
 		)
 		private LootTable osl$resource_loader$loadFromResources(@Coerce CacheLoader<Identifier, LootTable> cacheLoader, Identifier identifier, Operation<LootTable> op) {

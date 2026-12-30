@@ -8,8 +8,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.block.LeavesBlock;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.ItemUtil;
 
+@Conditional(minecraftVersion = @Version(">=12w49a"))
 @Mixin(LeavesBlock.class)
 public class LeavesBlockMixin {
 

@@ -11,7 +11,7 @@ import net.minecraft.server.AdvancementManager;
 import net.minecraft.server.FunctionManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 
 import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
@@ -27,10 +27,10 @@ public class ServerWorldMixin {
 		method = "load",
 		at = @At(
 			value = "NEW",
-			target = "net/minecraft/world/gen/loot/LootTables"
+			target = "net/minecraft/world/gen/loot/LootTableManager"
 		)
 	)
-	private LootTables osl$resource_loader$replaceLootTableManager(File file) {
+	private LootTableManager osl$resource_loader$replaceLootTableManager(File file) {
 		return this.server.getLootTables();
 	}
 

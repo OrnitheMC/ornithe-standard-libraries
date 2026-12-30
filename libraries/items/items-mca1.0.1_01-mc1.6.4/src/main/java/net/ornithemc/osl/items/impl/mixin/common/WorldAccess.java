@@ -6,6 +6,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.LootEntry;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+@Conditional(minecraftVersion = @Version(">=12w16a <12w18a"))
 @Mixin(World.class)
 public interface WorldAccess {
 

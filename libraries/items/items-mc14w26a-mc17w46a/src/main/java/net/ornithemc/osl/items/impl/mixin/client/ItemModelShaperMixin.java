@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.render.item.ItemModelShaper;
-import net.minecraft.client.resource.ModelIdentifier;
-import net.minecraft.client.resource.model.BakedModel;
+import net.minecraft.client.render.model.block.BakedModel;
+import net.minecraft.client.resource.model.ModelIdentifier;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
 import net.ornithemc.osl.items.impl.item.ItemModelCacheMapper;
@@ -22,9 +22,9 @@ import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 public class ItemModelShaperMixin {
 
 	@Shadow @Final
-	private Map<Integer, ModelIdentifier> models;
+	private Map<Integer, ModelIdentifier> modelLocations;
 	@Shadow @Final
-	private Map<Integer, BakedModel> modelCache;
+	private Map<Integer, BakedModel> bakedModels;
 
 	@Inject(
 		method = "<init>",
@@ -33,7 +33,7 @@ public class ItemModelShaperMixin {
 		)
 	)
 	private void osl$items$registerModelRegistryMapper(CallbackInfo ci) {
-		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("item_model_location"), ItemModelCacheMapper.of(this.models));
-		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("item_model"), ItemModelCacheMapper.of(this.modelCache));
+		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("item_model_location"), ItemModelCacheMapper.of(this.modelLocations));
+		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("item_model"), ItemModelCacheMapper.of(this.bakedModels));
 	}
 }

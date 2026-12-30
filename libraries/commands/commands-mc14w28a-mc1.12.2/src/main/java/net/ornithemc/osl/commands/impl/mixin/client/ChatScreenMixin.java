@@ -13,8 +13,8 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
-import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.game.ChatScreen;
 import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
 
 import net.ornithemc.conditionalmixin.annotations.Conditional;

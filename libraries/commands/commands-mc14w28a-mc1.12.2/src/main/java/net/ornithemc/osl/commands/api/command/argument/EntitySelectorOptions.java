@@ -547,7 +547,7 @@ public class EntitySelectorOptions {
 								AdvancementManager advancementManager = player.getServer().getAdvancements();
 								
 								for (Map.Entry<Identifier, Predicate<AdvancementProgress>> entry : advancements.entrySet()) {
-									Advancement advancement = advancementManager.get(entry.getKey());
+									Advancement advancement = advancementManager.getAdvancement(entry.getKey());
 
 									if (advancement == null || !entry.getValue().test(playerAdvancements.getProgress(advancement))) {
 										return false;

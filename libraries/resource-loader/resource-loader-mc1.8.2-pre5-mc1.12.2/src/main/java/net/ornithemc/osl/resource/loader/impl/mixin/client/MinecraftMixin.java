@@ -24,7 +24,7 @@ import net.minecraft.client.render.world.WorldRenderer;
 import net.minecraft.client.resource.language.LanguageManager;
 import net.minecraft.client.resource.manager.ReloadableResourceManager;
 import net.minecraft.client.resource.manager.ResourceReloadListener;
-import net.minecraft.client.resource.metadata.ResourceMetadataSerializerRegistry;
+import net.minecraft.client.resource.metadata.ResourceMetadataSerializers;
 import net.minecraft.client.resource.model.ModelManager;
 import net.minecraft.client.resource.pack.BuiltInResourcePack;
 import net.minecraft.client.resource.pack.ResourcePack;
@@ -53,9 +53,9 @@ public class MinecraftMixin {
 	private static final boolean SEARCH_REGISTRY_EXISTS = MinecraftVersion.resolve().compareTo("1.12-pre6") >= 0;
 
 	@Shadow @Final
-	private ResourceMetadataSerializerRegistry resourceMetadataSerializerRegistry;
+	private ResourceMetadataSerializers resourceMetadataSerializers;
 	@Shadow @Final
-	private List<ResourcePack> defaultResourcePacks;
+	private List<ResourcePack> requiredResourcePacks;
 	@Shadow @Final
 	private BuiltInResourcePack defaultResourcePack;
 	@Shadow
@@ -141,7 +141,7 @@ public class MinecraftMixin {
 	)
 	private void osl$resource_loader$setResourceManager(CallbackInfo ci) {
 		this.actualResourceManager = SimpleReloadableResourceManager.client();
-		this.resourceManager = new ResourceManagerAdapter(this.resourceMetadataSerializerRegistry, this.actualResourceManager, this::identifyReloadListener);
+		this.resourceManager = new ResourceManagerAdapter(this.resourceMetadataSerializers, this.actualResourceManager, this::identifyReloadListener);
 
 		this.actualResourceManager.reset();
 //		this.actualResourceManager.addAll(this.packRepository.openSelectedPacks()); // handled by Vanilla

@@ -11,7 +11,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.server.AdvancementManager;
 import net.minecraft.server.integrated.IntegratedServer;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 import net.minecraft.world.storage.WorldStorage;
 
 import net.ornithemc.conditionalmixin.annotations.Conditional;
@@ -41,10 +41,10 @@ public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 		method = "m_90502033",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/loot/LootTables;reload()V"
+			target = "Lnet/minecraft/world/gen/loot/LootTableManager;reload()V"
 		)
 	)
-	private void osl$resource_loader$cancelLootTablesReload(LootTables lootTables) {
+	private void osl$resource_loader$cancelLootTablesReload(LootTableManager lootTables) {
 		// the loot table manager is added as a resource reload listener
 	}
 
@@ -65,7 +65,7 @@ public abstract class IntegratedServerMixin extends MinecraftServerMixin {
 		method = "m_90502033",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/gen/loot/LootTables;reload()V",
+			target = "Lnet/minecraft/world/gen/loot/LootTableManager;reload()V",
 			shift = Shift.AFTER
 		)
 	)

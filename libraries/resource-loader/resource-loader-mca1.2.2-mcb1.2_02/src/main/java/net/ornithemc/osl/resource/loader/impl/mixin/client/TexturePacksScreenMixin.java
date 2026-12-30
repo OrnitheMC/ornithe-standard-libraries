@@ -4,7 +4,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import net.minecraft.client.gui.screen.TexturePacksScreen;
+import net.minecraft.client.gui.screen.menu.TexturePacksScreen;
 import net.minecraft.client.resource.pack.TexturePack;
 import net.minecraft.client.resource.pack.TexturePacks;
 
@@ -17,7 +17,7 @@ public class TexturePacksScreenMixin {
 		method = "render",
 		at = @At(
 			value = "FIELD",
-			target = "Lnet/minecraft/client/resource/pack/TexturePacks;selected:Lnet/minecraft/client/resource/pack/TexturePack;"
+			target = "Lnet/minecraft/client/resource/pack/TexturePacks;selectedPack:Lnet/minecraft/client/resource/pack/TexturePack;"
 		)
 	)
 	private TexturePack osl$resource_loader$getSelectedPack(TexturePacks texturePacks) {

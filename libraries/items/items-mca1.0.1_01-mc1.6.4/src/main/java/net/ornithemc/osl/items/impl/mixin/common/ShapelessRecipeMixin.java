@@ -8,8 +8,12 @@ import org.spongepowered.asm.mixin.Shadow;
 import net.minecraft.crafting.recipe.ShapelessRecipe;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.impl.item.FixableRecipe;
 
+@Conditional(minecraftVersion = @Version(">=b1.2"))
 @Mixin(ShapelessRecipe.class)
 public class ShapelessRecipeMixin implements FixableRecipe {
 

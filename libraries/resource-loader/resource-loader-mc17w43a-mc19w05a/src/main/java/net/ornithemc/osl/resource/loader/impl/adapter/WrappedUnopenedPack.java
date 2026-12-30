@@ -22,7 +22,7 @@ class WrappedUnopenedPack implements ResourcePackSummary {
 	public TextComponent getTitle() {
 		if (this.unopenedPack instanceof UnopenedResourcePack) {
 			// TODO: convert Vanilla Text -> OSL TextComponent
-			return TextComponents.literal(((UnopenedResourcePack) this.unopenedPack).getTitle().getFormattedString());
+			return TextComponents.literal(((UnopenedResourcePack) this.unopenedPack).getTitle().buildFormattedString());
 		}
 
 		return null;
@@ -32,7 +32,7 @@ class WrappedUnopenedPack implements ResourcePackSummary {
 	public TextComponent getDescription() {
 		if (this.unopenedPack instanceof UnopenedResourcePack) {
 			// TODO: convert Vanilla Text -> OSL TextComponent
-			return TextComponents.literal(((UnopenedResourcePack) this.unopenedPack).getDescription().getFormattedString());
+			return TextComponents.literal(((UnopenedResourcePack) this.unopenedPack).getDescription().buildFormattedString());
 		}
 
 		return null;
@@ -65,7 +65,7 @@ class WrappedUnopenedPack implements ResourcePackSummary {
 
 	@Override
 	public ResourcePack open() {
-		return new WrappedPack(this.unopenedPack.build());
+		return new WrappedPack(this.unopenedPack.open());
 	}
 
 	@Override

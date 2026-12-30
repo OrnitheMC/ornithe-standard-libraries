@@ -45,7 +45,7 @@ public interface BlockProperties {
 	@Environment(EnvType.CLIENT)
 	int getColorTint(WorldView world, BlockPos pos);
 
-	int getSprite(Direction face);
+	int getSpriteIndex(Direction face);
 
 	@Environment(EnvType.CLIENT)
 	int getLightColor(WorldView world, BlockPos pos);

@@ -5,6 +5,10 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 import net.minecraft.item.Item;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+@Conditional(minecraftVersion = @Version("<13w02a"))
 @Mixin(Item.class)
 public interface ItemAccess {
 

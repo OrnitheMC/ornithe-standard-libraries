@@ -12,8 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.block.Block;
 import net.minecraft.entity.living.mob.monster.EndermanEntity;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.registries.api.registry.sync.DynamicBooleanArray;
 
+@Conditional(minecraftVersion = @Version(">=b1.8"))
 @Mixin(EndermanEntity.class)
 public class EndermanEntityMixin {
 

@@ -55,7 +55,7 @@ public class LanguageMixin {
 	}
 
 	@Inject(
-		method = "loadLanguage",
+		method = "reload",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/locale/Language;loadTranslations(Ljava/util/Properties;Ljava/lang/String;)V"
@@ -70,7 +70,7 @@ public class LanguageMixin {
 	}
 
 	@WrapOperation(
-		method = "loadLanguage",
+		method = "reload",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/locale/Language;loadTranslations(Ljava/util/Properties;Ljava/lang/String;)V"
@@ -86,7 +86,7 @@ public class LanguageMixin {
 	}
 
 	@Inject(
-		method = "loadLanguage",
+		method = "reload",
 		at = @At(
 			value = "FIELD",
 			target = "Lnet/minecraft/locale/Language;currentCode:Ljava/lang/String;",

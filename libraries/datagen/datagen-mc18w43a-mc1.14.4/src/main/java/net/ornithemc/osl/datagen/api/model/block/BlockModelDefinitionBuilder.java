@@ -4,7 +4,7 @@ import com.google.common.collect.Maps;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.minecraft.block.state.BlockState;
-import net.minecraft.client.render.block.BlockModelShaper;
+import net.minecraft.client.resource.model.BlockModelShaper;
 import net.minecraft.state.property.Property;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 

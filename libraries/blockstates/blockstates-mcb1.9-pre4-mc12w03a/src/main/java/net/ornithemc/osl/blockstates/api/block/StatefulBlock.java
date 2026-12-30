@@ -70,25 +70,25 @@ public class StatefulBlock extends Block {
 	@Override
 	@Deprecated
 	@Environment(EnvType.CLIENT)
-	public int getColor(WorldView world, int x, int y, int z) {
+	public int getColorTint(WorldView world, int x, int y, int z) {
 		return this.getColorTint(world, BlockPos.pooled(x, y, z));
 	}
 
 	@Override
 	@Environment(EnvType.CLIENT)
 	public int getColorTint(WorldView world, BlockPos pos) {
-		return super.getColor(world, pos.x(), pos.y(), pos.z());
+		return super.getColorTint(world, pos.x(), pos.y(), pos.z());
 	}
 
 	@Override
 	@Deprecated
-	public int getSprite(int face, int metadata) {
-		return this.getSprite(this.getStateFromMetadata(metadata), Direction.byData3d(face));
+	public int getSpriteIndex(int face, int metadata) {
+		return this.getSpriteIndex(this.getStateFromMetadata(metadata), Direction.byData3d(face));
 	}
 
 	@Override
-	public int getSprite(BlockState state, Direction face) {
-		return super.getSprite(face.data3d(), this.getMetadataFromState(state));
+	public int getSpriteIndex(BlockState state, Direction face) {
+		return super.getSpriteIndex(face.data3d(), this.getMetadataFromState(state));
 	}
 
 	@Override

@@ -99,12 +99,12 @@ public class WrappedIdRegistry<T> implements ClearableRegistry<T> {
 
 	@Override
 	public Set<ResourceKey<T>> keySet() {
-		return this.registry.entrySet().stream().map(this::serializeKey).map(this::resourceKey).collect(Collectors.toSet());
+		return this.registry.keySet().stream().map(this::serializeKey).map(this::resourceKey).collect(Collectors.toSet());
 	}
 
 	@Override
 	public Set<NamespacedIdentifier> identifierSet() {
-		return this.registry.entrySet().stream().map(this::serializeKey).collect(Collectors.toSet());
+		return this.registry.keySet().stream().map(this::serializeKey).collect(Collectors.toSet());
 	}
 
 	@Override

@@ -17,7 +17,7 @@ public final class BlockEntityTypes {
 	 * @return a new block entity type builder with the given block entity factory and the given blocks.
 	 */
 	public static <T extends BlockEntity> BlockEntityType.Builder<T> builder(Supplier<? extends T> factory, Block... blocks) {
-		return BlockEntityType.Builder.m_33563020(factory, blocks);
+		return BlockEntityType.Builder.of(factory, blocks);
 	}
 
 	/**

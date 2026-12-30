@@ -1,10 +1,10 @@
 package net.ornithemc.osl.resource.loader.api.server;
 
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 
 public interface MinecraftServerExtension {
 
-	LootTables getLootTables();
+	LootTableManager getLootTables();
 
 	void reloadResources();
 

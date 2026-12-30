@@ -11,11 +11,15 @@ import net.minecraft.client.world.color.ItemColor;
 import net.minecraft.client.world.color.ItemColors;
 import net.minecraft.util.Id2ObjectBiMap;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
 import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 import net.ornithemc.osl.registries.api.registry.sync.Id2ObjectBiMapMapper;
 
+@Conditional(minecraftVersion = @Version(">=16w02a"))
 @Mixin(ItemColors.class)
 public class ItemColorsMixin {
 

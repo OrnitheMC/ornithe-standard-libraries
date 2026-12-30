@@ -6,6 +6,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import net.minecraft.stat.ItemStat;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+@Conditional(minecraftVersion = @Version(">=b1.4"))
 @Mixin(ItemStat.class)
 public interface ItemStatAccess {
 

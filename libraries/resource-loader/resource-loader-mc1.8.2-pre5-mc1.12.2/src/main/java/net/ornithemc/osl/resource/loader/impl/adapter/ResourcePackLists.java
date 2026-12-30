@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.ResourcePacksScreen;
-import net.minecraft.client.gui.screen.resourcepack.ResourcePackEntry;
-import net.minecraft.client.gui.screen.resourcepack.ServerResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePackEntry;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ResourcePacksScreen;
+import net.minecraft.client.gui.screen.menu.resourcepacks.ServerResourcePackEntry;
 import net.minecraft.client.resource.pack.ResourcePacks;
 
 import net.ornithemc.osl.resource.loader.api.resource.pack.PackPosition;
@@ -44,8 +44,8 @@ public final class ResourcePackLists {
 		ResourcePacks resourcePacks = minecraft.getResourcePacks();
 
 		// add server pack entry manually since vanilla doesn't
-		if (ADD_SERVER_PACK_TO_GUI && resourcePacks.getServerPack() != null) {
-			String id = resourcePacks.getServerPack().getName();
+		if (ADD_SERVER_PACK_TO_GUI && resourcePacks.getServerResourcePack() != null) {
+			String id = resourcePacks.getServerResourcePack().getName();
 			ResourcePackSummary summary = ResourcePackRepository.client().getPack(id);
 
 			if (summary != null) {
@@ -70,7 +70,7 @@ public final class ResourcePackLists {
 
 		Collection<ResourcePackSummary> selection = packRepository.getSelectedPacks();
 
-		boolean serverPackSelected = (resourcePacks.getServerPack() != null);
+		boolean serverPackSelected = (resourcePacks.getServerResourcePack() != null);
 		boolean defaultPackInserted = false;
 		boolean serverPackInserted = false;
 
@@ -86,7 +86,7 @@ public final class ResourcePackLists {
 					net.minecraft.client.resource.pack.ResourcePack resourcePack = ((WrappedResourcePack) pack).pack;
 
 					defaultPackInserted |= (resourcePack == resourcePacks.defaultPack);
-					serverPackInserted |= (resourcePack == resourcePacks.getServerPack());
+					serverPackInserted |= (resourcePack == resourcePacks.getServerResourcePack());
 				} else {
 					T entry = entryGetter.apply(summary, pack);
 

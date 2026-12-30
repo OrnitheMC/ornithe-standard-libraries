@@ -48,7 +48,7 @@ public interface BlockExtension {
 	int getColorTint(WorldView world, BlockPos pos);
 
 	@Environment(EnvType.CLIENT)
-	int getSprite(BlockState state, Direction face);
+	int getSpriteIndex(BlockState state, Direction face);
 
 	boolean hasSignal(WorldView world, BlockPos pos, BlockState state, Direction dir);
 

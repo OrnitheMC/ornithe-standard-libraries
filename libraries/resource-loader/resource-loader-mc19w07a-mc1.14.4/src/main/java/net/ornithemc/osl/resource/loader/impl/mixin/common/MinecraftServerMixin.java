@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.crafting.CraftingManager;
+import net.minecraft.crafting.RecipeManager;
 import net.minecraft.resource.manager.ReloadableResourceManager;
 import net.minecraft.resource.manager.ResourceReloadListener;
 import net.minecraft.resource.pack.repository.PackRepository;
@@ -19,7 +19,7 @@ import net.minecraft.server.AdvancementManager;
 import net.minecraft.server.FunctionManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tag.TagManager;
-import net.minecraft.world.gen.loot.LootTables;
+import net.minecraft.world.gen.loot.LootTableManager;
 import net.minecraft.world.gen.structure.template.StructureManager;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
@@ -42,9 +42,9 @@ public class MinecraftServerMixin {
 	@Shadow
 	private TagManager tags;
 	@Shadow
-	private CraftingManager craftingManager;
+	private RecipeManager recipes;
 	@Shadow
-	private LootTables lootTables;
+	private LootTableManager lootTables;
 	@Shadow
 	private FunctionManager functions;
 	@Shadow
@@ -130,7 +130,7 @@ public class MinecraftServerMixin {
 	private NamespacedIdentifier identifyReloadListener(ResourceReloadListener listener) {
 		if (listener == this.tags) {
 			return DataReloaders.TAG_MANAGER;
-		} else if (listener == this.craftingManager) {
+		} else if (listener == this.recipes) {
 			return DataReloaders.CRAFTING_MANAGER;
 		} else if (listener == this.lootTables) {
 			return DataReloaders.LOOT_TABLE_MANAGER;

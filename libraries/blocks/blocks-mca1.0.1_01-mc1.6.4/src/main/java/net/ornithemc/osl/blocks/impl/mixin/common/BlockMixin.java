@@ -6,23 +6,31 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.living.mob.monster.EndermanEntity;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.GameSide;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
+import net.ornithemc.osl.blocks.api.BlockRegistry;
 import net.ornithemc.osl.blocks.api.block.BlockExtension;
 import net.ornithemc.osl.blocks.impl.BlockRegistryImpl;
-import net.ornithemc.osl.blocks.impl.BlocksMixinPlugin;
+import net.ornithemc.osl.blocks.impl.BlocksInit;
 import net.ornithemc.osl.blocks.impl.VanillaBlocks;
 import net.ornithemc.osl.blocks.impl.block.BlockPostInit;
+import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
-import net.ornithemc.osl.core.impl.util.MinecraftVersion;
+import net.ornithemc.osl.core.impl.util.Util;
 import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 import net.ornithemc.osl.registries.api.registry.sync.ArrayMapper;
@@ -45,6 +53,28 @@ public abstract class BlockMixin implements BlockExtension {
 	private static boolean[] IS_TRANSLUCENT;
 	@Shadow @Final @Mutable
 	private static int[] LIGHT;
+	@Conditional(minecraftVersion = @Version("<=12w06a"))
+	@Shadow @Final @Mutable
+	private static boolean[] f_08006312;
+	@Conditional(minecraftVersion = @Version(">=b1.9-pre5 <=12w38b"))
+	@Shadow @Final @Mutable
+	private static boolean[] f_81217054;
+	@Conditional(minecraftVersion = @Version(">=12w40a"))
+	@Shadow @Final @Mutable
+	private static boolean[] USES_NEIGHBOR_LIGHT;
+	@Conditional(minecraftVersion = {
+		@Version(value = ">=a1.1.0 <=12w06a", gameSide = GameSide.CLIENT),
+		@Version(value = ">=a0.2.0 <=12w06a", gameSide = GameSide.SERVER),
+	})
+	@Shadow @Final @Mutable
+	private static boolean[] f_72646756;
+	@Conditional(minecraftVersion = @Version(">=b1.6-tb3 <=1.4.7"))
+	@Shadow @Final @Mutable
+	private static boolean[] f_47406756;
+
+	@Conditional(minecraftVersion = @Version(">=b1.0"))
+	@Shadow
+	private String key;
 
 	@Inject(
 		method = "<clinit>",
@@ -84,7 +114,7 @@ public abstract class BlockMixin implements BlockExtension {
 		BlockRegistryImpl.registerUnknownBlocks();
 
 		SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/by_id"), ArrayMapper.of(() -> BY_ID, a -> BY_ID = a));
-		if (MinecraftVersion.resolve().compareTo("b1.5_02") <= 0) {
+		if (BlocksInit.BLOCK_IS_SOLID_ARRAY) {
 			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/is_solid"), BooleanArrayMapper.of(() -> IS_SOLID_RENDER, a -> IS_SOLID_RENDER = a));
 		} else {
 			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/is_solid_render"), BooleanArrayMapper.of(() -> IS_SOLID_RENDER, a -> IS_SOLID_RENDER = a));
@@ -92,8 +122,22 @@ public abstract class BlockMixin implements BlockExtension {
 		SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/opacity"), IntArrayMapper.of(() -> OPACITIES, a -> OPACITIES = a));
 		SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/is_translucent"), BooleanArrayMapper.of(() -> IS_TRANSLUCENT, a -> IS_TRANSLUCENT = a));
 		SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/light"), IntArrayMapper.of(() -> LIGHT, a -> LIGHT = a));
+		if (BlocksInit.BLOCK_TICKS_RANDOMLY_ARRAY) {
+			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/ticks_randomly"), BooleanArrayMapper.of(() -> f_08006312, a -> f_08006312 = a));
+		}
+		if (BlocksInit.BLOCK_USES_NEIGHROBR_LIGHT_OLD_ARRAY) {
+			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/uses_neighbor_light"), BooleanArrayMapper.of(() -> f_81217054, a -> f_81217054 = a));
+		} else if (BlocksInit.BLOCK_USES_NEIGHROBR_LIGHT_NEW_ARRAY) {
+			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/uses_neighbor_light"), BooleanArrayMapper.of(() -> USES_NEIGHBOR_LIGHT, a -> USES_NEIGHBOR_LIGHT = a));
+		}
+		if (BlocksInit.BLOCK_HAS_BLOCK_ENTITY_ARRAY) {
+			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/has_block_entity"), BooleanArrayMapper.of(() -> f_72646756, a -> f_72646756 = a));
+		}
+		if (BlocksInit.BLOCK_UPDATE_CLIENTS_ARRAY) {
+			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/update_clients"), BooleanArrayMapper.of(() -> f_47406756, a -> f_47406756 = a));
+		}
 
-		if (MinecraftVersion.resolve().compareTo("b1.8") >= 0) {
+		if (BlocksInit.ENDERMEN_CAN_HOLD_BLOCKS) {
 			SyncedRegistries.registerMapper(RegistryKeys.BLOCK, NamespacedIdentifiers.from("block/enderman_holdable"), BooleanArrayMapper.of(() -> EndermanEntity.HOLDABLE_BLOCKS, a -> EndermanEntity.HOLDABLE_BLOCKS = a));
 		}
 
@@ -116,7 +160,7 @@ public abstract class BlockMixin implements BlockExtension {
 	)
 	private int osl$blocks$handleAutoAssignId(int id) {
 		if (id == AUTO_ASSIGN_ID) {
-			if (!BlocksMixinPlugin.BLOCK_IDS_BEYOND_255_SUPPORTED) {
+			if (!BlocksInit.BLOCK_IDS_BEYOND_255_SUPPORTED) {
 				throw new IllegalStateException("Automatic block ID assignment is not supported at this time!"
 						+ " Block IDs should be limited to the range 0-255"
 						+ " unless the save format and packet format have been modified to support IDs beyond 255.");
@@ -152,6 +196,73 @@ public abstract class BlockMixin implements BlockExtension {
 		OPACITIES = DynamicIntArray.grow(OPACITIES, capacity);
 		IS_TRANSLUCENT = DynamicBooleanArray.grow(IS_TRANSLUCENT, capacity);
 		LIGHT = DynamicIntArray.grow(LIGHT, capacity);
+		if (BlocksInit.BLOCK_TICKS_RANDOMLY_ARRAY) {
+			f_08006312 = DynamicBooleanArray.grow(f_08006312, capacity);
+		}
+		if (BlocksInit.BLOCK_USES_NEIGHROBR_LIGHT_OLD_ARRAY) {
+			f_81217054 = DynamicBooleanArray.grow(f_81217054, capacity);
+		} else if (BlocksInit.BLOCK_USES_NEIGHROBR_LIGHT_NEW_ARRAY) {
+			USES_NEIGHBOR_LIGHT = DynamicBooleanArray.grow(USES_NEIGHBOR_LIGHT, capacity);
+		}
+		if (BlocksInit.BLOCK_HAS_BLOCK_ENTITY_ARRAY) {
+			f_72646756 = DynamicBooleanArray.grow(f_72646756, capacity);
+		}
+		if (BlocksInit.BLOCK_UPDATE_CLIENTS_ARRAY) {
+			f_47406756 = DynamicBooleanArray.grow(f_47406756, capacity);
+		}
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.0 <1.3.1"))
+	@Inject(
+		method = "m_27822537",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey1(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=1.3.1"))
+	@Inject(
+		method = "getTranslationKey",
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey2(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Conditional(minecraftVersion = @Version(">=13w02 <13w24a"), gameSide = GameSide.CLIENT)
+	@Inject(
+		method = {
+			"m_38282266",
+			"loadSprites"
+		},
+		at = @At(
+			value = "HEAD"
+		)
+	)
+	private void osl$blocks$autoAssignTranslationKey3(CallbackInfoReturnable<String> cir) {
+		this.ensureTranslationKeyExists();
+	}
+
+	@Unique
+	private void ensureTranslationKeyExists() {
+		if (this.key == null) {
+			NamespacedIdentifier identifier = BlockRegistry.getIdentifier((Block) (Object) this);
+
+			if (identifier == null) {
+				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+					? "tile.unknown"
+					: "unknown";
+			} else {
+				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+					? Util.makeTranslationKey("tile", identifier)
+					: Util.makeTranslationKey(identifier);
+			}
+		}
 	}
 
 	@Override

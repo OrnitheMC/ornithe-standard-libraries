@@ -1,21 +1,21 @@
 package net.ornithemc.osl.datagen.impl.mixin;
 
 import com.google.gson.JsonObject;
-import net.minecraft.unmapped.C_23159014;
+import net.minecraft.data.recipe.RecipeData;
 import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.Version;
 import net.ornithemc.osl.datagen.impl.access.RecipeBuilderAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-@Conditional(minecraftVersion = @Version(">=19w03a"))
-@Mixin(C_23159014.class)
-public interface C_23159014NewMixin extends RecipeBuilderAccess {
+@Conditional(minecraftVersion = @Version("<19w03a"))
+@Mixin(RecipeData.class)
+public interface RecipeDataOldMixin extends RecipeBuilderAccess {
     @Shadow
-    JsonObject m_77277228();
+    JsonObject m_13901626();
 
     @Override
     default JsonObject getRecipe() {
-        return this.m_77277228();
+        return this.m_13901626();
     }
 }

@@ -34,7 +34,7 @@ public class LocaleMixin {
 	private Map<String, String> translations;
 
 	@Shadow
-	private void load(List<Resource> resources) { }
+	private void loadFromResources(List<Resource> resources) { }
 
 	@Inject(
 		method = "<init>",
@@ -47,10 +47,10 @@ public class LocaleMixin {
 	}
 
 	@Inject(
-		method = "load(Lnet/minecraft/client/resource/manager/ResourceManager;Ljava/util/List;)V",
+		method = "reload(Lnet/minecraft/client/resource/manager/ResourceManager;Ljava/util/List;)V",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/resource/language/Locale;load(Ljava/util/List;)V",
+			target = "Lnet/minecraft/client/resource/language/Locale;loadFromResources(Ljava/util/List;)V",
 			shift = Shift.AFTER // ensure consistent loading order (first .lang, then .json)
 		)
 	)
@@ -76,14 +76,14 @@ public class LocaleMixin {
 
 		for (String path : paths) {
 			try {
-				load(resourceManager.getResources(new Identifier(namespace, path)));
+				loadFromResources(resourceManager.getResources(new Identifier(namespace, path)));
 			} catch (IOException ignored) {
 			}
 		}
 	}
 
 	@Inject(
-		method = "load(Lnet/minecraft/client/resource/manager/ResourceManager;Ljava/util/List;)V",
+		method = "reload(Lnet/minecraft/client/resource/manager/ResourceManager;Ljava/util/List;)V",
 		at = @At(
 			value = "TAIL"
 		)
@@ -93,10 +93,10 @@ public class LocaleMixin {
 	}
 
 	@WrapOperation(
-		method = "load(Ljava/util/List;)V",
+		method = "loadFromResources(Ljava/util/List;)V",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/resource/language/Locale;load(Ljava/io/InputStream;)V"
+			target = "Lnet/minecraft/client/resource/language/Locale;loadFrom(Ljava/io/InputStream;)V"
 		)
 	)
 	private void osl$localization$loadExtraTranslations(Locale instance, InputStream is, Operation<Void> original, @Local Resource resource) throws IOException{

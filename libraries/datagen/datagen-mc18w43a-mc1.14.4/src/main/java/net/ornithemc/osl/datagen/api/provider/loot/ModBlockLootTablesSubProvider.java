@@ -15,7 +15,7 @@ public abstract class ModBlockLootTablesSubProvider extends C_63583284 {
     public void accept(BiConsumer<Identifier, LootTable.C_96647086> biConsumer) {
         add();
 
-        f_14537958.values().forEach(table -> table.m_88411316(C_70034155.f_02220120));
+        f_14537958.values().forEach(table -> table.m_88411316(C_70034155.BLOCK));
         f_14537958.forEach(biConsumer);
     }
 
