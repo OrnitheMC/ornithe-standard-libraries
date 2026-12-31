@@ -7,11 +7,7 @@ import org.spongepowered.asm.mixin.Unique;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import net.ornithemc.conditionalmixin.annotations.Conditional;
-import net.ornithemc.conditionalmixin.annotations.Version;
-
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
-import net.ornithemc.osl.core.impl.util.MinecraftVersion;
 import net.ornithemc.osl.items.rendering.api.item.ItemExtension;
 import net.ornithemc.osl.resource.loader.api.resource.ResourceLocation;
 import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
@@ -19,8 +15,6 @@ import net.ornithemc.osl.textures.api.texture.atlas.SpriteRegistry;
 
 @Mixin(Item.class)
 public class ItemMixin implements ItemExtension {
-
-	private static final boolean OLD_GET_TRANSLATION_KEY_METHOD = MinecraftVersion.resolve().compareTo("1.3.1") < 0;
 
 	@Shadow
 	private int sprite;
@@ -30,10 +24,6 @@ public class ItemMixin implements ItemExtension {
 	@Unique
 	private Sprite _sprite;
 
-	@Conditional(minecraftVersion = @Version("<1.3.1"))
-	@Shadow
-	private String m_27822537() { return null; }
-	@Conditional(minecraftVersion = @Version(">=1.3.1"))
 	@Shadow
 	private String getTranslationKey() { return null; }
 
@@ -64,7 +54,7 @@ public class ItemMixin implements ItemExtension {
 	@Override
 	public String getSpriteName() {
 		if (this.spriteName == null) {
-			String key = OLD_GET_TRANSLATION_KEY_METHOD ? this.m_27822537() : this.getTranslationKey();
+			String key = this.getTranslationKey();
 			String name = key.substring("item.".length());
 
 			if (this.sprite != CUSTOM_SPRITE || name.indexOf('.') < 0) {
