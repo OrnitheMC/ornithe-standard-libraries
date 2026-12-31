@@ -192,25 +192,13 @@ public class ItemMixin implements ItemExtension {
 		BY_ID = DynamicArray.grow(BY_ID, capacity);
 	}
 
-	@Conditional(minecraftVersion = @Version(">=b1.0 <1.3.1"))
 	@Inject(
-		method = "m_27822537",
+		method = "getTranslationKey",
 		at = @At(
 			value = "HEAD"
 		)
 	)
 	private void osl$blocks$autoAssignTranslationKey1(CallbackInfoReturnable<String> cir) {
-		this.ensureTranslationKeyExists();
-	}
-
-	@Conditional(minecraftVersion = @Version(">=1.3.1"))
-	@Inject(
-		method = "getTranslationKey()Ljava/lang/String;",
-		at = @At(
-			value = "HEAD"
-		)
-	)
-	private void osl$blocks$autoAssignTranslationKey2(CallbackInfoReturnable<String> cir) {
 		this.ensureTranslationKeyExists();
 	}
 
