@@ -15,7 +15,7 @@ import net.ornithemc.conditionalmixin.annotations.Version;
 
 import net.ornithemc.osl.items.rendering.impl.ItemsAtlas;
 
-@Conditional(minecraftVersion = @Version("<=b1.8.1"))
+@Conditional(minecraftVersion = @Version(">=a1.2.0 <=b1.8.1"))
 @Mixin(ProjectileRenderer.class)
 public class FireballRendererMixin {
 
