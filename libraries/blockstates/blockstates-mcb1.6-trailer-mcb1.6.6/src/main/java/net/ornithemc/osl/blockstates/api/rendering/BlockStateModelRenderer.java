@@ -22,10 +22,10 @@ public interface BlockStateModelRenderer extends BlockModelRenderer<Block> {
 	boolean tesselateInWorld(BlockRenderer renderer, BlockState state, WorldView world, BlockPos pos);
 
 	@Override
-	default boolean renderAsItem(BlockRenderer renderer, Block block, int metadata, float brightness) {
-		return this.renderAsItem(renderer, block.getStateFromMetadata(metadata), brightness);
+	default boolean renderAsItem(BlockRenderer renderer, Block block, int metadata) {
+		return this.renderAsItem(renderer, block.getStateFromMetadata(metadata));
 	}
 
-	boolean renderAsItem(BlockRenderer renderer, BlockState state, float brightness);
+	boolean renderAsItem(BlockRenderer renderer, BlockState state);
 
 }
