@@ -23,6 +23,7 @@ public final class ItemsInit {
 	public static final boolean JUNGLE_TEMPLE_LOOT_ENTRIES = MinecraftVersion.resolve().compareTo("12w22a") >= 0;
 	public static final boolean FORTRESS_LOOT_ENTRIES = MinecraftVersion.resolve().compareTo("13w18a") >= 0;
 	public static final boolean MINESHAFT_LOOT_ENTRIES = MinecraftVersion.resolve().compareTo("b1.8-pre1") >= 0;
+	public static final boolean TRANSLATION_KEY_EXISTS = MinecraftVersion.resolve().compareTo("13w02a") < 0;
 	public static final boolean TRANSLATION_KEY_HAS_ITEM_PREFIX = MinecraftVersion.resolve().compareTo("13w02a") < 0;
 
 	public static void init() {

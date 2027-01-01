@@ -10,4 +10,8 @@ public interface ItemExtension {
 	Registry<Item> REGISTRY = ItemRegistryImpl.REGISTRY;
 	int AUTO_ASSIGN_ID = -172172;
 
+	Item setKey(String key);
+
+	String getTranslationKey();
+
 }

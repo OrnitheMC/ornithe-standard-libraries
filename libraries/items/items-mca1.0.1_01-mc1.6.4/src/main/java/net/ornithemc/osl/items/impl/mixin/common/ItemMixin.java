@@ -54,6 +54,9 @@ public class ItemMixin implements ItemExtension {
 	@Shadow @Final @Mutable
 	private static Item[] BY_ID;
 
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Unique
+	private String _key;
 	@Conditional(minecraftVersion = @Version(">=b1.0"))
 	@Shadow
 	private String key;
@@ -219,14 +222,36 @@ public class ItemMixin implements ItemExtension {
 			NamespacedIdentifier identifier = ItemRegistry.getIdentifier((Item) (Object) this);
 
 			if (identifier == null) {
-				this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
-					? "item.unknown"
-					: "unknown";
+				if (ItemsInit.TRANSLATION_KEY_EXISTS) {
+					this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
+						? "item.unknown"
+						: "unknown";
+				} else {
+					this._key = "item.unknown";
+				}
 			} else {
-				this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
-					? Util.makeTranslationKey("item", identifier)
-					: Util.makeTranslationKey(identifier);
+				if (ItemsInit.TRANSLATION_KEY_EXISTS) {
+					this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
+						? Util.makeTranslationKey("item", identifier)
+						: Util.makeTranslationKey(identifier);
+				} else {
+					this._key = Util.makeTranslationKey("item", identifier);
+				}
 			}
 		}
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Override
+	public Item setKey(String key) {
+		this._key = "item." + key;
+		return (Item) (Object) this;
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Override
+	public String getTranslationKey() {
+		this.ensureTranslationKeyExists();
+		return this._key;
 	}
 }
