@@ -26,13 +26,25 @@ public class AchievementsMixin {
 	@Shadow
 	private static List<AchievementStat> ALL;
 
+	@Conditional(minecraftVersion = @Version("<b1.5"))
+	@Inject(
+		method = "<clinit>",
+		at = @At(
+			value = "TAIL"
+		)
+	)
+	private static void osl$items$registerAchievementsIconMapper1(CallbackInfo ci) {
+		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("achievements/icon"), AchievementsIconMapper.of(ALL));
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.5"))
 	@Inject(
 		method = "init",
 		at = @At(
 			value = "TAIL"
 		)
 	)
-	private static void osl$items$registerAchievementsIconMapper(CallbackInfo ci) {
+	private static void osl$items$registerAchievementsIconMapper2(CallbackInfo ci) {
 		SyncedRegistries.registerMapper(RegistryKeys.ITEM, NamespacedIdentifiers.from("achievements/icon"), AchievementsIconMapper.of(ALL));
 	}
 }
