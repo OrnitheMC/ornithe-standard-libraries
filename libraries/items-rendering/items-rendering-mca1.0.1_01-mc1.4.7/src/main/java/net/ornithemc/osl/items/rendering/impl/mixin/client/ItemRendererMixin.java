@@ -281,14 +281,16 @@ public class ItemRendererMixin {
 		)
 	)
 	private void osl$items$useCustomAtlasAndSprite2(CallbackInfo ci, @Local ItemStack item, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
-		this.atlasType = item.getAtlasType();
+		if (item != null) { // why the fuck can item be null, mojang?
+			this.atlasType = item.getAtlasType();
 
-		if (this.atlasType == Item.ATLAS_BLOCKS) {
-			atlasRef.set(BlocksAtlas.INSTANCE);
-			spriteRef.set(this.customSprite);
-		} else if (this.atlasType == Item.ATLAS_ITEMS) {
-			atlasRef.set(ItemsAtlas.INSTANCE);
-			spriteRef.set(this.customSprite);
+			if (this.atlasType == Item.ATLAS_BLOCKS) {
+				atlasRef.set(BlocksAtlas.INSTANCE);
+				spriteRef.set(this.customSprite);
+			} else if (this.atlasType == Item.ATLAS_ITEMS) {
+				atlasRef.set(ItemsAtlas.INSTANCE);
+				spriteRef.set(this.customSprite);
+			}
 		}
 	}
 
