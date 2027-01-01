@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-textures",
-  "version": "0.1.0-alpha.1+mc14w25a-mc1.14.4",
+  "version": "0.1.0-alpha.2+mc14w25a-mc1.14.4",
   "environment": "*",
   "mixins": [
     "osl.textures.mixins.json"
