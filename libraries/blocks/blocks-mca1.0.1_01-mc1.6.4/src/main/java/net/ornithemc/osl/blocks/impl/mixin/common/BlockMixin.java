@@ -72,6 +72,9 @@ public abstract class BlockMixin implements BlockExtension {
 	@Shadow @Final @Mutable
 	private static boolean[] f_47406756;
 
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Unique
+	private String _key;
 	@Conditional(minecraftVersion = @Version(">=b1.0"))
 	@Shadow
 	private String key;
@@ -254,13 +257,21 @@ public abstract class BlockMixin implements BlockExtension {
 			NamespacedIdentifier identifier = BlockRegistry.getIdentifier((Block) (Object) this);
 
 			if (identifier == null) {
-				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
-					? "tile.unknown"
-					: "unknown";
+				if (BlocksInit.TRANSLATION_KEY_EXISTS) {
+					this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+						? "tile.unknown"
+						: "unknown";
+				} else {
+					this._key = "tile.unknown";
+				}
 			} else {
-				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
-					? Util.makeTranslationKey("tile", identifier)
-					: Util.makeTranslationKey(identifier);
+				if (BlocksInit.TRANSLATION_KEY_EXISTS) {
+					this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+						? Util.makeTranslationKey("tile", identifier)
+						: Util.makeTranslationKey(identifier);
+				} else {
+					this._key = Util.makeTranslationKey("tile", identifier);
+				}
 			}
 		}
 	}
@@ -268,5 +279,19 @@ public abstract class BlockMixin implements BlockExtension {
 	@Override
 	public String toString() {
 		return "Block{" + BlockRegistryImpl.getIdentifier((Block) (Object) this) + "}";
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Override
+	public Block setKey(String key) {
+		this._key = "tile." + key;
+		return (Block) (Object) this;
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@Override
+	public String getTranslationKey() {
+		this.ensureTranslationKeyExists();
+		return this._key;
 	}
 }

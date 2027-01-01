@@ -10,4 +10,8 @@ public interface BlockExtension {
 	DefaultedRegistry<Block> REGISTRY = BlockRegistryImpl.REGISTRY;
 	int AUTO_ASSIGN_ID = -172;
 
+	Block setKey(String key);
+
+	String getTranslationKey();
+
 }
