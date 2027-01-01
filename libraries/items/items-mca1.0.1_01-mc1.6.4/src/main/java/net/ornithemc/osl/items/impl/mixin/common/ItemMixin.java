@@ -192,6 +192,7 @@ public class ItemMixin implements ItemExtension {
 		BY_ID = DynamicArray.grow(BY_ID, capacity);
 	}
 
+	@Conditional(minecraftVersion = @Version(">=b1.0"))
 	@Inject(
 		method = "getTranslationKey",
 		at = @At(
