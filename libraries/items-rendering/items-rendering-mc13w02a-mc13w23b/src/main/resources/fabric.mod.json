@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "osl-items-rendering",
-  "version": "0.1.0-alpha.4+mc13w02a-mc13w23b",
+  "version": "0.1.0-alpha.5+mc13w02a-mc13w23b",
   "environment": "*",
   "mixins": [
     "osl.items-rendering.mixins.json"
