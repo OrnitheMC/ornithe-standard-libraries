@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Unique;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.items.rendering.api.item.ItemExtension;
 import net.ornithemc.osl.resource.loader.api.resource.ResourceLocation;
@@ -24,6 +27,7 @@ public class ItemMixin implements ItemExtension {
 	@Unique
 	private Sprite _sprite;
 
+	@Conditional(minecraftVersion = @Version(">=b1.0"))
 	@Shadow
 	private String getTranslationKey() { return null; }
 
