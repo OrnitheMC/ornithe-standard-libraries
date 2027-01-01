@@ -7,6 +7,8 @@ import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
 
 public interface ItemStackExtension {
 
+	int getMetadata();
+
 	@Environment(EnvType.CLIENT)
 	int getAtlasType();
 

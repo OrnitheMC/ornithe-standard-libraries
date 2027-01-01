@@ -6,6 +6,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.rendering.api.item.ItemExtension;
 import net.ornithemc.osl.items.rendering.api.item.ItemStackExtension;
 import net.ornithemc.osl.textures.api.texture.atlas.Sprite;
@@ -17,6 +20,12 @@ public class ItemStackMixin implements ItemStackExtension {
 	private int id;
 	@Shadow
 	private int metadata;
+
+	@Conditional(minecraftVersion = @Version("<b1.2"))
+	@Override
+	public int getMetadata() {
+		return this.metadata;
+	}
 
 	@Override
 	public int getAtlasType() {
