@@ -31,7 +31,6 @@ import net.ornithemc.conditionalmixin.annotations.Conditional;
 import net.ornithemc.conditionalmixin.annotations.GameSide;
 import net.ornithemc.conditionalmixin.annotations.Version;
 
-import net.ornithemc.osl.blocks.impl.BlocksInit;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
 import net.ornithemc.osl.core.impl.util.Util;
@@ -220,12 +219,12 @@ public class ItemMixin implements ItemExtension {
 			NamespacedIdentifier identifier = ItemRegistry.getIdentifier((Item) (Object) this);
 
 			if (identifier == null) {
-				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
+				this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
 					? "item.unknown"
 					: "unknown";
 			} else {
-				this.key = BlocksInit.TRANSLATION_KEY_HAS_TILE_PREFIX
-					? Util.makeTranslationKey("tile", identifier)
+				this.key = ItemsInit.TRANSLATION_KEY_HAS_ITEM_PREFIX
+					? Util.makeTranslationKey("item", identifier)
 					: Util.makeTranslationKey(identifier);
 			}
 		}
