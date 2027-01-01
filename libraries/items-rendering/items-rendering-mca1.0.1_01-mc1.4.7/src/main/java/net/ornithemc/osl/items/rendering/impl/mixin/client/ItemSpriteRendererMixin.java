@@ -72,6 +72,19 @@ public class ItemSpriteRendererMixin {
 		return atlasHeight;
 	}
 */
+	@Conditional(minecraftVersion = @Version("<b1.0"))
+	@WrapOperation(
+		method = "m_79998952",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/client/render/vertex/Tesselator;INSTANCE:Lnet/minecraft/client/render/vertex/Tesselator;"
+		)
+	)
+	private Tesselator osl$items$useScaledTextureTesselator1(Operation<Tesselator> op) {
+		return this.scaledTesselator;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.0"))
 	@WrapOperation(
 		method = "render",
 		at = @At(
@@ -79,7 +92,7 @@ public class ItemSpriteRendererMixin {
 			target = "Lnet/minecraft/client/render/vertex/Tesselator;INSTANCE:Lnet/minecraft/client/render/vertex/Tesselator;"
 		)
 	)
-	private Tesselator osl$items$useScaledTextureTesselator(Operation<Tesselator> op) {
+	private Tesselator osl$items$useScaledTextureTesselator2(Operation<Tesselator> op) {
 		return this.scaledTesselator;
 	}
 }

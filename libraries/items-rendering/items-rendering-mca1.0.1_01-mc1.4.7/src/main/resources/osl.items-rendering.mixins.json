@@ -9,6 +9,7 @@
 	"client": [
 		"client.BlockItemMixin",
 		"client.BlockMixin",
+		"client.FireballRendererMixin",
 		"client.ItemEntityMixin",
 		"client.ItemInHandRendererMixin",
 		"client.ItemMixin",
