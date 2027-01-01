@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
+import net.ornithemc.osl.core.impl.util.NamespacedIdentifierParseException;
 
 public final class SpriteName implements Comparable<SpriteName> {
 
@@ -13,6 +14,13 @@ public final class SpriteName implements Comparable<SpriteName> {
 	private static final Map<NamespacedIdentifier, SpriteName> IDENTIFIERS = new HashMap<>();
 
 	static SpriteName of(String name) {
+		if (name.indexOf(NamespacedIdentifier.SEPARATOR) > 0) {
+			try {
+				return of(NamespacedIdentifiers.parse(name));
+			} catch (NamespacedIdentifierParseException e) {
+			}
+		}
+
 		return STRINGS.computeIfAbsent(name, SpriteName::new);
 	}
 
