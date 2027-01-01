@@ -30,7 +30,7 @@ public class BlockMixin implements BlockExtension {
 	@Unique
 	private Sprite _sprite;
 
-	@Conditional(minecraftVersion = @Version("<1.3.1"))
+	@Conditional(minecraftVersion = @Version(">=b1.0 <1.3.1"))
 	@Shadow
 	private String m_27822537() { return null; }
 	@Conditional(minecraftVersion = @Version(">=1.3.1"))
