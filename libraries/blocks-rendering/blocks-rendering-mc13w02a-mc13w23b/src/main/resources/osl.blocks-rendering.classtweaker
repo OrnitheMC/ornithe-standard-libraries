@@ -7,4 +7,5 @@ transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	east
 transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	topFaceRotation	I
 transitive-accessible	field	net/minecraft/client/render/block/BlockRenderer	bottomFaceRotation	I
 
+transitive-inject-interface	net/minecraft/client/render/block/BlockRenderer	net/ornithemc/osl/blocks/rendering/impl/rendering/BlockRendererExtensionImpl
 transitive-inject-interface	net/minecraft/block/Block	net/ornithemc/osl/blocks/rendering/impl/block/BlockExtensionImpl

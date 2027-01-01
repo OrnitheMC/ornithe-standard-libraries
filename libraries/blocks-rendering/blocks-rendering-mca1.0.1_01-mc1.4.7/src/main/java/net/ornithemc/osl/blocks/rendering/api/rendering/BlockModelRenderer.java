@@ -40,10 +40,9 @@ public interface BlockModelRenderer<T extends Block> {
 	 * @param renderer   the block render dispatcher.
 	 * @param block      the block to be rendered.
 	 * @param metadata   the metadata of the block to be rendered.
-	 * @param brightness the brightness at which to render the block.
 	 * 
-	 * @return whether any face were drawn.
+	 * @return whether any faces were drawn.
 	 */
-	boolean renderAsItem(BlockRenderer renderer, T block, int metadata, float brightness);
+	boolean renderAsItem(BlockRenderer renderer, T block, int metadata);
 
 }
