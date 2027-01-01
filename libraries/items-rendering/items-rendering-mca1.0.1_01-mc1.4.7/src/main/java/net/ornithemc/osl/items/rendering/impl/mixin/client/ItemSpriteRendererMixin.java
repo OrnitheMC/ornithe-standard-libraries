@@ -10,8 +10,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.render.entity.ItemSpriteRenderer;
 import net.minecraft.client.render.vertex.Tesselator;
 
+import net.ornithemc.conditionalmixin.annotations.Conditional;
+import net.ornithemc.conditionalmixin.annotations.Version;
+
 import net.ornithemc.osl.items.rendering.impl.ItemsAtlas;
 
+@Conditional(minecraftVersion = @Version(">=b1.0"))
 @Mixin(ItemSpriteRenderer.class)
 public class ItemSpriteRendererMixin {
 

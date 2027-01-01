@@ -105,6 +105,43 @@ public class ItemInHandRendererMixin {
 		return y;
 	}
 
+	@Conditional(minecraftVersion = @Version("<a1.2.0"))
+	@ModifyConstant(
+		method = "render",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 4
+		)
+	)
+	private int osl$items$updateCorrectedSpriteWidth1(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version("<a1.2.0"))
+	@ModifyConstant(
+		method = "render",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 9
+		)
+	)
+	private int osl$items$updateCorrectedSpriteHeight1(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=a1.2.0"))
 	@ModifyConstant(
 		method = "render",
 		constant = @Constant(
@@ -112,7 +149,7 @@ public class ItemInHandRendererMixin {
 			ordinal = 0
 		)
 	)
-	private float osl$items$updateCorrectedSpriteWidth(float correctedSpriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+	private float osl$items$updateCorrectedSpriteWidth2(float correctedSpriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
 		Sprite sprite = spriteRef.get();
 
 		if (sprite != null && sprite.width() != ItemsAtlas.ORIGINAL_SPRITE_SIZE) {
@@ -122,6 +159,7 @@ public class ItemInHandRendererMixin {
 		return correctedSpriteWidth;
 	}
 
+	@Conditional(minecraftVersion = @Version(">=a1.2.0"))
 	@ModifyConstant(
 		method = "render",
 		constant = @Constant(
@@ -129,7 +167,7 @@ public class ItemInHandRendererMixin {
 			ordinal = 1
 		)
 	)
-	private float osl$items$updateCorrectedSpriteHeight(float correctedSpriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+	private float osl$items$updateCorrectedSpriteHeight2(float correctedSpriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
 		Sprite sprite = spriteRef.get();
 
 		if (sprite != null && sprite.height() != ItemsAtlas.ORIGINAL_SPRITE_SIZE) {
