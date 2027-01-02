@@ -504,6 +504,218 @@ public class ItemRendererMixin {
 		return y;
 	}
 
+	@Conditional(minecraftVersion = @Version("<b1.5"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 4
+		)
+	)
+	private int osl$items$updateSpriteWidth3(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.5"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 5
+		)
+	)
+	private int osl$items$updateSpriteHeight3(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.5 <b1.7"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 5
+		)
+	)
+	private int osl$items$updateSpriteWidth4(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.5 <b1.7"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 6
+		)
+	)
+	private int osl$items$updateSpriteHeight4(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.7 <b1.9-pre2"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 6
+		)
+	)
+	private int osl$items$updateSpriteWidth5(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.7 <b1.9-pre2"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = @Constant(
+			intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+			ordinal = 7
+		)
+	)
+	private int osl$items$updateSpriteHeight5(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.9-pre2 <12w01a"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = {
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 6
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 12
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 19
+			)
+		}
+	)
+	private int osl$items$updateSpriteWidth6(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.9-pre2 <12w01a"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = {
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 7
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 13
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 20
+			)
+		}
+	)
+	private int osl$items$updateSpriteHeight6(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=12w01a"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = {
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 6
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 13
+			)
+		}
+	)
+	private int osl$items$updateSpriteWidth7(int spriteWidth, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteWidth = sprite.width();
+		}
+
+		return spriteWidth;
+	}
+
+	@Conditional(minecraftVersion = @Version(">=12w01a"))
+	@ModifyConstant(
+		method = "renderGuiItem",
+		constant = {
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 7
+			),
+			@Constant(
+				intValue = ItemsAtlas.ORIGINAL_SPRITE_SIZE,
+				ordinal = 14
+			)
+		}
+	)
+	private int osl$items$updateSpriteHeight7(int spriteHeight, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		Sprite sprite = spriteRef.get();
+
+		if (sprite != null) {
+			spriteHeight = sprite.height();
+		}
+
+		return spriteHeight;
+	}
+
 	@Conditional(minecraftVersion = @Version(">=12w50a"))
 	@WrapOperation(
 		method = "renderGuiItem",
