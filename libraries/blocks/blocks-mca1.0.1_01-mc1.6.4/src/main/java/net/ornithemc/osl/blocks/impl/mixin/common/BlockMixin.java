@@ -253,7 +253,7 @@ public abstract class BlockMixin implements BlockExtension {
 
 	@Unique
 	private void ensureTranslationKeyExists() {
-		if (this.key == null) {
+		if (BlocksInit.TRANSLATION_KEY_EXISTS ? this.key == null : this._key == null) {
 			NamespacedIdentifier identifier = BlockRegistry.getIdentifier((Block) (Object) this);
 
 			if (identifier == null) {
