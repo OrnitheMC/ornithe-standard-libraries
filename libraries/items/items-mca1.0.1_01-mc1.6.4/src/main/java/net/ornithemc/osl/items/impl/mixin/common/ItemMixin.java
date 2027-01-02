@@ -218,7 +218,7 @@ public class ItemMixin implements ItemExtension {
 
 	@Unique
 	private void ensureTranslationKeyExists() {
-		if (this.key == null) {
+		if (ItemsInit.TRANSLATION_KEY_EXISTS ? this.key == null : this._key == null) {
 			NamespacedIdentifier identifier = ItemRegistry.getIdentifier((Item) (Object) this);
 
 			if (identifier == null) {
