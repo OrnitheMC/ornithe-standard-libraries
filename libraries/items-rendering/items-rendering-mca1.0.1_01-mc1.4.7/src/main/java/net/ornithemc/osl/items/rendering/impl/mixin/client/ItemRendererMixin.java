@@ -329,12 +329,13 @@ public class ItemRendererMixin {
 		}
 	}
 
-	@Conditional(minecraftVersion = @Version(">=12w34a"))
+	@Conditional(minecraftVersion = @Version("<b1.5"))
 	@Inject(
 		method = "renderGuiItem",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/item/ItemStack;getSpriteIndex()I",
+			ordinal = 0,
 			shift = Shift.AFTER
 		)
 	)
@@ -352,6 +353,19 @@ public class ItemRendererMixin {
 		)
 	)
 	private void osl$items$useCustomSprite3(CallbackInfo ci, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
+		spriteRef.set(this.customSprite);
+	}
+
+	@Conditional(minecraftVersion = @Version(">=12w34a"))
+	@Inject(
+		method = "renderGuiItem",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/item/ItemStack;getSpriteIndex()I",
+			shift = Shift.AFTER
+		)
+	)
+	private void osl$items$useCustomSprite4(CallbackInfo ci, @Share("osl$items$atlas") LocalRef<ExtendedTextureAtlas> atlasRef, @Share("osl$items$sprite") LocalRef<Sprite> spriteRef) {
 		spriteRef.set(this.customSprite);
 	}
 
