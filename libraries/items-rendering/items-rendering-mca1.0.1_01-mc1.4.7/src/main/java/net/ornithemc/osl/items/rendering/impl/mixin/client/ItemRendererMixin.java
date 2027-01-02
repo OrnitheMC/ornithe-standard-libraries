@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -286,10 +287,8 @@ public class ItemRendererMixin {
 
 			if (this.atlasType == Item.ATLAS_BLOCKS) {
 				atlasRef.set(BlocksAtlas.INSTANCE);
-				spriteRef.set(this.customSprite);
 			} else if (this.atlasType == Item.ATLAS_ITEMS) {
 				atlasRef.set(ItemsAtlas.INSTANCE);
-				spriteRef.set(this.customSprite);
 			}
 		}
 	}
@@ -365,6 +364,60 @@ public class ItemRendererMixin {
 	)
 	private boolean osl$items$fixCheckRenderAsBlock2(boolean item3d) {
 		return item3d && this.atlasType == Item.ATLAS_BLOCKS;
+	}
+
+	@Conditional(minecraftVersion = @Version("<b1.5"))
+	@Definition(
+		id = "getSpriteIndex",
+		method = "Lnet/minecraft/item/ItemStack;getSpriteIndex()I"
+	)
+	@Expression("?.getSpriteIndex() >= 0")
+	@ModifyExpressionValue(
+		method = "renderGuiItem",
+		at = @At(
+			value = "MIXINEXTRAS:EXPRESSION"
+		)
+	)
+	private boolean osl$items$fixSpriteExistsCheck1(boolean spriteExists, @Local ItemStack item) {
+		return spriteExists || (item.getSpriteIndex() == Item.CUSTOM_SPRITE && this.customSprite != null);
+	}
+
+	@Conditional(minecraftVersion = @Version(">=b1.5 <12w34a"))
+	@Definition(
+		id = "sprite",
+		local = @Local(
+			type = int.class,
+			ordinal = 2
+		)
+	)
+	@Expression("sprite >= 0")
+	@ModifyExpressionValue(
+		method = "renderGuiItem",
+		at = @At(
+			value = "MIXINEXTRAS:EXPRESSION"
+		)
+	)
+	private boolean osl$items$fixSpriteExistsCheck2(boolean spriteExists, @Local(ordinal = 2) int sprite) {
+		return spriteExists || (sprite == Item.CUSTOM_SPRITE && this.customSprite != null);
+	}
+
+	@Conditional(minecraftVersion = @Version(">=12w34a"))
+	@Definition(
+		id = "sprite",
+		local = @Local(
+			type = int.class,
+			ordinal = 4
+		)
+	)
+	@Expression("sprite >= 0")
+	@ModifyExpressionValue(
+		method = "renderGuiItem",
+		at = @At(
+			value = "MIXINEXTRAS:EXPRESSION"
+		)
+	)
+	private boolean osl$items$fixSpriteExistsCheck3(boolean spriteExists, @Local(ordinal = 4) int sprite) {
+		return spriteExists || (sprite == Item.CUSTOM_SPRITE && this.customSprite != null);
 	}
 
 // we re-scale the coordinates again with a special Tesselator
